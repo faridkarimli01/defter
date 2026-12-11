@@ -1100,6 +1100,13 @@ route();boot();
 .g-or{display:flex;align-items:center;gap:10px;color:#8a8f99;font-size:13px;margin:0 0 16px}
 .g-or:before,.g-or:after{content:"";flex:1;height:1px;background:#e3e5ea}
 .g-who{font-size:13px;color:#5b6170;margin:0 0 16px}
+.g-note{font-size:14px;line-height:1.45;color:#7a4b00;background:#fff4d6;border:1px solid #f1d58a;border-radius:10px;padding:10px 12px;margin:0 0 16px}
+.e-login{margin:0 0 18px}.e-login .err{margin:0 0 10px;min-height:0}
+.e-links{text-align:center;margin:10px 0 0}.e-lnk{background:none;border:0;color:var(--nar);font:inherit;font-size:14px;font-weight:600;cursor:pointer;padding:4px}
+.e-box{margin:0 0 6px;padding:0 0 10px;border-bottom:1px solid var(--line)}.e-login .e-box{border:0;padding:0}
+#e-rec{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:rgb(10 14 40/.55);padding:16px}
+#e-rec .e-card{width:min(400px,100%);background:var(--bg);color:var(--ink);border-radius:16px;padding:22px;box-shadow:0 18px 50px rgb(0 0 0/.3)}
+#e-rec h2{margin:0 0 14px;font-size:20px}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -1116,13 +1123,83 @@ var fromOAuth=/[?&]code=/.test(location.search);
 function isOut(){try{return sessionStorage.getItem('defter.out')==='1'}catch(e){return false}}
 function guard(){if(location.hash!=='#giris'||!user)return;if(isOut()){sb.auth.signOut();}else{location.replace('#panel');}}
 window.addEventListener('hashchange',guard);
+var INAPP=/musical_ly|BytedanceWebview|TikTok|trill_|Instagram|FBAN|FBAV|FB_IAB|Line\//i.test(navigator.userAgent);
+var EM='<div class="e-box"><label class="fl"><span>Email</span><input class="f" id="e-mail" type="email" inputmode="email" autocomplete="email" placeholder="ad@mail.com"></label><label class="fl"><span>Parol</span><input class="f" id="e-pass" type="password" autocomplete="%AC%" placeholder="%PH%"></label></div>';
+function azErr(m){m=String(m||'');
+if(/invalid login credentials/i.test(m))return'Email və ya parol yanlışdır.';
+if(/already registered|already been registered|already exists/i.test(m))return'Bu email ilə hesab artıq var. Yuxarıdan "Daxil ol" səhifəsinə keç.';
+if(/not confirmed/i.test(m))return'Email hələ təsdiqlənməyib. Poçtundakı təsdiq linkinə bas.';
+if(/rate limit|too many|security purposes/i.test(m))return'Çox cəhd oldu. Bir neçə dəqiqə sonra yenidən yoxla.';
+if(/password/i.test(m)&&/(at least|short|weak|characters)/i.test(m))return'Parol ən azı 6 simvol olmalıdır.';
+if(/valid email|invalid email|email address/i.test(m))return'Email ünvanını düzgün yaz.';
+if(/fetch|network/i.test(m))return'İnternet bağlantısını yoxla.';
+return'Xəta: '+m;}
+function okEmail(e){return/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);}
 function inject(){
 var h=[].slice.call(document.querySelectorAll('h1')).find(function(x){return x.offsetParent&&/daxil ol|qeydiyyatdan/i.test(x.textContent);});
-if(!h||h.parentNode.querySelector('.g-btn,.g-who'))return;
-var a=(h.nextElementSibling&&h.nextElementSibling.tagName==='P')?h.nextElementSibling:h;
-if(user){var w=document.createElement('p');w.className='g-who';w.textContent='Google ilə daxil oldun: '+user.email;a.after(w);}
-else{var b=document.createElement('button');b.type='button';b.className='g-btn';b.innerHTML=G+'<span>Google ilə davam et</span>';b.onclick=login;var o=document.createElement('div');o.className='g-or';o.textContent='və ya';a.after(b);b.after(o);}
-var f=document.getElementById('r-owner');var n=user&&user.user_metadata&&(user.user_metadata.full_name||user.user_metadata.name);if(n&&f&&!f.value)f.value=n;
+if(!h||h.parentNode.querySelector('.g-btn,.g-who,.g-note'))return;
+var signup=/qeydiyyatdan/i.test(h.textContent);
+var a=(signup&&h.nextElementSibling&&h.nextElementSibling.tagName==='P')?h.nextElementSibling:h;
+if(user){var w=document.createElement('p');w.className='g-who';w.textContent='Hesab: '+user.email;a.after(w);}
+else{
+var top;
+if(INAPP){top=document.createElement('p');top.className='g-note';top.textContent='Google ilə giriş TikTok/Instagram brauzerində işləmir. Aşağıda email və parolla davam et, ya da saytı Chrome/Safari-də aç.';}
+else{top=document.createElement('button');top.type='button';top.className='g-btn';top.innerHTML=G+'<span>Google ilə davam et</span>';top.onclick=login;}
+var o=document.createElement('div');o.className='g-or';o.textContent=INAPP?'email ilə':'və ya email ilə';a.after(top);top.after(o);
+if(signup){var reg=document.getElementById('reg');if(reg&&!reg.querySelector('.e-box')){reg.insertAdjacentHTML('afterbegin',EM.replace('%AC%','new-password').replace('%PH%','ən azı 6 simvol'));}}
+else{var f=document.createElement('form');f.className='e-login';f.noValidate=true;
+f.innerHTML=EM.replace('%AC%','current-password').replace('%PH%','Parolun')+'<p class="err" id="e-err"></p><button class="btn p" type="submit" style="width:100%;min-height:48px">Daxil ol</button><p class="e-links"><button type="button" class="e-lnk" id="e-forgot">Parolu unutmusan?</button></p>';
+o.after(f);var o2=document.createElement('div');o2.className='g-or';f.after(o2);}
+}
+var fo=document.getElementById('r-owner');var n=user&&user.user_metadata&&(user.user_metadata.full_name||user.user_metadata.name);if(n&&fo&&!fo.value)fo.value=n;
+}
+function val(id){var x=document.getElementById(id);return x?x.value.trim():'';}
+function setErr(id,t){var x=document.getElementById(id);if(x)x.textContent=t||'';}
+function busyBtn(b,on,t){if(!b)return;if(on){b.dataset.t=b.innerHTML;b.disabled=true;b.innerHTML='<span class="spin"></span>'+t;}else{b.disabled=false;if(b.dataset.t)b.innerHTML=b.dataset.t;}}
+var allowReg=false;
+document.addEventListener('submit',function(e){
+var t=e.target;
+if(t.classList&&t.classList.contains('e-login')){e.preventDefault();
+var em=val('e-mail'),pw=document.getElementById('e-pass').value;
+if(!okEmail(em)){setErr('e-err','Email ünvanını düzgün yaz.');return;}
+if(!pw){setErr('e-err','Parolu yaz.');return;}
+setErr('e-err','');var b=t.querySelector('button[type=submit]');busyBtn(b,true,'Yoxlanılır…');
+try{sessionStorage.removeItem('defter.out')}catch(x){}
+sb.auth.signInWithPassword({email:em,password:pw}).then(function(r){busyBtn(b,false);if(r.error){setErr('e-err',azErr(r.error.message));return;}if(window.toast)toast('Xoş gəldin!');}).catch(function(x){busyBtn(b,false);setErr('e-err',azErr(x.message));});
+return;}
+if(t.id==='reg'&&!user&&!allowReg){
+var em2=val('e-mail'),pw2=(document.getElementById('e-pass')||{}).value||'';
+if(!val('r-biz')||!val('r-owner')||val('r-phone').replace(/\D/g,'').length<9)return;
+e.preventDefault();e.stopImmediatePropagation();
+if(!okEmail(em2)){setErr('r-err','Email ünvanını düzgün yaz.');document.getElementById('e-mail').focus();return;}
+if(pw2.length<6){setErr('r-err','Parol ən azı 6 simvol olmalıdır.');document.getElementById('e-pass').focus();return;}
+setErr('r-err','');var b2=t.querySelector('button[type=submit]');busyBtn(b2,true,'Hesab yaradılır…');
+try{sessionStorage.removeItem('defter.out')}catch(x){}
+sb.auth.signUp({email:em2,password:pw2,options:{emailRedirectTo:location.origin+location.pathname,data:{full_name:val('r-owner')}}}).then(function(r){
+busyBtn(b2,false);
+if(r.error){setErr('r-err',azErr(r.error.message));return;}
+var u=r.data&&r.data.user;
+if(u&&u.identities&&u.identities.length===0){setErr('r-err',azErr('already registered'));return;}
+if(r.data.session){user=r.data.session.user;}
+allowReg=true;try{t.dispatchEvent(new Event('submit',{cancelable:true,bubbles:true}));}finally{allowReg=false;}
+if(!r.data.session&&window.toast)setTimeout(function(){toast('Hesabı təsdiqləmək üçün '+em2+' poçtuna link göndərdik.');},400);
+}).catch(function(x){busyBtn(b2,false);setErr('r-err',azErr(x.message));});
+}
+},true);
+document.addEventListener('click',function(e){
+if(!e.target.closest||!e.target.closest('#e-forgot'))return;
+var em=val('e-mail');if(!okEmail(em)){setErr('e-err','Əvvəlcə email ünvanını yaz, sonra "Parolu unutmusan?" düyməsinə bas.');return;}
+sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname}).then(function(r){setErr('e-err',r.error?azErr(r.error.message):'');if(!r.error){var x=document.getElementById('e-err');x.style.color='var(--ok)';x.textContent='Parolu yeniləmək üçün '+em+' poçtuna link göndərdik.';}});
+});
+function recoverDlg(){
+if(document.getElementById('e-rec'))return;
+var d=document.createElement('div');d.id='e-rec';
+d.innerHTML='<form class="e-card" novalidate><h2>Yeni parol təyin et</h2><label class="fl"><span>Yeni parol</span><input class="f" id="e-new" type="password" autocomplete="new-password" placeholder="ən azı 6 simvol"></label><p class="err" id="e-rerr"></p><button class="btn p" type="submit" style="width:100%;min-height:48px">Parolu saxla</button></form>';
+document.body.appendChild(d);
+d.querySelector('form').onsubmit=function(ev){ev.preventDefault();var pw=document.getElementById('e-new').value;
+if(pw.length<6){setErr('e-rerr','Parol ən azı 6 simvol olmalıdır.');return;}
+var b=ev.target.querySelector('button');busyBtn(b,true,'Saxlanılır…');
+sb.auth.updateUser({password:pw}).then(function(r){busyBtn(b,false);if(r.error){setErr('e-rerr',azErr(r.error.message));return;}d.remove();if(window.toast)toast('Parol yeniləndi');});};
 }
 new MutationObserver(inject).observe(document.body,{childList:true,subtree:true});
 var LSK='defter.v2',TSK='defter.v2.ts',UIDK='defter.v2.uid';
@@ -1139,8 +1216,9 @@ if(!row&&foreign){_rem.call(localStorage,LSK);_rem.call(localStorage,TSK);_rem.c
 if(local)push();return false;});}
 function sync(u){sb.auth.getUser().then(function(r){if(r.error||!r.data||!r.data.user){user=null;return sb.auth.signOut().then(function(){return false;});}return pull(u);}).then(function(changed){if(fromOAuth){fromOAuth=false;history.replaceState(null,'',location.pathname+'#panel');}if(changed){location.reload();return;}if(location.hash==='#panel')window.dispatchEvent(new HashChangeEvent('hashchange'));else guard();inject();});}
 sb.auth.onAuthStateChange(function(ev,s){
+if(ev==='PASSWORD_RECOVERY')setTimeout(recoverDlg,300);
 var prev=user&&user.id;user=s?s.user:null;
-document.querySelectorAll('.g-btn,.g-or,.g-who').forEach(function(e){e.remove();});
+document.querySelectorAll('.g-btn,.g-or,.g-who,.g-note,.e-login,.e-box').forEach(function(e){e.remove();});
 if(user&&user.id!==prev){var u=user;setTimeout(function(){sync(u);},0);return;}
 inject();if(user)guard();
 });
