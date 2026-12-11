@@ -69,19 +69,22 @@ button,input,select,textarea{font:inherit;color:inherit}
 .banner .acts{display:flex;gap:8px;flex-wrap:wrap}
 @media(max-width:760px){
  body{overflow:hidden}
- .app{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}
- .side{order:2;padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px));flex-direction:row}
- .brand,.mode,.plancard,.nav .lg,.nav a[href="#ayarlar"]{display:none}
- .top .mb{white-space:nowrap;flex:none}
- .top .planchip{display:none}
- .nav{flex-direction:row;width:100%}
- .nav a{flex:1;flex-direction:column;gap:2px;padding:7px 2px;font-size:13px;justify-content:center;position:relative;border-radius:8px}
- .nav .sh{display:block}
- .nav .cnt{position:absolute;top:3px;right:calc(50% - 22px);margin:0;padding:0 6px;line-height:18px}
- .top .mb{display:block}
- .top .srch{display:none}
- .top .gear{display:inline-flex}
+ .app{grid-template-columns:1fr}
+ .side{position:fixed;top:0;bottom:0;left:0;z-index:70;width:min(84vw,300px);transform:translateX(-105%);transition:transform .26s cubic-bezier(.2,.8,.2,1);padding:calc(18px + env(safe-area-inset-top,0px)) 14px calc(14px + env(safe-area-inset-bottom,0px));overflow-y:auto;box-shadow:8px 0 40px rgb(0 0 0/.28)}
+ .app.mopen .side{transform:none}
+ .app .scrim{display:block;position:fixed;inset:0;z-index:65;background:rgb(10 14 35/.45);opacity:0;pointer-events:none;transition:opacity .26s}
+ .app.mopen .scrim{opacity:1;pointer-events:auto}
+ .top .hamb{display:inline-flex}
+ .top{gap:6px;padding:10px 12px;min-height:58px}
+ .top .mb{display:block;white-space:nowrap;flex:none;font-size:19px}
+ .top .srch,.top .planchip,.top .gear{display:none}
+ .view{padding:16px 14px 110px}
+ .ph{flex-wrap:wrap;gap:10px}
+ .ph>.sp{display:none}
+ .tb input.f{max-width:none!important;flex:1 1 100%}
 }
+.hamb{display:none;padding:0;width:42px;min-height:42px;justify-content:center}.hamb svg{width:24px;height:24px}
+.scrim{display:none}
 .gear{display:none}
 </style>
 <style>
@@ -228,15 +231,31 @@ button,input,select,textarea{font:inherit;color:inherit}
 .ob li.ok span{color:var(--mut);text-decoration:line-through;text-decoration-color:var(--red)}
 .ob li button{margin-left:auto}
 @media(max-width:960px){.hero .wrap{grid-template-columns:1fr}.feat{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.plans{grid-template-columns:1fr}.plan,.plan+.plan{padding:24px 0;border-left:0;border-bottom:1px solid var(--line)}.links{display:none}.auth{grid-template-columns:1fr}.auth .side2{order:2}.ruled>div{grid-template-columns:1fr}}
-@media(max-width:560px){.wrap{padding-inline:30px 16px}.wrap::before{left:12px}.steps{grid-template-columns:1fr}.snav .o2{display:none}.sheet{font-size:21px;line-height:38px;background-size:19px 19px;padding:18px 14px 64px 44px}.sheet::before{left:32px}.hand{display:none}.pin{width:86%}}
+.sdraw,.sscrim{display:none}
+@media(max-width:960px){.shamb{display:inline-flex;margin-left:-8px}
+ .sscrim{display:block;position:fixed;inset:0;z-index:40;background:rgb(10 14 35/.45);opacity:0;pointer-events:none;transition:opacity .26s}
+ .sdraw{display:flex;flex-direction:column;position:fixed;top:0;bottom:0;left:0;z-index:41;width:min(84vw,320px);background:var(--bg);transform:translateX(-105%);transition:transform .26s cubic-bezier(.2,.8,.2,1);box-shadow:8px 0 40px rgb(0 0 0/.25);padding:calc(14px + env(safe-area-inset-top,0px)) 18px calc(18px + env(safe-area-inset-bottom,0px))}
+ #site.sopen .sdraw{transform:none}#site.sopen .sscrim{opacity:1;pointer-events:auto}
+ .sdh{display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:8px}
+ .sdraw nav{display:flex;flex-direction:column}
+ .sdraw nav button{border:0;background:none;text-align:left;font:600 18px Onest,sans-serif;color:var(--ink);padding:14px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+ .sda{margin-top:auto;display:grid;gap:10px}.sda .btn{min-height:48px;justify-content:center}}
+@media(max-width:560px){.snav .wrap{flex-wrap:nowrap;min-height:60px;gap:4px}.snav .logo{font-size:20px;margin-right:0}.snav .logo svg{width:22px;height:26px}#navAuth .btn{min-height:40px;padding:0 14px;font-size:15px;white-space:nowrap}
+ .hero .wrap{padding-block:28px 36px;gap:28px}.blk>.wrap{padding-block:44px}.blk .intro{margin:10px 0 26px;font-size:17px}.sheet li{white-space:normal}.nb{padding-bottom:28px}.band2 .wrap{padding-block:40px}
+ .wrap{padding-inline:30px 16px}.wrap::before{left:12px}.steps{grid-template-columns:1fr}.snav .o2{display:none}.sheet{font-size:21px;line-height:38px;background-size:19px 19px;padding:18px 14px 64px 44px}.sheet::before{left:32px}.hand{display:none}.pin{width:86%}}
 </style>
 <div id="site">
 <claude-header class="snav"><div class="wrap">
+ <button class="btn g hamb shamb" data-act="smenu" aria-label="Menyunu aç"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
  <a class="logo" href="#home"><svg viewBox="0 0 28 32" aria-hidden="true"><rect x="2" y="1" width="24" height="30" rx="3" fill="#1b2766"/><path d="M8 1v30" stroke="#ff6b76" stroke-width="2"/><path d="M12 11h10M12 16h10M12 21h6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>Ledger Aze</a>
  <nav class="links" aria-label="Bölmələr"><button data-act="go" data-t="imkanlar">İmkanlar</button><button data-act="go" data-t="isleyis">Necə işləyir</button><button data-act="go" data-t="qiymet">Qiymətlər</button><button data-act="go" data-t="suallar">Suallar</button></nav>
  <span style="flex:1"></span>
  <span id="navAuth" style="display:flex;gap:6px"><a class="btn g o2" href="#giris">Daxil ol</a><a class="btn p" href="#qeydiyyat">Qeydiyyatdan keç</a></span>
 </div></claude-header>
+<div class="sscrim" data-act="smenuClose"></div>
+<aside class="sdraw" aria-label="Menyu"><div class="sdh"><span class="logo">Ledger Aze</span><button class="btn g" data-act="smenuClose" aria-label="Bağla">✕</button></div>
+ <nav><button data-act="go" data-t="imkanlar">İmkanlar</button><button data-act="go" data-t="isleyis">Necə işləyir</button><button data-act="go" data-t="qiymet">Qiymətlər</button><button data-act="go" data-t="suallar">Suallar</button></nav>
+ <div class="sda"><a class="btn" href="#giris">Daxil ol</a><a class="btn p" href="#qeydiyyat">Qeydiyyatdan keç</a></div></aside>
 <div id="pgHome">
 <section class="hero"><div class="wrap">
  <div><h1>Sifarişlər dəftərdə yox, Ledger Aze-də</h1>
@@ -315,6 +334,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 <div id="pgAuth" hidden></div>
 </div>
 <div class="app" hidden>
+<div class="scrim" data-act="menuClose"></div>
 <aside class="side">
  <div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="5" y="3" width="24" height="28" rx="4" fill="#fff"/><path d="M5 9h-2M5 15h-2M5 21h-2M5 27h-2" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M10 3v28" stroke="#d92b3a" stroke-width="2"/><path d="M14 12h10M14 17h10M14 22h6" stroke="#2237b0" stroke-width="2" stroke-linecap="round"/></svg><div><b>Ledger Aze</b><small id="bizName">Nar Butik</small></div></div>
  <nav class="nav" id="nav">
@@ -330,6 +350,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 </aside>
 <main class="main">
  <claude-header class="top">
+  <button class="btn g hamb" data-act="menu" aria-label="Menyunu aç"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <span class="mb">Ledger Aze</span>
   <label class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="gq" type="search" placeholder="Sifariş №, müştəri və ya telefon" autocomplete="off"></label>
   <span class="sp"></span>
@@ -423,7 +444,7 @@ td small{display:block;color:var(--mut);font-size:13px}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tag.vip{background:#3a0b18;color:#ff8aa3}:root:not([data-theme=light]) .tag.new{background:#16204a;color:#9db4ff}}
 .low{color:var(--red);font-weight:700}
 @media(max-width:760px){.board{grid-auto-columns:84%;scroll-snap-type:x mandatory}}
-@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding:10px 12px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mut);font-size:13px;text-align:left}.stack td small{display:inline;margin-left:6px}.stack tbody tr:last-child{border-bottom:0}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding:10px 12px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td{justify-content:flex-end;align-items:center;flex-wrap:wrap}.stack td::before{margin-right:auto;content:attr(data-l);color:var(--mut);font-size:13px;text-align:left}.stack td small{display:inline;margin-left:6px}.stack tbody tr:last-child{border-bottom:0}}
 </style>
 <style>
 .dbt{display:grid;gap:12px}
@@ -1010,7 +1031,9 @@ const A={
   t.updatedAt=iso(new Date());persistSet();render();toast(diff.length?'Biznes modeli yeniləndi':'Ayarlar saxlanıldı')},
  csv:async()=>{const data='﻿'+csv();if(P.dl){try{await P.dl.save({filename:'sifarisler-'+dkey(new Date())+'.csv',data});return}catch(e){if(e&&e.code==='declined')return}}copy(data,'Yükləmə əlçatan deyil, CSV kopyalandı')},
  csvCopy:()=>copy(csv(),'CSV kopyalandı (Excel-ə yapışdır)'),
- go:b=>{const t=document.getElementById(b.dataset.t);if(location.hash.slice(1)!=='home'&&location.hash){location.hash='#home';setTimeout(()=>{const x=document.getElementById(b.dataset.t);x&&x.scrollIntoView({behavior:'smooth'})},60)}else if(t)t.scrollIntoView({behavior:'smooth'})},
+ menu:()=>$('.app').classList.toggle('mopen'),menuClose:()=>$('.app').classList.remove('mopen'),
+ smenu:()=>$('#site').classList.add('sopen'),smenuClose:()=>$('#site').classList.remove('sopen'),
+ go:b=>{$('#site').classList.remove('sopen');const t=document.getElementById(b.dataset.t);if(location.hash.slice(1)!=='home'&&location.hash){location.hash='#home';setTimeout(()=>{const x=document.getElementById(b.dataset.t);x&&x.scrollIntoView({behavior:'smooth'})},60)}else if(t)t.scrollIntoView({behavior:'smooth'})},
  enter:()=>{setOut(false);location.hash='#panel';if(location.hash==='#panel')route()},
  logout:()=>{setOut(true);closeDlgQuiet();location.hash='#home';toast('Hesabdan çıxdın')},
  onbHide:()=>{S.settings.onbHide=true;persistSet();render()},
@@ -1020,8 +1043,9 @@ const A={
   if(P.mode==='cloud'){for(const o of old.orders)persist('orders',o,true);for(const o of old.customers)persist('customers',o,true);for(const o of old.products)persist('products',o,true);persist('meta',null,true)}else{try{localStorage.removeItem('defter.v2')}catch(e){}}
   location.hash='#home';toast('Hesab silindi')}
 };
-document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const f=A[b.dataset.act];if(!f)return;if(b.tagName==='BUTTON'||b.tagName==='A'&&!b.href)e.preventDefault();f(b,e)});
+document.addEventListener('click',e=>{if(e.target.closest('#nav a,.sdraw a'))setTimeout(()=>{$('.app').classList.remove('mopen');$('#site').classList.remove('sopen')},0);const b=e.target.closest('[data-act]');if(!b)return;const f=A[b.dataset.act];if(!f)return;if(b.tagName==='BUTTON'||b.tagName==='A'&&!b.href)e.preventDefault();f(b,e)});
 document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){$('.app').classList.remove('mopen');$('#site').classList.remove('sopen')}
  if(e.key==='Enter'&&e.target.matches&&e.target.matches('.card,[data-act=openOrder]')){e.target.click();return}
  if(!APPV.includes(view)||dlg.open||e.metaKey||e.ctrlKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;
  if(e.key==='n'||e.key==='N'){e.preventDefault();openOrder(null)}
@@ -1047,7 +1071,7 @@ document.addEventListener('dragend',e=>{const c=e.target.closest&&e.target.close
 document.addEventListener('dragover',e=>{const col=e.target.closest&&e.target.closest('.col');if(col&&dragId){e.preventDefault();document.querySelectorAll('.col.over').forEach(x=>x!==col&&x.classList.remove('over'));col.classList.add('over')}});
 document.addEventListener('drop',e=>{const col=e.target.closest&&e.target.closest('.col');if(!col||!dragId)return;e.preventDefault();const o=S.orders.find(x=>x.id===dragId);dragId=null;col.classList.remove('over');if(o)setStatus(o,col.dataset.st)});
 function route(){
- if(dlg.open)dlg.close();
+ if(dlg.open)dlg.close();$('.app').classList.remove('mopen');$('#site').classList.remove('sopen');
  const h=location.hash.slice(1)||'home';let v=APPV.includes(h)||SITEV.includes(h)?h:'home';
  if(APPV.includes(v)&&(!P.ready||!registered()||P.out)){if(P.ready){location.replace(registered()?'#giris':'#qeydiyyat');return}v='giris'}
  view=v;const app=APPV.includes(v);$('#site').hidden=app;$('.app').hidden=!app;
@@ -1125,6 +1149,7 @@ inject();
 </script>
 <!-- Ledger Aze: sifariş botu -->
 <style>
+@media(max-width:760px){#dbot-fab{right:14px!important;bottom:calc(14px + env(safe-area-inset-bottom,0px))!important;padding:12px 16px!important;font-size:15px}#dbot{right:8px!important;left:8px;width:auto!important;bottom:calc(74px + env(safe-area-inset-bottom,0px))!important;height:min(70vh,560px)!important}}
 #dbot-fab{position:fixed;right:22px;bottom:22px;z-index:50;display:flex;align-items:center;gap:8px;padding:12px 18px;border:0;border-radius:999px;background:#2536a8;color:#fff;font:inherit;font-weight:700;box-shadow:0 8px 24px rgb(20 30 90/.3);cursor:pointer}
 #dbot{position:fixed;right:22px;bottom:84px;z-index:50;width:min(380px,calc(100vw - 28px));height:min(560px,calc(100vh - 120px));display:flex;flex-direction:column;background:#fff;border:1px solid #dfe2ea;border-radius:16px;box-shadow:0 18px 50px rgb(20 30 90/.25);overflow:hidden}
 #dbot[hidden],#dbot-fab[hidden]{display:none}
