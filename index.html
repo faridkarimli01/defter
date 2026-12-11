@@ -244,6 +244,36 @@ button,input,select,textarea{font:inherit;color:inherit}
  .hero .wrap{padding-block:28px 36px;gap:28px}.blk>.wrap{padding-block:44px}.blk .intro{margin:10px 0 26px;font-size:17px}.sheet li{white-space:normal}.nb{padding-bottom:28px}.band2 .wrap{padding-block:40px}
  .wrap{padding-inline:30px 16px}.wrap::before{left:12px}.steps{grid-template-columns:1fr}.snav .o2{display:none}.sheet{font-size:21px;line-height:38px;background-size:19px 19px;padding:18px 14px 64px 44px}.sheet::before{left:32px}.hand{display:none}.pin{width:86%}}
 /* ---------- ictimai sifariş ---------- */
+.soonp{display:inline-block;font:700 11px/1 Onest,sans-serif;letter-spacing:.04em;text-transform:uppercase;background:var(--mark);color:#141a33;border-radius:99px;padding:4px 7px;vertical-align:2px;margin-left:4px}
+.links .nl-soon{color:var(--nar);font-weight:600}
+.buyl{border:0;background:none;cursor:pointer;font:inherit;font-weight:700;padding:0}.buyl .soonp{margin:0 2px 0 0}
+.ds{background:linear-gradient(180deg,color-mix(in srgb,var(--mark) 16%,var(--bg)),var(--bg) 85%);border-top:1px solid color-mix(in srgb,var(--mark) 55%,var(--line));border-bottom:1px solid var(--line)}
+.ds-g{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,72px);align-items:center}
+.soon{display:inline-flex;align-items:center;gap:8px;font:800 13px Onest,sans-serif;letter-spacing:.08em;text-transform:uppercase;background:var(--narD);color:var(--mark);border-radius:99px;padding:7px 14px}
+.soon::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--mark);animation:sblink 1.6s ease-in-out infinite}
+@keyframes sblink{50%{opacity:.25}}
+.ds h2{margin-top:16px}.ds .intro{margin-bottom:26px}
+.ds-steps{list-style:none;counter-reset:st;padding:0;margin:0 0 30px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ds-steps li{counter-increment:st;display:flex;flex-direction:column;gap:3px;padding:14px 16px 14px 56px;position:relative;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.ds-steps li::before{content:counter(st);position:absolute;left:14px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--nar);color:#fff;display:grid;place-items:center;font:800 15px Onest,sans-serif}
+.ds-steps b{font-size:16px}.ds-steps span{font-size:14px;color:var(--mut);line-height:1.4}
+.ds-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}.ds-cta span{color:var(--mut);font-size:15px;flex:1 1 220px}
+.ds-v{position:relative;padding:10px 0 70px;display:flex;justify-content:center}
+.ds-phone{width:min(340px,100%);background:var(--bg);border:1px solid var(--line);border-radius:28px;padding:20px;box-shadow:0 30px 70px rgb(20 30 90/.18);transform:rotate(-2deg)}
+.ds-ph{display:flex;gap:12px;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.ds-ph div{display:flex;flex-direction:column}.ds-ph span:not(.mk-av){font-size:13px;color:var(--mut)}
+.ds-phone ul{list-style:none;padding:0;margin:0}
+.ds-phone li{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px dashed var(--line)}
+.ds-phone li span{display:flex;flex-direction:column}.ds-phone li i{font-style:normal;font-size:13px;color:var(--mut)}
+.ds-phone li em{font-style:normal;font-weight:700;display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:9px;padding:4px 8px}
+.ds-phone li s{text-decoration:none;color:var(--nar);font-weight:800}.ds-phone li.z em{color:var(--mut)}
+.ds-sum{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0}.ds-sum span{color:var(--mut);font-size:14px}.ds-sum b{font-size:22px}
+.ds-btn{background:var(--nar);color:#fff;text-align:center;font-weight:700;border-radius:12px;padding:13px}
+.ds-note{position:absolute;right:max(0px,calc(50% - 250px));bottom:6px;width:240px;background:var(--bg);border:1px solid var(--line);border-left:4px solid #e2a400;border-radius:14px;padding:12px 14px;box-shadow:0 18px 44px rgb(20 30 90/.16);display:flex;flex-direction:column;gap:3px;transform:rotate(2deg)}
+.ds-note div{display:flex;justify-content:space-between;align-items:center}.ds-note small{color:var(--mut)}
+.ds-note span:not(.chip){font-size:14px;color:var(--mut)}.ds-note em{font-style:normal;font-size:13px;font-weight:700;color:var(--ok)}
+@media(max-width:960px){.ds-g{grid-template-columns:1fr}.ds-note{right:4px}}
+@media(max-width:560px){.ds-steps{grid-template-columns:1fr}.ds-phone{transform:none}.ds-note{width:210px;transform:none}}
 .links a{display:inline-flex;align-items:center;padding:0 12px;min-height:44px;border-radius:8px;font-weight:600;color:var(--nar);text-decoration:none}
 .links a:hover{background:var(--sf)}
 .sdraw nav a{font:600 18px Onest,sans-serif;color:var(--nar);padding:14px 4px;border-bottom:1px solid var(--line);text-decoration:none}
@@ -336,20 +366,20 @@ button,input,select,textarea{font:inherit;color:inherit}
 <claude-header class="snav"><div class="wrap">
  <button class="btn g hamb shamb" data-act="smenu" aria-label="Menyunu aç"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
  <a class="logo" href="#home"><svg viewBox="0 0 28 32" aria-hidden="true"><rect x="2" y="1" width="24" height="30" rx="3" fill="#1b2766"/><path d="M8 1v30" stroke="#ff6b76" stroke-width="2"/><path d="M12 11h10M12 16h10M12 21h6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>Ledger Aze</a>
- <nav class="links" aria-label="Bölmələr"><a href="#sifaris">Sifariş ver</a><button data-act="go" data-t="imkanlar">İmkanlar</button><button data-act="go" data-t="isleyis">Necə işləyir</button><button data-act="go" data-t="qiymet">Qiymətlər</button><button data-act="go" data-t="suallar">Suallar</button></nav>
+ <nav class="links" aria-label="Bölmələr"><button data-act="go" data-t="birbasa-sifaris" class="nl-soon">Sifariş ver <span class="soonp">tezliklə</span></button><button data-act="go" data-t="imkanlar">İmkanlar</button><button data-act="go" data-t="isleyis">Necə işləyir</button><button data-act="go" data-t="qiymet">Qiymətlər</button><button data-act="go" data-t="suallar">Suallar</button></nav>
  <span style="flex:1"></span>
  <span id="navAuth" style="display:flex;gap:6px"><a class="btn g o2" href="#giris">Daxil ol</a><a class="btn p" href="#qeydiyyat">Qeydiyyatdan keç</a></span>
 </div></claude-header>
 <div class="sscrim" data-act="smenuClose"></div>
 <aside class="sdraw" aria-label="Menyu"><div class="sdh"><span class="logo">Ledger Aze</span><button class="btn g" data-act="smenuClose" aria-label="Bağla">✕</button></div>
- <nav><a href="#sifaris">Sifariş ver</a><button data-act="go" data-t="imkanlar">İmkanlar</button><button data-act="go" data-t="isleyis">Necə işləyir</button><button data-act="go" data-t="qiymet">Qiymətlər</button><button data-act="go" data-t="suallar">Suallar</button></nav>
+ <nav><button data-act="go" data-t="birbasa-sifaris">Sifariş ver <span class="soonp">tezliklə</span></button><button data-act="go" data-t="imkanlar">İmkanlar</button><button data-act="go" data-t="isleyis">Necə işləyir</button><button data-act="go" data-t="qiymet">Qiymətlər</button><button data-act="go" data-t="suallar">Suallar</button></nav>
  <div class="sda"><a class="btn" href="#giris">Daxil ol</a><a class="btn p" href="#qeydiyyat">Qeydiyyatdan keç</a></div></aside>
 <div id="pgHome">
 <section class="hero"><div class="wrap">
  <div><h1>Sifarişlər dəftərdə yox, Ledger Aze-də</h1>
  <p class="lead">Instagram və WhatsApp-dan gələn sifarişləri, müştəriləri, borcları və stoku bir yerdə apar. Kiçik bizneslər üçün, Azərbaycan dilində.</p>
  <div class="cta"><a class="btn p lg" href="#qeydiyyat">Pulsuz qeydiyyatdan keç</a><button class="btn lg" data-act="demo">Demo panelə bax</button></div>
- <a class="buyl" href="#sifaris">Alıcısan? Satıcılara bax və sifariş ver <span aria-hidden="true">→</span></a>
+ <button type="button" class="buyl" data-act="go" data-t="birbasa-sifaris"><span class="soonp">Tezliklə</span> Müştərilər birbaşa saytdan sifariş verəcək <span aria-hidden="true">→</span></button>
  <p class="fine"><span>Kart məlumatı lazım deyil</span><span>Telefonda və kompüterdə</span><span>Bir dəqiqəyə hazır</span></p></div>
  <div class="nb" aria-hidden="true">
   <div class="sheet"><div class="dt">11 dekabr</div><ol>
@@ -364,9 +394,38 @@ button,input,select,textarea{font:inherit;color:inherit}
  </div>
 </div></section>
 
+<section class="blk ds" id="birbasa-sifaris"><div class="wrap">
+ <div class="ds-g">
+  <div class="ds-t">
+   <span class="soon">Tezliklə</span>
+   <h2>Müştərilər birbaşa saytdan sifariş verəcək</h2>
+   <p class="intro">Alıcı kateqoriyanı seçir, satıcını tapır və sifarişini göndərir. Sifariş DM-lərdə itmir: birbaşa satıcının Ledger Aze panelinə, lövhənin "Yeni" sütununa düşür.</p>
+   <ol class="ds-steps">
+    <li><b>Kateqoriya seç</b><span>Geyim, şirniyyat, kosmetika, gül və digər sahələr</span></li>
+    <li><b>Satıcını tap</b><span>Şəhər, çatdırılma şərtləri və məhsul siyahısı ilə</span></li>
+    <li><b>Sifarişi göndər</b><span>Ad, telefon, ünvan və çatdırılma bir formada</span></li>
+    <li><b>Satıcı panelində görür</b><span>Müştəri bazaya, sifariş lövhəyə özü düşür</span></li>
+   </ol>
+   <div class="ds-cta"><a class="btn p lg" href="#qeydiyyat">Satıcı kimi qoşul</a><span>İndi qeydiyyatdan keçən bizneslər açılışda siyahıda ilk görünəcək.</span></div>
+  </div>
+  <div class="ds-v" aria-hidden="true">
+   <div class="ds-phone">
+    <div class="ds-ph"><span class="mk-av">L</span><div><b>Leyla Butik</b><span>Geyim və aksesuar · Bakı</span></div></div>
+    <ul>
+     <li><span><b>Dəri çanta</b><i>89 ₼</i></span><em><s>−</s>1<s>+</s></em></li>
+     <li><span><b>Kaşmir şərf</b><i>39 ₼</i></span><em><s>−</s>2<s>+</s></em></li>
+     <li class="z"><span><b>Yun sviter</b><i>69 ₼</i></span><em><s>−</s>0<s>+</s></em></li>
+    </ul>
+    <div class="ds-sum"><span>Cəmi, çatdırılma ilə</span><b>172 ₼</b></div>
+    <div class="ds-btn">Sifarişi göndər</div>
+   </div>
+   <div class="ds-note"><div><span class="chip">Sayt</span><small>indi</small></div><b>#1025 · Nigar Əhmədova</b><span>Dəri çanta, Kaşmir şərf ×2</span><em>Panelə düşdü</em></div>
+  </div>
+ </div></div></section>
+
 <section class="blk" id="giris-yollari"><div class="wrap">
  <div class="two-g">
-  <article class="two-c buy"><p class="mk-eye">Alıcısan?</p><h2>Satıcını seç, sifarişini birbaşa göndər</h2><p>Kateqoriyaya görə satıcıları gəz, məhsulları seç və sifariş ver. Sifariş DM-lərdə itmir: birbaşa satıcının panelinə düşür.</p><div class="cta"><a class="btn p lg" href="#sifaris">Satıcılara bax</a></div></article>
+  <article class="two-c buy"><p class="mk-eye">Alıcısan? <span class="soonp">tezliklə</span></p><h2>Satıcını seç, sifarişini birbaşa göndər</h2><p>Kateqoriyaya görə satıcıları gəzib birbaşa saytdan sifariş verə biləcəksən. Bu imkan tezliklə açılır.</p><div class="cta"><button class="btn lg" data-act="go" data-t="birbasa-sifaris">Necə işləyəcək?</button></div></article>
   <article class="two-c sel"><p class="mk-eye">Satıcısan?</p><h2>Sifarişlərini bir paneldə idarə et</h2><p>Lövhə, müştəri bazası, borc və stok uçotu. Mağaza linkini paylaş, sifarişlər özü panelinə gəlsin.</p><div class="cta"><a class="btn p lg" href="#qeydiyyat">Qeydiyyatdan keç</a><a class="btn g lg" href="#giris">Panelə daxil ol</a></div></article>
  </div></div></section>
 
@@ -1169,6 +1228,7 @@ document.addEventListener('drop',e=>{const col=e.target.closest&&e.target.closes
 function route(){
  if(dlg.open)dlg.close();$('.app').classList.remove('mopen');$('#site').classList.remove('sopen');
  const [h,arg]=(location.hash.slice(1)||'home').split('/');let v=APPV.includes(h)||SITEV.includes(h)?h:'home';
+ if(!MARKET_ON&&(v==='sifaris'||v==='magaza')){location.replace('#home');setTimeout(()=>{const x=document.getElementById('birbasa-sifaris');x&&x.scrollIntoView({behavior:'smooth'})},80);return}
  if(v==='magaza'){const id=decodeURIComponent(arg||'');if(!id){location.replace('#sifaris');return}if(MK.shopId!==id){MK.shopId=id;MK.shop=null;MK.shopErr='';MK.cart={};MK.free='';MK.sent=null;loadShop(id)}}
  if(v==='sifaris')loadShops();
  if(APPV.includes(v)&&(!P.ready||!registered()||P.out)){if(P.ready){location.replace(registered()?'#giris':'#qeydiyyat');return}v='giris'}
@@ -1189,6 +1249,7 @@ open:function(o){D=window.defterBridge.draft(o);openDlg(orderHtml(D));updSum()},
 save:function(o){var n=S.orders.length;window.defterBridge.open(o);saveOrder();return S.orders.length>n}
 };
 /* ---------- ictimai sifariş: alıcı səhifələri ---------- */
+const MARKET_ON=false; // true edəndə alıcı səhifələri və sifariş qəbulu açılır
 const MK={shops:null,loading:false,err:'',cat:'',q:'',shop:null,shopId:'',shopErr:'',cart:{},free:'',form:null,sent:null,busy:false};
 const BUYK='ledger.buyer';
 function buyer(){try{return JSON.parse(localStorage.getItem(BUYK)||'null')||{}}catch(e){return{}}}
@@ -1337,7 +1398,7 @@ document.addEventListener('change',e=>{const t=e.target;if(!t)return;
 document.addEventListener('submit',e=>{if(e.target.id==='mkf'){e.preventDefault();mkSubmit()}});
 
 /* ---------- satıcı: saytdan gələn sifarişlər ---------- */
-function canImport(){return !P.demo&&P.ready&&registered()}
+function canImport(){return MARKET_ON&&!P.demo&&P.ready&&registered()}
 function importPublic(rows){
  if(!canImport())return 0;index();let n=0;
  for(const r of rows){const p=r.payload||{};
@@ -1357,6 +1418,7 @@ function importPublic(rows){
  return n}
 window.defterApp={canImport,importPublic};
 function shopPanel(){
+ if(!MARKET_ON)return`<section class="pan"><h2 style="margin-bottom:8px">Onlayn mağaza <span class="soonp">tezliklə</span></h2><p class="hs" style="margin:0">Tezliklə müştərilər Ledger Aze saytında kateqoriyana görə səni tapıb birbaşa sifariş göndərə biləcək. Sifarişlər "Sayt" kanalı ilə lövhənin "Yeni" sütununa özü düşəcək. Açılanda burada mağaza linkini görəcəksən.</p></section>`;
  if(P.demo)return`<section class="pan"><h2 style="margin-bottom:8px">Onlayn mağaza</h2><p class="hs">Qeydiyyatdan keçəndən sonra mağaza linkin burada görünəcək.</p></section>`;
  const id=window.defterUid,on=S.settings.publicShop!==false,link=id?location.origin+location.pathname+'#magaza/'+id:'';
  return`<section class="pan"><h2 style="margin-bottom:8px">Onlayn mağaza</h2><p class="hs">Müştərilər "Sifariş ver" bölməsində kateqoriyana görə səni tapır və sifariş göndərir. Sifariş "Sayt" kanalı ilə lövhənin "Yeni" sütununa düşür, qiymətlər məhsul siyahından götürülür.</p>
