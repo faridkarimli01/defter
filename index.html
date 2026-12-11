@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dəftər sifariş paneli</title>
-<meta name="claude:search" content="Dəftər: Azərbaycan dilində kiçik onlayn bizneslər üçün sifariş paneli və mini CRM xidməti. Açılış səhifəsində imkanlar, iş qaydası, qiymət planları və suallar var; biznes qeydiyyatdan keçib öz panelinə daxil olur. Panel Instagram və WhatsApp sifarişlərini lövhədə izləyir, müştəri bazası, borc, stok və WhatsApp şablonları saxlayır. Tünd nar rəngli SaaS saytı və iş paneli.">
+<title>Ledger Aze sifariş paneli</title>
+<meta name="claude:search" content="Ledger Aze: Azərbaycan dilində kiçik onlayn bizneslər üçün sifariş paneli və mini CRM xidməti. Açılış səhifəsində imkanlar, iş qaydası, qiymət planları və suallar var; biznes qeydiyyatdan keçib öz panelinə daxil olur. Panel Instagram və WhatsApp sifarişlərini lövhədə izləyir, müştəri bazası, borc, stok və WhatsApp şablonları saxlayır. Tünd nar rəngli SaaS saytı və iş paneli.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -71,7 +71,9 @@ button,input,select,textarea{font:inherit;color:inherit}
  body{overflow:hidden}
  .app{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}
  .side{order:2;padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px));flex-direction:row}
- .brand,.mode,.nav .lg,.nav a[href="#ayarlar"]{display:none}
+ .brand,.mode,.plancard,.nav .lg,.nav a[href="#ayarlar"]{display:none}
+ .top .mb{white-space:nowrap;flex:none}
+ .top .planchip{display:none}
  .nav{flex-direction:row;width:100%}
  .nav a{flex:1;flex-direction:column;gap:2px;padding:7px 2px;font-size:13px;justify-content:center;position:relative;border-radius:8px}
  .nav .sh{display:block}
@@ -137,7 +139,42 @@ button,input,select,textarea{font:inherit;color:inherit}
 .steps h3{font-size:19px;margin-bottom:6px}.steps p{margin:0;color:var(--mut);font-size:16px}
 .who{font-size:clamp(26px,3vw,40px);line-height:1.3;font-weight:700;letter-spacing:-.02em;max-width:26em;margin:0}
 .who span{color:var(--mut);font-weight:500}
-.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink)}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:2px solid var(--ink);max-width:880px}
+.bill{display:inline-flex;border:1px solid var(--line);border-radius:99px;padding:3px;margin:0 0 22px;background:var(--bg)}
+.bill button{border:0;background:none;color:var(--mut);font:600 15px Onest,sans-serif;padding:7px 16px;border-radius:99px;cursor:pointer;min-height:36px}
+.bill button.on{background:var(--ink);color:var(--bg)}
+.bill em{font-style:normal;color:var(--ok);font-weight:700;margin-left:4px}
+.bill button.on em{color:var(--mark)}
+.yr{display:none}.yearly .pr .mo{display:none}.yearly .yr{display:inline}
+.save{font-size:14px;color:var(--ok);font-weight:600;min-height:1.4em;margin:0}
+.plancard{margin:12px 0 0;padding:12px;border-radius:12px;background:rgb(255 255 255/.07);font-size:13px}
+.plancard b{display:block;font-size:15px}.plancard small{opacity:.75}
+.plancard .bar{height:6px;border-radius:9px;background:rgb(255 255 255/.15);margin:8px 0 4px;overflow:hidden}.plancard .bar i{display:block;height:100%;background:var(--mark)}
+.plancard .btn{margin-top:10px;width:100%;background:var(--mark);color:#141a33;border:0}
+.soonbox{border:1px dashed var(--line);border-radius:12px;padding:14px 16px;margin:18px 0 26px;flex:1;display:flex;flex-direction:column;gap:4px;background:var(--bg)}
+.soonbox b{font-size:17px}.soonbox span{color:var(--mut);font-size:15px}
+.soonbtn{opacity:.6;cursor:default;pointer-events:none}
+.ck{display:inline-block;width:18px;height:18px;border:2px solid var(--line);border-radius:5px;vertical-align:-3px;margin-right:6px;background:var(--bg);flex:none}
+.ck.on{background:var(--nar);border-color:var(--nar);box-shadow:inset 0 0 0 3px var(--bg)}
+.card.picked,tr.picked td{background:color-mix(in srgb,var(--nar) 9%,var(--bg))}.card.picked{outline:2px solid var(--nar)}
+.chip.on{background:#e3ebff;color:#1f47b8}
+.bulk{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;border:1px solid var(--nar);border-radius:12px;margin-bottom:14px;background:color-mix(in srgb,var(--nar) 5%,var(--bg))}
+.bulk b{margin-right:auto}
+.cbox{margin-bottom:16px}.cbox .ch{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}.cbox .ch h2{flex:1;margin:0;min-width:10em}
+.cbox .bars{min-height:170px}
+.cgrid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;margin-bottom:16px}.cgrid .cbox{margin:0}
+@media(max-width:900px){.cgrid{grid-template-columns:1fr}}
+.hint{display:block;font-size:14px;color:var(--mut);margin-top:6px;line-height:1.45}
+.manual{font-size:11px;color:var(--mut);margin-left:4px}
+#cfmP{white-space:pre-line}
+.planchip{border:1px solid var(--line);background:var(--sf);color:var(--ink);border-radius:99px;padding:0 12px;min-height:34px;font:600 14px Onest,sans-serif;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.planchip i{width:8px;height:8px;border-radius:50%;background:var(--mut)}.planchip.pro{border-color:var(--nar);color:var(--nar)}.planchip.pro i{background:var(--nar)}
+.pcmp{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pcmp>div{border:1px solid var(--line);border-radius:12px;padding:14px}.pcmp>div.hot{border:2px solid var(--nar)}
+.pcmp h3{font-size:17px;margin:0}.pcmp .big{font:800 30px/1.1 Onest,sans-serif;margin:8px 0 2px}.pcmp .big small{font:500 14px Onest,sans-serif;color:var(--mut)}
+.pcmp ul{list-style:none;padding:0;margin:10px 0 0;font-size:14px;display:flex;flex-direction:column;gap:6px}.pcmp li::before{content:"✓ ";color:var(--ok);font-weight:700}
+.cur{display:inline-block;font-size:12px;font-weight:700;background:var(--sf2);border-radius:99px;padding:2px 8px;margin-left:6px;vertical-align:middle}
+@media(max-width:560px){.pcmp{grid-template-columns:1fr}.planchip span{display:none}}
 .plan{padding:26px 28px 28px 0;display:flex;flex-direction:column}
 .plan+.plan{padding-left:28px;border-left:1px solid var(--line)}
 .plan h3{font-size:20px}
@@ -195,14 +232,14 @@ button,input,select,textarea{font:inherit;color:inherit}
 </style>
 <div id="site">
 <claude-header class="snav"><div class="wrap">
- <a class="logo" href="#home"><svg viewBox="0 0 28 32" aria-hidden="true"><rect x="2" y="1" width="24" height="30" rx="3" fill="#1b2766"/><path d="M8 1v30" stroke="#ff6b76" stroke-width="2"/><path d="M12 11h10M12 16h10M12 21h6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>Dəftər</a>
+ <a class="logo" href="#home"><svg viewBox="0 0 28 32" aria-hidden="true"><rect x="2" y="1" width="24" height="30" rx="3" fill="#1b2766"/><path d="M8 1v30" stroke="#ff6b76" stroke-width="2"/><path d="M12 11h10M12 16h10M12 21h6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>Ledger Aze</a>
  <nav class="links" aria-label="Bölmələr"><button data-act="go" data-t="imkanlar">İmkanlar</button><button data-act="go" data-t="isleyis">Necə işləyir</button><button data-act="go" data-t="qiymet">Qiymətlər</button><button data-act="go" data-t="suallar">Suallar</button></nav>
  <span style="flex:1"></span>
  <span id="navAuth" style="display:flex;gap:6px"><a class="btn g o2" href="#giris">Daxil ol</a><a class="btn p" href="#qeydiyyat">Qeydiyyatdan keç</a></span>
 </div></claude-header>
 <div id="pgHome">
 <section class="hero"><div class="wrap">
- <div><h1>Sifarişlər dəftərdə yox, Dəftər-də</h1>
+ <div><h1>Sifarişlər dəftərdə yox, Ledger Aze-də</h1>
  <p class="lead">Instagram və WhatsApp-dan gələn sifarişləri, müştəriləri, borcları və stoku bir yerdə apar. Kiçik bizneslər üçün, Azərbaycan dilində.</p>
  <div class="cta"><a class="btn p lg" href="#qeydiyyat">Pulsuz qeydiyyatdan keç</a><button class="btn lg" data-act="go" data-t="isleyis">Necə işləyir</button></div>
  <p class="fine"><span>Kart məlumatı lazım deyil</span><span>Telefonda və kompüterdə</span><span>Bir dəqiqəyə hazır</span></p></div>
@@ -220,7 +257,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 </div></section>
 
 <section class="blk sheetbg"><div class="wrap">
- <h2>Dəftər qarışanda pul itir</h2><p class="intro">Sosial şəbəkədə satanların çoxu sifarişi DM-də qəbul edir, kağıza yazır, borcu yadda saxlamağa çalışır. Dəftər bunların yerini tutur.</p>
+ <h2>Dəftər qarışanda pul itir</h2><p class="intro">Sosial şəbəkədə satanların çoxu sifarişi DM-də qəbul edir, kağıza yazır, borcu yadda saxlamağa çalışır. Ledger Aze bunların yerini tutur.</p>
  <div class="ruled">
   <div><span class="was">Sifariş DM-lər arasında itdi</span><div><h3>Hər sifariş lövhədə bir kartdır</h3><p>Kimdən gəldiyi, nə istədiyi və hansı mərhələdə olduğu bir baxışda görünür. Kartı növbəti sütuna sürüşdürmək kifayətdir.</p></div></div>
   <div><span class="was">Kimin nə qədər borcu var?</span><div><h3>Nisyə özü hesablanır</h3><p>Qismən ödəniş borca yazılır. Xatırlatma mesajı WhatsApp-da bir kliklə açılır, ödəniş ən köhnə sifarişdən bağlanır.</p></div></div>
@@ -255,32 +292,31 @@ button,input,select,textarea{font:inherit;color:inherit}
 
 <section class="blk sheetbg" id="qiymet"><div class="wrap">
  <h2>Qiymətlər</h2><p class="intro">Kiçik başla, biznes böyüdükcə planı dəyiş.</p>
- <p class="note"><b>Erkən giriş:</b> hazırda bütün planların imkanları qeydiyyatdan keçən hər biznes üçün pulsuzdur.</p>
- <div class="plans">
-  <div class="plan"><h3>Başlanğıc</h3><p class="sub">Yeni başlayan ev biznesləri üçün</p><div class="pr">0 ₼ <small>ayda</small></div><ul><li>Ayda 50 sifarişə qədər</li><li>Sifariş lövhəsi və müştəri bazası</li><li>Borc və stok uçotu</li><li>WhatsApp şablonları</li></ul><a class="btn" href="#qeydiyyat">Pulsuz başla</a></div>
-  <div class="plan hot"><h3>Biznes</h3><p class="sub">Hər gün sifariş alan bizneslər üçün</p><div class="pr">19 ₼ <small>ayda</small></div><ul><li>Limitsiz sifariş</li><li>AI sifariş köməkçisi</li><li>Satış və mənfəət hesabatı</li><li>Excel (CSV) ixracı</li></ul><a class="btn p" href="#qeydiyyat">Biznes planı ilə başla</a></div>
-  <div class="plan"><h3>Pro</h3><p class="sub">Komanda ilə işləyən mağazalar üçün</p><div class="pr">39 ₼ <small>ayda</small></div><ul><li>Biznes planındakı hər şey</li><li class="soon">Bir neçə işçi hesabı, tezliklə</li><li class="soon">Kuryer üçün ayrıca görünüş, tezliklə</li><li>Prioritet dəstək</li></ul><a class="btn" href="#qeydiyyat">Pro planı ilə başla</a></div>
+ <div class="bill" role="group" aria-label="Ödəniş dövrü"><button type="button" class="on" data-act="bill" data-b="m">Aylıq</button><button type="button" data-act="bill" data-b="y">İllik <em>−25%</em></button></div>
+ <div class="plans" id="plansL">
+  <div class="plan"><h3>Standart</h3><p class="sub">Hər yeni hesab bu planla başlayır</p><div class="pr">0 ₼ <small>həmişəlik</small></div><p class="save"></p><ul><li>Limitsiz sifariş</li><li>Sifariş lövhəsi və müştəri bazası</li><li>Müştəri seqmentləri, borc və stok uçotu</li><li>Satış və borc qrafikləri</li><li>WhatsApp şablonları</li></ul><a class="btn" href="#qeydiyyat">Pulsuz başla</a></div>
+  <div class="plan hot"><h3>Pro</h3><p class="sub">Böyüyən bizneslər üçün</p><div class="pr"><span class="mo">20 ₼ <small>ayda</small></span><span class="yr">180 ₼ <small>ildə</small></span></div><p class="save"><span class="yr">Ayda 15 ₼ çıxır, ildə 60 ₼ qənaət</span></p><div class="soonbox"><b>Tezliklə əlçatan olacaq</b><span>Pro planın imkanlarını hazırlayırıq. Açılanda Ledger Aze hesabına bildiriş gələcək.</span></div><span class="btn soonbtn" aria-disabled="true">Tezliklə</span></div>
  </div></div></section>
 
 <section class="blk" id="suallar"><div class="wrap">
  <h2>Suallar</h2><p class="intro">Cavabını tapmadığın sual olsa, qeydiyyatdan sonra bizə yaz.</p>
  <div class="faq">
   <details><summary>Məlumatlarım harada saxlanır?</summary><p>Hər biznesin məlumatı öz hesabına bağlı ayrıca bazada saxlanır. Başqa bizneslər və digər istifadəçilər onu görmür.</p></details>
-  <details><summary>Telefondan istifadə etmək olar?</summary><p>Bəli. Dəftər brauzerdə açılır və telefon ekranına uyğunlaşır: alt menyu, sürüşən lövhə, böyük düymələr.</p></details>
+  <details><summary>Telefondan istifadə etmək olar?</summary><p>Bəli. Ledger Aze brauzerdə açılır və telefon ekranına uyğunlaşır: alt menyu, sürüşən lövhə, böyük düymələr.</p></details>
   <details><summary>Instagram hesabıma birbaşa qoşulur?</summary><p>Hələ yox. Müştərinin mesajını kopyalayıb AI köməkçiyə yapışdırırsan, sifariş forması özü dolur. Birbaşa qoşulma planlaşdırılır.</p></details>
   <details><summary>Qismən ödəniş necə işləyir?</summary><p>Sifarişdə ödənilən məbləği yazırsan, qalanı avtomatik borca düşür. Borclar bölməsində ödənişi qəbul edəndə əvvəlcə ən köhnə sifariş bağlanır.</p></details>
   <details><summary>Məlumatı Excel-ə çıxarmaq olar?</summary><p>Bəli. Ayarlar bölməsindən bütün sifarişləri CSV faylı kimi yükləyə və ya kopyalaya bilərsən.</p></details>
-  <details><summary>Ödəniş etməliyəm?</summary><p>Erkən giriş dövründə yox. Pullu planlar başlamazdan əvvəl xəbər veriləcək, məlumatların olduğu kimi qalacaq.</p></details>
+  <details><summary>Ödəniş etməliyəm?</summary><p>Yox. Hər hesab pulsuz Standart planla açılır və sifariş sayına limit yoxdur. Pro plan (ayda 20 ₼ və ya ildə 180 ₼) tezliklə açılacaq; keçid istəyə bağlıdır və məlumatların olduğu kimi qalır.</p></details>
  </div></div></section>
 
 <section class="band2"><div class="wrap"><h2>Yeni dəftəri bu gün aç</h2><a class="btn lg" href="#qeydiyyat">Pulsuz qeydiyyatdan keç</a></div></section>
-<footer class="foot"><div class="wrap"><a class="logo" href="#home">Dəftər</a><span class="t">Azərbaycanın kiçik biznesləri üçün sifariş paneli, 2026</span><span style="flex:1"></span><button data-act="go" data-t="qiymet">Qiymətlər</button><button data-act="go" data-t="suallar">Suallar</button><a class="l" href="#giris">Daxil ol</a></div></footer>
+<footer class="foot"><div class="wrap"><a class="logo" href="#home">Ledger Aze</a><span class="t">Azərbaycanın kiçik biznesləri üçün sifariş paneli, 2026</span><span style="flex:1"></span><button data-act="go" data-t="qiymet">Qiymətlər</button><button data-act="go" data-t="suallar">Suallar</button><a class="l" href="#giris">Daxil ol</a></div></footer>
 </div>
 <div id="pgAuth" hidden></div>
 </div>
 <div class="app" hidden>
 <aside class="side">
- <div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="5" y="3" width="24" height="28" rx="4" fill="#fff"/><path d="M5 9h-2M5 15h-2M5 21h-2M5 27h-2" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M10 3v28" stroke="#d92b3a" stroke-width="2"/><path d="M14 12h10M14 17h10M14 22h6" stroke="#2237b0" stroke-width="2" stroke-linecap="round"/></svg><div><b>Dəftər</b><small id="bizName">Nar Butik</small></div></div>
+ <div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="5" y="3" width="24" height="28" rx="4" fill="#fff"/><path d="M5 9h-2M5 15h-2M5 21h-2M5 27h-2" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M10 3v28" stroke="#d92b3a" stroke-width="2"/><path d="M14 12h10M14 17h10M14 22h6" stroke="#2237b0" stroke-width="2" stroke-linecap="round"/></svg><div><b>Ledger Aze</b><small id="bizName">Nar Butik</small></div></div>
  <nav class="nav" id="nav">
   <a href="#panel" data-v="panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13h7V4H3zM14 20h7v-9h-7zM14 4h7v4h-7zM3 17h7v3H3z"/></svg><span class="lg">Panel</span><span class="sh">Panel</span></a>
   <a href="#sifarisler" data-v="sifarisler"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span class="lg">Sifarişlər</span><span class="sh">Sifariş</span><span class="cnt" id="cntNew" hidden></span></a>
@@ -289,13 +325,15 @@ button,input,select,textarea{font:inherit;color:inherit}
   <a href="#mehsullar" data-v="mehsullar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span class="lg">Məhsullar</span><span class="sh">Məhsul</span><span class="cnt" id="cntLow" hidden></span></a>
   <a href="#ayarlar" data-v="ayarlar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span class="lg">Ayarlar</span></a>
  </nav>
+ <div class="plancard" id="planCard"></div>
  <div class="mode" id="mode"><i></i><span>Yüklənir…</span><button class="btn sm" data-act="logout" style="margin-left:auto;background:none;color:#fff;border-color:rgb(255 255 255/.3)">Çıxış</button></div>
 </aside>
 <main class="main">
  <claude-header class="top">
-  <span class="mb">Dəftər</span>
+  <span class="mb">Ledger Aze</span>
   <label class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="gq" type="search" placeholder="Sifariş №, müştəri və ya telefon" autocomplete="off"></label>
   <span class="sp"></span>
+  <button class="planchip" id="planChip" data-act="plans"></button>
   <a class="btn g gear" href="#ayarlar" aria-label="Ayarlar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></a>
   <button class="btn p" data-act="newOrder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Yeni sifariş</button>
  </claude-header>
@@ -432,7 +470,7 @@ dialog::backdrop{background:rgb(16 20 50/.5)}
 @media(max-width:520px){.li{grid-template-columns:minmax(0,1fr) 4.2em 5.6em 36px}dialog{width:100vw;max-height:100vh;height:100%;border-radius:0;max-width:100vw}}
 </style>
 <dialog id="dlg"></dialog>
-<dialog id="cfm" style="width:min(420px,calc(100vw - 24px))"><div class="db"><h2 id="cfmT" style="font-size:20px;margin-bottom:8px"></h2><p id="cfmP" class="mut" style="margin:0"></p></div><div class="df"><span class="sp"></span><button class="btn" id="cfmN">İmtina</button><button class="btn p" id="cfmY">Bəli</button></div></dialog>
+<dialog id="cfm" style="width:min(460px,calc(100vw - 24px))"><div class="db"><h2 id="cfmT" style="font-size:20px;margin-bottom:8px"></h2><p id="cfmP" class="mut" style="margin:0"></p></div><div class="df"><span class="sp"></span><button class="btn" id="cfmN">İmtina</button><button class="btn p" id="cfmY">Bəli</button></div></dialog>
 <div id="toast" role="status"><span id="toastT"></span></div>
 
 <script>
@@ -444,11 +482,25 @@ const NEXT={new:'Təsdiqlə',conf:'Hazırla',pack:'Yola sal',ship:'Çatdı'};
 const CH=['Instagram','WhatsApp','TikTok','Telefon','Mağaza'];
 const PAY=['Nağd','Kartdan karta','Terminal','Onlayn ödəniş'];
 const DLV=[['kuryer','Kuryer'],['poct','Poçt'],['ozu','Özü götürür']];
-const DLVL=Object.fromEntries(DLV);
+const DLVS=[['self','Özüm çatdırıram'],['poct','Poçt'],['ozu','Müştəri özü götürür']];
+const DLVL={...Object.fromEntries(DLV),self:'Özüm çatdırıram',online:'Onlayn'};
+const SELLS=[['physical','Fiziki məhsul'],['online','Onlayn məhsul / xidmət'],['both','Hər ikisi']];
+const DMODE=[['courier','Kuryer xidməti'],['self','Özüm çatdırıram']];
+const SELLSL=Object.fromEntries(SELLS),DMODEL=Object.fromEntries(DMODE);
+const SHIP_TPL={courier:'Salam {ad}! Sifarişiniz №{no} yoldadır, kuryer tezliklə sizinlə əlaqə saxlayacaq. Ödəniləcək: {borc}.',self:'Salam {ad}! Sifarişiniz №{no} yoldadır, özümüz çatdıracağıq. Ödəniləcək: {borc}.'};
+const SEGS=[['Yeni','new'],['Daimi','dm'],['VIP','vip']];
 const MON=['yan','fev','mar','apr','may','iyn','iyl','avq','sen','okt','noy','dek'];
 const WD=['bazar','bazar ertəsi','çərşənbə axşamı','çərşənbə','cümə axşamı','cümə','şənbə'];
 const TPL={confirm:'Salam {ad}! {biznes}: sifarişiniz №{no} təsdiqləndi. Cəmi: {mebleg}. Təşəkkür edirik!',ship:'Salam {ad}! Sifarişiniz №{no} yoldadır, kuryer tezliklə sizinlə əlaqə saxlayacaq. Ödəniləcək: {borc}.',debt:'Salam {ad}! {biznes} xatırladır: ödənilməmiş məbləğ {borc}. Uyğun vaxtda ödəyə bilərsiniz. Təşəkkürlər!'};
-const defSet=n=>({bizName:n,fee:5,nextNo:1001,tpl:{...TPL}});
+const defSet=n=>({bizName:n,fee:5,nextNo:1001,sells:'physical',dmode:'courier',usedSku:[],tpl:{...TPL}});
+const sells=()=>S.settings.sells||'physical';
+const dmode=()=>S.settings.dmode||'courier';
+const okind=o=>o&&o.kind==='online'?'online':'physical';
+const flowOf=o=>okind(o)==='online'?['new','done']:FLOW;
+const stLabel=(s,o)=>s==='done'&&okind(o)==='online'?'Tamamlandı':STL[s];
+const nextLabel=o=>okind(o)==='online'?(o.status==='new'?'Tamamla':''):NEXT[o.status];
+const ptype=p=>sells()==='online'?'online':sells()==='physical'?'physical':(p&&p.type==='online'?'online':'physical');
+const dlvOpts=()=>dmode()==='self'?DLVS:DLV;
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -527,13 +579,13 @@ function openDlg(html){dlg.innerHTML=html;if(!dlg.open)dlg.showModal();const f=d
 function closeDlg(){if(dlg.open)dlg.close();render()}
 function closeDlgQuiet(){if(dlg.open)dlg.close()}
 dlg.addEventListener('cancel',()=>setTimeout(render,0));
-function stp(s){return`<span class="stp st-${s}"><i></i>${esc(STL[s])}</span>`}
+function stp(s,o){return`<span class="stp st-${s}"><i></i>${esc(stLabel(s,o))}${s==='cancel'&&o&&o.cancelReason==='customer'?' (müştəri)':''}</span>`}
 function itemsTxt(o){return o.items.map(l=>l.name+(l.qty>1?' ×'+l.qty:'')).join(', ')}
 function fillTpl(t,o,c){const k=o?calc(o):null;const debt=o?k.debt:(CS[c.id]?CS[c.id].debt:0);return t.replace(/\{ad\}/g,(c&&c.name||'').split(' ')[0]).replace(/\{no\}/g,o?o.no:'').replace(/\{mebleg\}/g,o?money(k.total):'').replace(/\{borc\}/g,money(debt)).replace(/\{biznes\}/g,S.settings.bizName)}
 function waBtn(c,text,label){const l=c&&waLink(c.phone,text);return l?`<a class="btn wa sm" href="${esc(l)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>${esc(label)}</a>`:''}
 
 /* ---------- views ---------- */
-const F={q:'',ch:'',pay:'',mode:'board',cancel:false,cq:'',seg:'',pq:''};
+const F={q:'',ch:'',pay:'',mode:'board',cancel:false,cq:'',seg:'',pq:'',pt:'',pick:false,sel:new Set(),cpick:false,csel:new Set(),op:'d',os:'',dp:'d',ds:''};
 let view='home';
 const APPV=['panel','sifarisler','musteriler','borclar','mehsullar','ayarlar'],SITEV=['home','qeydiyyat','giris'];
 function banner(){
@@ -556,9 +608,9 @@ function vPanel(){
  const top=Object.values(tp).sort((a,b)=>b.v-a.v).slice(0,5),tv=Math.max(1,...top.map(x=>x.v));
  const att=[];
  const nw=S.orders.filter(o=>o.status==='new').sort((a,b)=>a.createdAt<b.createdAt?-1:1);
- for(const o of nw.slice(0,4))att.push(`<li data-act="openOrder" data-id="${esc(o.id)}" style="cursor:pointer"><span class="dot" style="background:#e8a200"></span><span class="tx">#${o.no} ${esc(cname(o.customerId))} gözləyir<small>${esc(o.channel)}, ${esc(ago(o.createdAt))} əvvəl, ${esc(money(calc(o).total))}</small></span><button class="btn sm" data-act="adv" data-id="${esc(o.id)}">Təsdiqlə</button></li>`);
- for(const o of S.orders.filter(o=>o.status==='ship'&&dAgo(o.createdAt)>=2).slice(0,3))att.push(`<li data-act="openOrder" data-id="${esc(o.id)}" style="cursor:pointer"><span class="dot" style="background:#0b8592"></span><span class="tx">#${o.no} ${dAgo(o.createdAt)} gündür yoldadır<small>${esc(cname(o.customerId))}, kuryerlə yoxla</small></span></li>`);
- for(const p of S.products.filter(p=>+p.stock<=3).slice(0,3))att.push(`<li data-act="openProduct" data-id="${esc(p.id)}" style="cursor:pointer"><span class="dot" style="background:var(--red)"></span><span class="tx">${esc(p.name)}: stokda ${+p.stock} ədəd qalıb<small>Sifariş et və ya qiyməti yenilə</small></span></li>`);
+ for(const o of nw.slice(0,4))att.push(`<li data-act="openOrder" data-id="${esc(o.id)}" style="cursor:pointer"><span class="dot" style="background:#e8a200"></span><span class="tx">#${o.no} ${esc(cname(o.customerId))} gözləyir<small>${esc(o.channel)}, ${esc(ago(o.createdAt))} əvvəl, ${esc(money(calc(o).total))}</small></span><button class="btn sm" data-act="adv" data-id="${esc(o.id)}">${esc(nextLabel(o))}</button></li>`);
+ for(const o of S.orders.filter(o=>o.status==='ship'&&dAgo(o.createdAt)>=2).slice(0,3))att.push(`<li data-act="openOrder" data-id="${esc(o.id)}" style="cursor:pointer"><span class="dot" style="background:#0b8592"></span><span class="tx">#${o.no} ${dAgo(o.createdAt)} gündür yoldadır<small>${esc(cname(o.customerId))}, ${dmode()==='self'?'çatdırılmanı yoxla':'kuryerlə yoxla'}</small></span></li>`);
+ for(const p of S.products.filter(p=>ptype(p)!=='online'&&+p.stock<=3).slice(0,3))att.push(`<li data-act="openProduct" data-id="${esc(p.id)}" style="cursor:pointer"><span class="dot" style="background:var(--red)"></span><span class="tx">${esc(p.name)}: stokda ${+p.stock} ədəd qalıb<small>Sifariş et və ya qiyməti yenilə</small></span></li>`);
  if(debt>0)att.push(`<li><span class="dot" style="background:var(--saf)"></span><span class="tx">${dc.size} müştərinin cəmi ${esc(money(debt))} borcu var<small>Xatırlatma göndər</small></span><a class="btn sm" href="#borclar">Borclar</a></li>`);
  const now=new Date();
  const fn=(S.settings.owner||'').split(' ')[0];
@@ -582,6 +634,25 @@ function vPanel(){
  </div>
  <section class="pan"><h2>Diqqət tələb edir</h2><p class="hs">${att.length?'Bu gün ilk bunlarla məşğul ol':'Hər şey qaydasındadır'}</p><ul class="att">${att.join('')}</ul></section>`}
 
+function buckets(per){const now=new Date(),B=[];
+ if(per==='m'){for(let i=11;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);B.push({k:dkey(d).slice(0,7),l:MON[d.getMonth()],t:MON[d.getMonth()]+' '+d.getFullYear(),v:0,n:0})}}
+ else for(let i=13;i>=0;i--){const d=addDays(now,-i);B.push({k:dkey(d),l:i?String(d.getDate()):'bu gün',t:fdate(dkey(d)),v:0,n:0})}
+ const m=Object.fromEntries(B.map(x=>[x.k,x]));return{B,at:s=>m[String(s).slice(0,per==='m'?7:10)]}}
+function barChart(B,unit){const mx=Math.max(1,...B.map(x=>x.v)),n=B.length,gc=`grid-template-columns:repeat(${n},minmax(0,1fr))`;
+ return`<div class="bars" style="${gc}">${B.map((x,i)=>{const h=(x.v/mx*100).toFixed(1)+'%';return`<div class="bar ${i===n-1?'t':''} ${x.v===mx&&x.v>0&&i!==n-1?'mx':''}" style="--h:${h}" title="${esc(x.t+': '+money(x.v)+', '+x.n+' '+unit)}"><em>${esc(money(Math.round(x.v)))}</em><i style="height:${h}"></i></div>`}).join('')}</div>
+ <div class="bx" style="${gc}">${B.map((x,i)=>`<span class="${i===n-1?'t':''}">${esc(x.l)}</span>`).join('')}</div>`}
+function segRows(vals){const mx=Math.max(1,...SEGS.map(([k])=>vals[k]||0)),tot=SEGS.reduce((a,[k])=>a+(vals[k]||0),0);
+ return`<div class="rows">${SEGS.map(([k,c])=>`<div class="row"><span><span class="tag ${c}">${k}</span></span><span class="tr"><i style="width:${((vals[k]||0)/mx*100).toFixed(1)}%"></i></span><span class="v">${esc(money(vals[k]||0))}</span></div>`).join('')}</div><p class="hs" style="margin-top:10px">Cəmi ${esc(money(tot))}</p>`}
+function chartCtl(pa,sa,per,sg){return`<div class="seg">${[['d','Günlər'],['m','Aylar']].map(([k,l])=>`<button data-act="${pa}" data-v="${k}" class="${per===k?'on':''}">${l}</button>`).join('')}</div><div class="seg">${['',...SEGS.map(x=>x[0])].map(x=>`<button data-act="${sa}" data-v="${x}" class="${sg===x?'on':''}">${x||'Hamısı'}</button>`).join('')}</div>`}
+function ordChart(){const {B,at}=buckets(F.op);const bys={};
+ for(const o of S.orders){if(o.status==='cancel')continue;const c=CM[o.customerId];const sg=c?seg(c)[0]:'Yeni';const v=calc(o).total;bys[sg]=(bys[sg]||0)+((F.op==='m'?dAgo(o.createdAt)<366:dAgo(o.createdAt)<14)?v:0);if(F.os&&sg!==F.os)continue;const x=at(o.createdAt);if(x){x.v+=v;x.n++}}
+ const n=B.reduce((a,x)=>a+x.n,0),v=B.reduce((a,x)=>a+x.v,0);
+ return`<div class="cgrid"><section class="pan pchart cbox"><div class="ch"><h2>Sifarişlər: ${n} ədəd, ${esc(money(v))}</h2>${chartCtl('oper','oseg',F.op,F.os)}</div><p class="hs">${F.op==='m'?'Son 12 ay':'Son 14 gün'}${F.os?', '+F.os+' müştərilər':''}, ləğv edilənlər daxil deyil</p>${barChart(B,'sifariş')}</section>
+ <section class="pan cbox"><h2>Seqmentlər üzrə satış</h2><p class="hs">${F.op==='m'?'Son 12 ay':'Son 14 gün'}</p>${segRows(bys)}</section></div>`}
+function debtChart(){const {B,at}=buckets(F.dp);const bys={};
+ for(const o of S.orders){const d=calc(o).debt;if(!(d>0))continue;const c=CM[o.customerId];const sg=c?seg(c)[0]:'Yeni';bys[sg]=(bys[sg]||0)+d;if(F.ds&&sg!==F.ds)continue;const x=at(o.createdAt);if(x){x.v+=d;x.n++}}
+ return`<div class="cgrid"><section class="pan pchart cbox"><div class="ch"><h2>Açıq borc: yaranma tarixinə görə</h2>${chartCtl('dper','dseg',F.dp,F.ds)}</div><p class="hs">${F.dp==='m'?'Son 12 ay':'Son 14 gün'}${F.ds?', '+F.ds+' müştərilər':''}</p>${barChart(B,'sifariş')}</section>
+ <section class="pan cbox"><h2>Seqmentlər üzrə borc</h2><p class="hs">Bütün açıq borclar</p>${segRows(bys)}</section></div>`}
 function filtered(){
  const s=F.q.trim().toLowerCase();
  return S.orders.filter(o=>{
@@ -590,23 +661,26 @@ function filtered(){
   if(F.pay==='debt'&&!(c.debt>0))return false;if(F.pay==='paid'&&c.debt>0)return false;
   if(s){const cu=CM[o.customerId]||{};const hay=[o.no,cu.name,cu.phone,cu.ig,itemsTxt(o),o.note].join(' ').toLowerCase();if(!hay.includes(s)&&!(digits(s)&&digits(cu.phone).includes(digits(s))))return false}
   return true}).sort((a,b)=>a.createdAt<b.createdAt?1:-1)}
-function card(o){const c=calc(o);return`<article class="card st-${o.status}" draggable="true" data-id="${esc(o.id)}" data-act="openOrder" tabindex="0">
- <div class="c1"><b>#${o.no}</b><span class="chip">${esc(o.channel)}</span><span class="tm">${esc(ago(o.createdAt))}</span></div>
+function card(o){const c=calc(o),pk=F.pick,on=pk&&F.sel.has(o.id);return`<article class="card st-${o.status}${on?' picked':''}" draggable="${pk?'false':'true'}" data-id="${esc(o.id)}" data-act="${pk?'pick':'openOrder'}" tabindex="0">
+ <div class="c1">${pk?`<span class="ck${on?' on':''}"></span>`:''}<b>#${o.no}</b>${okind(o)==='online'&&sells()==='both'?'<span class="chip on">Onlayn</span>':''}<span class="chip">${esc(o.channel)}</span><span class="tm">${esc(ago(o.createdAt))}</span></div>
  <div class="cn">${esc(cname(o.customerId))}</div><div class="ci">${esc(itemsTxt(o))}</div>
- <div class="c2"><span class="tot">${M(c.total)}</span>${c.debt>0?`<span class="debt">Borc ${esc(money(c.debt))}</span>`:c.live?'<span class="paid">Ödənilib</span>':''}${NEXT[o.status]?`<button class="btn sm adv" data-act="adv" data-id="${esc(o.id)}">${NEXT[o.status]}</button>`:''}</div></article>`}
+ <div class="c2"><span class="tot">${M(c.total)}</span>${c.debt>0?`<span class="debt">Borc ${esc(money(c.debt))}</span>`:c.live?'<span class="paid">Ödənilib</span>':''}${!F.pick&&nextLabel(o)?`<button class="btn sm adv" data-act="adv" data-id="${esc(o.id)}">${nextLabel(o)}</button>`:''}</div></article>`}
 function ordList(){
  const L=filtered();
  if(F.mode==='board'){
-  const cols=F.cancel?[...FLOW,'cancel']:FLOW;
+  const base=FLOW.filter(s=>sells()!=='online'||s==='new'||s==='done'||L.some(o=>o.status===s));const cols=F.cancel?[...base,'cancel']:base;
   return`<div class="board">${cols.map(s=>{let os=L.filter(o=>o.status===s);let more=0;if(s==='done'||s==='cancel'){more=Math.max(0,os.length-12);os=os.slice(0,12)}
    const n=L.filter(o=>o.status===s).length;
-   return`<section class="col st-${s}" data-st="${s}"><h3><i style="background:var(--c)"></i>${esc(STL[s])}<small>${n}</small></h3><div class="cards">${os.map(card).join('')||'<div class="empty">Boşdur</div>'}${more?`<div class="more">+${more} daha (siyahı görünüşündə)</div>`:''}</div></section>`}).join('')}</div>`}
+   return`<section class="col st-${s}" data-st="${s}"><h3><i style="background:var(--c)"></i>${esc(s==='done'&&sells()==='online'?'Tamamlandı':s==='done'&&sells()==='both'?'Çatdırıldı / Tamamlandı':STL[s])}<small>${n}</small></h3><div class="cards">${os.map(card).join('')||'<div class="empty">Boşdur</div>'}${more?`<div class="more">+${more} daha (siyahı görünüşündə)</div>`:''}</div></section>`}).join('')}</div>`}
  const rows=(F.cancel?L:L.filter(o=>o.status!=='cancel'));
  if(!rows.length)return'<div class="empty">Sifariş tapılmadı</div>';
- return`<div class="tw"><table class="stack"><thead><tr><th>№</th><th>Tarix</th><th>Müştəri</th><th>Kanal</th><th class="r">Məbləğ</th><th class="r">Borc</th><th>Status</th></tr></thead><tbody>${rows.map(o=>{const c=calc(o);return`<tr data-act="openOrder" data-id="${esc(o.id)}"><td data-l="№"><b>#${o.no}</b></td><td data-l="Tarix" class="nw">${esc(fdate(o.createdAt))}, ${esc(o.createdAt.slice(11,16))}</td><td data-l="Müştəri">${esc(cname(o.customerId))}<small>${esc(itemsTxt(o))}</small></td><td data-l="Kanal">${esc(o.channel)}</td><td data-l="Məbləğ" class="r">${esc(money(c.total))}</td><td data-l="Borc" class="r">${c.debt>0?`<span class="debt">${esc(money(c.debt))}</span>`:'—'}</td><td data-l="Status">${stp(o.status)}</td></tr>`}).join('')}</tbody></table></div>`}
+ return`<div class="tw"><table class="stack"><thead><tr><th>№</th><th>Tarix</th><th>Müştəri</th><th>Kanal</th><th class="r">Məbləğ</th><th class="r">Borc</th><th>Status</th></tr></thead><tbody>${rows.map(o=>{const c=calc(o);const on=F.pick&&F.sel.has(o.id);return`<tr data-act="${F.pick?'pick':'openOrder'}" data-id="${esc(o.id)}" class="${on?'picked':''}"><td data-l="№">${F.pick?`<span class="ck${on?' on':''}"></span> `:''}<b>#${o.no}</b></td><td data-l="Tarix" class="nw">${esc(fdate(o.createdAt))}, ${esc(o.createdAt.slice(11,16))}</td><td data-l="Müştəri">${esc(cname(o.customerId))}<small>${esc(itemsTxt(o))}</small></td><td data-l="Kanal">${esc(o.channel)}</td><td data-l="Məbləğ" class="r">${esc(money(c.total))}</td><td data-l="Borc" class="r">${c.debt>0?`<span class="debt">${esc(money(c.debt))}</span>`:'—'}</td><td data-l="Status">${stp(o.status,o)}</td></tr>`}).join('')}</tbody></table></div>`}
 function vOrders(){
  const act=S.orders.filter(o=>!['done','cancel'].includes(o.status)).length;
- return`${banner()}<div class="ph"><div><h1>Sifarişlər</h1><p>${act} aktiv sifariş. Kartı növbəti sütuna sürüşdürərək statusu dəyiş.</p></div></div>
+ const ns=F.sel.size;
+ return`${banner()}<div class="ph"><div><h1>Sifarişlər</h1><p>${act} aktiv sifariş. ${F.pick?'Sifarişlərə toxunaraq seç.':'Kartı növbəti sütuna sürüşdürərək statusu dəyiş.'}</p></div><span class="sp"></span><button class="btn" data-act="pickMode">${F.pick?'Seçimi bağla':'Seç'}</button></div>
+ ${F.pick?`<div class="bulk"><b>${ns} sifariş seçildi</b><button class="btn sm" data-act="pickAll">Görünənlərin hamısı</button><button class="btn sm" data-act="pickNone" ${ns?'':'disabled'}>Təmizlə</button><button class="btn sm" data-act="bulkCancel" ${ns?'':'disabled'}>Müştəri ləğv etdi</button><button class="btn sm" data-act="bulkDel" ${ns?'':'disabled'} style="color:var(--red)">Sil</button></div>`:''}
+ ${ordChart()}
  <div class="tb"><div class="seg"><button data-act="mode" data-m="board" class="${F.mode==='board'?'on':''}">Lövhə</button><button data-act="mode" data-m="list" class="${F.mode==='list'?'on':''}">Siyahı</button></div>
  <select class="f" id="fch" aria-label="Kanal"><option value="">Bütün kanallar</option>${CH.map(c=>`<option ${F.ch===c?'selected':''}>${c}</option>`).join('')}</select>
  <select class="f" id="fpay" aria-label="Ödəniş"><option value="">Bütün ödənişlər</option><option value="debt" ${F.pay==='debt'?'selected':''}>Borclu</option><option value="paid" ${F.pay==='paid'?'selected':''}>Ödənilib</option></select>
@@ -614,47 +688,57 @@ function vOrders(){
  ${F.q?`<button class="btn sm" data-act="clrq">“${esc(F.q)}” ×</button>`:''}</div>
  <div id="ordWrap">${ordList()}</div>`}
 
-function seg(c){const s=CS[c.id];if(!s.n)return['Yeni','new'];if(s.n>=3||s.spent>=200)return['VIP','vip'];if(dAgo(s.last)>30)return['Yatmış','sl'];if(s.n===1)return['Yeni','new'];return['Daimi','dm']}
+function autoSeg(c){const s=CS[c.id]||{n:0,spent:0};if(s.n>=3||s.spent>=200)return'VIP';if(s.n<=1)return'Yeni';return'Daimi'}
+function seg(c){const k=SEGS.some(x=>x[0]===c.segment)?c.segment:autoSeg(c);return[k,SEGS.find(x=>x[0]===k)[1]]}
+function segTag(c){const g=seg(c);return`<span class="tag ${g[1]}">${g[0]}</span>${c.segment?'<span class="manual" title="Əl ilə seçilib">●</span>':''}`}
 function vCustomers(){
  const s=F.cq.trim().toLowerCase();
  let L=S.customers.filter(c=>!s||[c.name,c.phone,c.ig,c.address].join(' ').toLowerCase().includes(s)||(digits(s)&&digits(c.phone).includes(digits(s))));
  if(F.seg)L=L.filter(c=>seg(c)[0]===F.seg);
  L.sort((a,b)=>CS[b.id].spent-CS[a.id].spent);
  const vip=S.customers.filter(c=>seg(c)[0]==='VIP').length;
- return`${banner()}<div class="ph"><div><h1>Müştərilər</h1><p>${S.customers.length} müştəri, onlardan ${vip} VIP</p></div><span class="sp"></span><button class="btn" data-act="newCustomer">+ Müştəri</button></div>
- <div class="tb"><input class="f" id="cq" type="search" placeholder="Ad, telefon, Instagram…" value="${esc(F.cq)}" style="max-width:320px"><div class="seg">${['','VIP','Daimi','Yeni','Yatmış'].map(x=>`<button data-act="seg" data-s="${x}" class="${F.seg===x?'on':''}">${x||'Hamısı'}</button>`).join('')}</div></div>
- ${L.length?`<div class="tw"><table class="stack"><thead><tr><th>Müştəri</th><th>Telefon</th><th class="r">Sifariş</th><th class="r">Xərcləyib</th><th class="r">Borc</th><th>Son sifariş</th><th>Seqment</th></tr></thead><tbody>${L.map(c=>{const st=CS[c.id],sg=seg(c);return`<tr data-act="openCustomer" data-id="${esc(c.id)}"><td data-l="Müştəri"><b>${esc(c.name)}</b><small>${esc(c.ig||'')}</small></td><td data-l="Telefon" class="nw">${esc(c.phone||'—')}</td><td data-l="Sifariş" class="r">${st.n}</td><td data-l="Xərcləyib" class="r">${esc(money(st.spent))}</td><td data-l="Borc" class="r">${st.debt>0?`<span class="debt">${esc(money(st.debt))}</span>`:'—'}</td><td data-l="Son sifariş" class="nw">${st.last?esc(ago(st.last)+(dAgo(st.last)>0&&dAgo(st.last)<7?' əvvəl':'')):'—'}</td><td data-l="Seqment"><span class="tag ${sg[1]}">${sg[0]}</span></td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">Müştəri yoxdur. İlk sifarişi əlavə edəndə müştəri avtomatik yaranır.</div>'}`}
+ const ns=F.csel.size;
+ return`${banner()}<div class="ph"><div><h1>Müştərilər</h1><p>${S.customers.length} müştəri, onlardan ${vip} VIP. ● işarəsi seqmentin əl ilə seçildiyini göstərir.</p></div><span class="sp"></span><button class="btn" data-act="cpickMode">${F.cpick?'Seçimi bağla':'Seqmentləşdir'}</button><button class="btn" data-act="newCustomer">+ Müştəri</button></div>
+ ${F.cpick?`<div class="bulk"><b>${ns} müştəri seçildi</b><button class="btn sm" data-act="cpickAll">Görünənlərin hamısı</button>${SEGS.map(([k])=>`<button class="btn sm" data-act="setSeg" data-v="${k}" ${ns?'':'disabled'}>${k} et</button>`).join('')}<button class="btn sm" data-act="setSeg" data-v="" ${ns?'':'disabled'}>Avtomatik</button></div>`:''}
+ <div class="tb"><input class="f" id="cq" type="search" placeholder="Ad, telefon, Instagram…" value="${esc(F.cq)}" style="max-width:320px"><div class="seg">${['',...SEGS.map(x=>x[0])].map(x=>`<button data-act="seg" data-s="${x}" class="${F.seg===x?'on':''}">${x||'Hamısı'}</button>`).join('')}</div></div>
+ ${L.length?`<div class="tw"><table class="stack"><thead><tr><th>Müştəri</th><th>Telefon</th><th class="r">Sifariş</th><th class="r">Xərcləyib</th><th class="r">Borc</th><th>Son sifariş</th><th>Seqment</th></tr></thead><tbody>${L.map(c=>{const st=CS[c.id],on=F.cpick&&F.csel.has(c.id);return`<tr data-act="${F.cpick?'cpick':'openCustomer'}" data-id="${esc(c.id)}" class="${on?'picked':''}"><td data-l="Müştəri">${F.cpick?`<span class="ck${on?' on':''}"></span> `:''}<b>${esc(c.name)}</b><small>${esc(c.ig||'')}</small></td><td data-l="Telefon" class="nw">${esc(c.phone||'—')}</td><td data-l="Sifariş" class="r">${st.n}</td><td data-l="Xərcləyib" class="r">${esc(money(st.spent))}</td><td data-l="Borc" class="r">${st.debt>0?`<span class="debt">${esc(money(st.debt))}</span>`:'—'}</td><td data-l="Son sifariş" class="nw">${st.last?esc(ago(st.last)+(dAgo(st.last)>0&&dAgo(st.last)<7?' əvvəl':'')):'—'}</td><td data-l="Seqment">${segTag(c)}</td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">Müştəri yoxdur. İlk sifarişi əlavə edəndə müştəri avtomatik yaranır.</div>'}`}
 
 function vDebts(){
- const L=S.customers.filter(c=>CS[c.id].debt>0).sort((a,b)=>CS[b.id].debt-CS[a.id].debt);
+ const L=S.customers.filter(c=>CS[c.id].debt>0&&(!F.ds||seg(c)[0]===F.ds)).sort((a,b)=>CS[b.id].debt-CS[a.id].debt);
  const tot=L.reduce((a,c)=>a+CS[c.id].debt,0);
- return`${banner()}<div class="ph"><div><h1>${tot?esc(money(tot))+' alınmalıdır':'Borc yoxdur'}</h1><p>${L.length} müştərinin nisyə və ya qismən ödənişi var</p></div></div>
+ return`${banner()}<div class="ph"><div><h1>${tot?esc(money(tot))+' alınmalıdır':'Borc yoxdur'}</h1><p>${L.length} müştərinin${F.ds?' ('+F.ds+')':''} nisyə və ya qismən ödənişi var</p></div></div>
+ ${debtChart()}
  <div class="dbt">${L.map(c=>{const os=CS[c.id].orders.filter(o=>calc(o).debt>0).sort((a,b)=>a.createdAt<b.createdAt?-1:1);const old=os.length?dAgo(os[0].createdAt):0;
-  return`<div class="dc"><div><h3>${esc(c.name)}</h3><span class="mut nw" style="font-size:14px">${esc(c.phone||'telefon yoxdur')}, ən köhnəsi ${old} gün əvvəl</span></div><div class="am">${esc(money(CS[c.id].debt))}</div>
+  return`<div class="dc"><div><h3>${esc(c.name)} ${segTag(c)}</h3><span class="mut nw" style="font-size:14px">${esc(c.phone||'telefon yoxdur')}, ən köhnəsi ${old} gün əvvəl</span></div><div class="am">${esc(money(CS[c.id].debt))}</div>
   <div class="os">${os.map(o=>`<button class="btn sm" data-act="openOrder" data-id="${esc(o.id)}">#${o.no}: ${esc(money(calc(o).debt))}</button>`).join('')}</div>
   <div class="acts">${waBtn(c,fillTpl(S.settings.tpl.debt,null,c),'Xatırlat')}<button class="btn sm" data-act="copyTxt" data-t="${esc(fillTpl(S.settings.tpl.debt,null,c))}">Mətni kopyala</button><button class="btn p sm" data-act="payDebt" data-id="${esc(c.id)}">Ödəniş qəbul et</button></div></div>`}).join('')||'<div class="empty">Bütün sifarişlər ödənilib.</div>'}</div>`}
 
 function vProducts(){
  const sold={};for(const o of S.orders)if(o.status!=='cancel'&&dAgo(o.createdAt)<30)for(const l of o.items){if(!l.pid)continue;sold[l.pid]=sold[l.pid]||{q:0,v:0};sold[l.pid].q+=+l.qty;sold[l.pid].v+=l.qty*l.price}
- const s=F.pq.trim().toLowerCase();const L=S.products.filter(p=>!s||(p.name+' '+(p.sku||'')).toLowerCase().includes(s));
- const sv=S.products.reduce((a,p)=>a+Math.max(0,+p.stock)*(+p.cost||0),0);
- return`${banner()}<div class="ph"><div><h1>Məhsullar</h1><p>${S.products.length} məhsul, anbar dəyəri maya ilə ${esc(money(sv))}</p></div><span class="sp"></span><button class="btn" data-act="newProduct">+ Məhsul</button></div>
- <div class="tb"><input class="f" id="pq" type="search" placeholder="Məhsul və ya kod…" value="${esc(F.pq)}" style="max-width:320px"></div>
- ${L.length?`<div class="tw"><table class="stack"><thead><tr><th>Məhsul</th><th class="r">Qiymət</th><th class="r">Maya</th><th class="r">Marja</th><th class="r">Stok</th><th class="r">Satılıb (30 g)</th><th class="r">Satış (30 g)</th></tr></thead><tbody>${L.map(p=>{const m=+p.price?Math.round((p.price-(+p.cost||0))/p.price*100):0;const x=sold[p.id]||{q:0,v:0};return`<tr data-act="openProduct" data-id="${esc(p.id)}"><td data-l="Məhsul"><b>${esc(p.name)}</b><small>${esc(p.sku||'')}</small></td><td data-l="Qiymət" class="r">${esc(money(p.price))}</td><td data-l="Maya" class="r">${esc(money(p.cost||0))}</td><td data-l="Marja" class="r">${m}%</td><td data-l="Stok" class="r ${+p.stock<=3?'low':''}">${+p.stock}${+p.stock<=3?', az qalıb':''}</td><td data-l="Satılıb (30 g)" class="r">${x.q}</td><td data-l="Satış (30 g)" class="r">${esc(money(x.v))}</td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">Kataloq boşdur. Məhsul əlavə et ki, sifarişdə qiymət avtomatik dolsun.</div>'}`}
+ const s=F.pq.trim().toLowerCase(),both=sells()==='both';const L=S.products.filter(p=>(!s||(p.name+' '+(p.sku||'')).toLowerCase().includes(s))&&(!both||!F.pt||ptype(p)===F.pt));
+ const sv=S.products.reduce((a,p)=>a+(ptype(p)==='online'?0:Math.max(0,+p.stock)*(+p.cost||0)),0);
+ const no=S.products.filter(p=>ptype(p)==='online').length;
+ return`${banner()}<div class="ph"><div><h1>Məhsullar</h1><p>${S.products.length} məhsul${both?` (${no} onlayn, ${S.products.length-no} fiziki)`:''}${sells()==='online'?'':', anbar dəyəri maya ilə '+esc(money(sv))}. Kodlar sistem tərəfindən yaradılır və təkrarlanmır.</p></div><span class="sp"></span><button class="btn" data-act="newProduct">+ Məhsul</button></div>
+ <div class="tb"><input class="f" id="pq" type="search" placeholder="Məhsul və ya kod…" value="${esc(F.pq)}" style="max-width:320px">${both?`<div class="seg">${[['','Hamısı'],['online','Onlayn'],['physical','Fiziki']].map(([k,l])=>`<button data-act="ptab" data-v="${k}" class="${F.pt===k?'on':''}">${l}</button>`).join('')}</div>`:''}</div>
+ ${L.length?`<div class="tw"><table class="stack"><thead><tr><th>Məhsul</th><th class="r">Qiymət</th><th class="r">Maya</th><th class="r">Marja</th><th class="r">Stok</th><th class="r">Satılıb (30 g)</th><th class="r">Satış (30 g)</th></tr></thead><tbody>${L.map(p=>{const m=+p.price?Math.round((p.price-(+p.cost||0))/p.price*100):0;const x=sold[p.id]||{q:0,v:0};return`<tr data-act="openProduct" data-id="${esc(p.id)}"><td data-l="Məhsul"><b>${esc(p.name)}</b><small>${esc(p.sku||'')}${both?' · '+(ptype(p)==='online'?'Onlayn':'Fiziki'):''}</small></td><td data-l="Qiymət" class="r">${esc(money(p.price))}</td><td data-l="Maya" class="r">${esc(money(p.cost||0))}</td><td data-l="Marja" class="r">${m}%</td>${ptype(p)==='online'?'<td data-l="Stok" class="r mut">limitsiz</td>':`<td data-l="Stok" class="r ${+p.stock<=3?'low':''}">${+p.stock}${+p.stock<=3?', az qalıb':''}</td>`}<td data-l="Satılıb (30 g)" class="r">${x.q}</td><td data-l="Satış (30 g)" class="r">${esc(money(x.v))}</td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">Kataloq boşdur. Məhsul əlavə et ki, sifarişdə qiymət avtomatik dolsun.</div>'}`}
 
 function vSettings(){const t=S.settings;
  const md=P.mode==='cloud'?'Məlumatların hesabına bağlı şəxsi bazada saxlanır və bütün cihazlarında eyni görünür. Başqa istifadəçilər onu görmür.':'Məlumatlar bu cihazın brauzerində saxlanır. Brauzer təmizlənsə itə bilər, ona görə vaxtaşırı CSV ixrac et.';
- return`<div class="ph"><div><h1>Ayarlar</h1><p>Biznes profili, mesaj şablonları və məlumatlar</p></div></div>
+ return`<div class="ph"><div><h1>Ayarlar</h1><p>Biznes profili, iş modeli, mesaj şablonları və məlumatlar. ${P.mode==='local'&&window.defterSb?'Dəyişikliklər Supabase hesabına da sinxronlaşır.':''}</p></div></div>
  <div class="set"><section class="pan"><h2 style="margin-bottom:14px">Biznes profili</h2>
   <div class="fg"><label class="fl"><span>Biznesin adı</span><input class="f" id="s-name" value="${esc(t.bizName)}"></label><label class="fl"><span>Sahibkarın adı</span><input class="f" id="s-owner" value="${esc(t.owner||'')}"></label></div>
   <div class="fg"><label class="fl"><span>Telefon</span><input class="f" id="s-phone" type="tel" value="${esc(t.phone||'')}"></label><label class="fl"><span>Şəhər</span><select class="f" id="s-city">${CITY.map(c=>`<option ${t.city===c?'selected':''}>${c}</option>`).join('')}</select></label><label class="fl"><span>Sahə</span><select class="f" id="s-sector">${SECT.map(c=>`<option ${t.sector===c?'selected':''}>${c}</option>`).join('')}</select></label></div>
-  <div class="fg"><label class="fl"><span>Standart kuryer haqqı (₼)</span><input class="f" id="s-fee" type="number" min="0" step="0.5" inputmode="decimal" value="${+t.fee}"></label><label class="fl"><span>Növbəti sifariş nömrəsi</span><input class="f" id="s-no" type="number" min="1" value="${+t.nextNo}"></label></div>
+  <h2 style="margin:18px 0 10px">Biznes modeli</h2>
+  ${bizFields('s',t)}
+  <div class="fl" style="margin-top:14px"><span>Satış kanalları</span><div class="chk">${CH.map(c=>`<label><input type="checkbox" name="s-ch" value="${c}" ${(t.channels||CH.slice(0,2)).includes(c)?'checked':''}>${c}</label>`).join('')}</div></div>
+  <div class="fg"><label class="fl"><span>Növbəti sifariş nömrəsi</span><input class="f" id="s-no" type="number" min="1" value="${+t.nextNo}"></label></div>
   <h2 style="margin:18px 0 6px">WhatsApp şablonları</h2><p class="mut" style="font-size:14px;margin:0 0 12px">Dəyişənlər: {ad} {no} {mebleg} {borc} {biznes}</p>
   <label class="fl"><span>Sifariş təsdiqi</span><textarea class="f" id="s-t1">${esc(t.tpl.confirm)}</textarea></label>
-  <label class="fl"><span>Yolda</span><textarea class="f" id="s-t2">${esc(t.tpl.ship)}</textarea></label>
+  <label class="fl" ${t.sells==='online'?'hidden':''}><span>Yolda</span><textarea class="f" id="s-t2">${esc(t.tpl.ship)}</textarea></label>
   <label class="fl"><span>Borc xatırlatması</span><textarea class="f" id="s-t3">${esc(t.tpl.debt)}</textarea></label>
   <button class="btn p" data-act="saveSet">Yadda saxla</button></section>
- <section class="pan"><h2 style="margin-bottom:8px">Hesab</h2><p>${esc(md)}</p><p class="mut" style="font-size:14px">Qeydiyyat tarixi: ${esc(t.createdAt?fdate(t.createdAt)+' '+t.createdAt.slice(0,4):'—')}. Plan: erkən giriş.</p>
+ <section class="pan"><h2 style="margin-bottom:8px">Plan</h2>${planBox()}</section>
+ <section class="pan"><h2 style="margin-bottom:8px">Hesab</h2><p>${esc(md)}</p><p class="mut" style="font-size:14px">Qeydiyyat tarixi: ${esc(t.createdAt?fdate(t.createdAt)+' '+t.createdAt.slice(0,4):'—')}. </p>
   <div class="msgs" style="margin:14px 0 22px"><button class="btn" data-act="csv">Sifarişləri CSV ixrac et</button><button class="btn" data-act="csvCopy">CSV-ni kopyala</button><button class="btn" data-act="logout">Çıxış</button></div>
   <h2 style="margin-bottom:8px">Qısa bələdçi</h2>
   <ol style="padding-left:20px;margin:0 0 18px;color:var(--mut)"><li>DM və ya zəng gələndə <b>Yeni sifariş</b> aç (klaviaturada N). Mesajı AI xanasına yapışdırsan, forma özü dolur.</li><li>Müştəri telefonla tanınır: təkrar sifarişdə tarixçə və köhnə borc görünür.</li><li>Lövhədə kartı növbəti sütuna sürüşdür və ya düyməyə bas; WhatsApp mesajı bir kliklə hazırdır.</li><li>Qismən ödəniş borca düşür, <b>Borclar</b> bölməsindən xatırlat və ödənişi qəbul et.</li></ol>
@@ -663,7 +747,19 @@ function vSettings(){const t=S.settings;
 /* ---------- site: landing, sign up, sign in ---------- */
 const CITY=['Bakı','Sumqayıt','Gəncə','Mingəçevir','Lənkəran','Şəki','Quba','Şirvan','Naxçıvan','Digər'];
 const SECT=['Geyim və aksesuar','Ev yeməkləri və şirniyyat','Kosmetika və parfümeriya','Gül və hədiyyə','Əl işləri','Elektronika','Uşaq məhsulları','Digər'];
-function sidePanel(){return`<aside class="side2" aria-label="Üstünlüklər"><h2>Dəftərlə nə dəyişir</h2><ul><li>Bütün sifarişlər bir lövhədə, heç biri DM-də itmir</li><li>Borclar avtomatik hesablanır, xatırlatma bir kliklə gedir</li><li>Stok və mənfəət hər satışda yenilənir</li><li>Telefonda da, kompüterdə də eyni məlumat</li></ul></aside>`}
+function bizHint(sl,dm){
+ if(sl==='online')return'Sifarişlər Yeni → Tamamlandı axını ilə gedir: təsdiq, qablaşdırma və çatdırılma mərhələsi olmur, stok izlənmir.';
+ const d=dm==='self'?'Çatdırılmanı özün edirsən: kuryer haqqı yoxdur, sifarişdə “Özüm çatdırıram” seçilir.':'Kuryer xidməti işləyir: sifarişə standart kuryer haqqı əlavə olunur.';
+ return(sl==='both'?'Hər məhsul Onlayn və ya Fiziki kimi işarələnir. Onlayn sifarişlərdə ara mərhələ olmur. ':'Sifariş axını: Yeni → Təsdiqləndi → Hazırlanır → Yolda → Çatdırıldı. ')+d}
+function bizFields(pf,t){const sl=t.sells||'physical',dm=t.dmode||'courier';
+ return`<div class="fl"><span>Nə satırsan? *</span><div class="chk">${SELLS.map(([k,l])=>`<label><input type="radio" name="${pf}-sells" value="${k}" ${sl===k?'checked':''}>${l}</label>`).join('')}</div></div>
+ <div class="fl" data-biz="phys" ${sl==='online'?'hidden':''}><span>Çatdırılmanı kim edir?</span><div class="chk">${DMODE.map(([k,l])=>`<label><input type="radio" name="${pf}-dm" value="${k}" ${dm===k?'checked':''}>${l}</label>`).join('')}</div></div>
+ <label class="fl" data-biz="courier" ${sl==='online'||dm==='self'?'hidden':''}><span>Standart kuryer haqqı (₼)</span><input class="f" id="${pf}-fee" type="number" min="0" step="0.5" inputmode="decimal" value="${+(t.fee??5)}" style="max-width:10em"></label>
+ <small class="hint" id="${pf}-hint">${esc(bizHint(sl,dm))}</small>`}
+function readBiz(pf){const g=n=>{const x=document.querySelector(`input[name=${pf}-${n}]:checked`);return x?x.value:''};const sl=g('sells')||'physical';return{sells:sl,dmode:sl==='online'?'courier':(g('dm')||'courier'),fee:Math.max(0,+(($('#'+pf+'-fee')||{}).value)||0)}}
+function syncBiz(pf){const b=readBiz(pf);const box=document.querySelector(`input[name=${pf}-sells]`).closest('form,section');
+ box.querySelector('[data-biz=phys]').hidden=b.sells==='online';box.querySelector('[data-biz=courier]').hidden=b.sells==='online'||b.dmode==='self';$('#'+pf+'-hint').textContent=bizHint(b.sells,b.dmode)}
+function sidePanel(){return`<aside class="side2" aria-label="Üstünlüklər"><h2>Ledger Aze ilə nə dəyişir</h2><ul><li>Bütün sifarişlər bir lövhədə, heç biri DM-də itmir</li><li>Borclar avtomatik hesablanır, xatırlatma bir kliklə gedir</li><li>Stok və mənfəət hər satışda yenilənir</li><li>Telefonda da, kompüterdə də eyni məlumat</li></ul></aside>`}
 function vLogin(){
  let body;
  if(!P.ready)body=`<p class="mut"><span class="spin"></span>Hesab yoxlanılır…</p>`;
@@ -678,7 +774,7 @@ function vSignup(){
   <div class="fg"><label class="fl"><span>Adın, soyadın *</span><input class="f" id="r-owner" autocomplete="name" required></label><label class="fl"><span>Telefon *</span><input class="f" id="r-phone" type="tel" inputmode="tel" placeholder="+994 50 123 45 67" autocomplete="tel" required></label></div>
   <div class="fg"><label class="fl"><span>Şəhər</span><select class="f" id="r-city">${CITY.map(c=>`<option>${c}</option>`).join('')}</select></label><label class="fl"><span>Sahə</span><select class="f" id="r-sector">${SECT.map(c=>`<option>${c}</option>`).join('')}</select></label></div>
   <div class="fl"><span>Harada satırsan?</span><div class="chk">${CH.map((c,i)=>`<label><input type="checkbox" name="r-ch" value="${c}" ${i<2?'checked':''}>${c}</label>`).join('')}</div></div>
-  <label class="fl"><span>Standart kuryer haqqı (₼)</span><input class="f" id="r-fee" type="number" min="0" step="0.5" inputmode="decimal" value="5" style="max-width:10em"></label>
+  ${bizFields('r',{sells:'physical',dmode:'courier',fee:5})}
   <p class="err" id="r-err"></p>
   <button class="btn p" type="submit" style="width:100%;min-height:48px" ${P.ready?'':'disabled'}>${P.ready?'Qeydiyyatı tamamla':'<span class="spin"></span>Hesab yoxlanılır…'}</button>
   <p class="mut" style="font-size:14px;text-align:center">Artıq hesabın var? <a href="#giris" style="color:var(--nar);font-weight:600">Daxil ol</a></p>
@@ -695,30 +791,48 @@ function doRegister(){
  if(!owner){err.textContent='Adını yaz.';$('#r-owner').focus();return}
  if(digits(phone).length<9){err.textContent='Telefon nömrəsini tam yaz (məs. 050 123 45 67).';$('#r-phone').focus();return}
  const ch=[...document.querySelectorAll('input[name=r-ch]:checked')].map(x=>x.value);
- S={orders:[],customers:[],products:[],settings:{...defSet(biz),owner,phone,city:v('r-city'),sector:v('r-sector'),channels:ch.length?ch:['Instagram'],fee:Math.max(0,+$('#r-fee').value||0),createdAt:iso(new Date())}};
+ const b=readBiz('r');
+ S={orders:[],customers:[],products:[],settings:{...defSet(biz),owner,phone,city:v('r-city'),sector:v('r-sector'),channels:ch.length?ch:['Instagram'],sells:b.sells,dmode:b.dmode,fee:b.sells==='online'||b.dmode==='self'?0:b.fee,createdAt:iso(new Date())}};
+ S.settings.tpl.ship=SHIP_TPL[b.dmode];
  P.pendingMeta=S.settings;persistSet();setOut(false);location.hash='#panel';toast(`Xoş gəldin! ${biz} qeydiyyatdan keçdi.`)}
 function render(){
- index();
+ index();if(!P.migrated&&APPV.includes(view)){P.migrated=true;migrate();index()}
  const v=$('#view');const st=v.scrollTop;
  v.innerHTML={panel:vPanel,sifarisler:vOrders,musteriler:vCustomers,borclar:vDebts,mehsullar:vProducts,ayarlar:vSettings}[view]();
  v.scrollTop=st;renderBg()}
+const curPlan=()=>S.settings.plan==='pro'?'pro':'free';
+function planLine(){const k=curPlan();return k==='pro'?`Pro plan${S.settings.billing==='y'?', illik':', aylıq'}`:'Standart plan, pulsuz'}
+function planBox(){const k=curPlan();
+ return k==='pro'?`<p><b>Pro</b> <span class="cur">aktiv</span></p>`
+ :`<p><b>Standart</b> <span class="cur">pulsuz, hazırkı plan</span></p><p class="mut" style="font-size:14px;margin:4px 0 12px">Sifariş sayına limit yoxdur. Pro plan tezliklə əlçatan olacaq.</p><button class="btn" data-act="plans">Planlara bax</button>`}
+function planDlg(){const y=P.bill==='y',k=curPlan();
+ return`<div class="dh"><h2>Planlar</h2><button class="btn g" data-act="close" aria-label="Bağla" style="margin-left:auto">✕</button></div><div class="db">
+ <p style="margin:0 0 12px">Hazırda <b>${planLine()}</b> istifadə edirsən.</p>
+ <div class="bill" role="group" aria-label="Ödəniş dövrü" style="margin-bottom:14px"><button type="button" class="${y?'':'on'}" data-act="bill" data-b="m">Aylıq</button><button type="button" class="${y?'on':''}" data-act="bill" data-b="y">İllik <em>−25%</em></button></div>
+ <div class="pcmp"><div><h3>Standart${k==='free'?'<span class="cur">hazırkı</span>':''}</h3><div class="big">0 ₼ <small>həmişəlik</small></div><ul><li>Limitsiz sifariş</li><li>Sifariş lövhəsi, müştəri bazası</li><li>Seqmentlər, borc və stok uçotu</li><li>Satış və borc qrafikləri</li><li>WhatsApp şablonları</li></ul></div>
+ <div class="hot"><h3>Pro${k==='pro'?'<span class="cur">hazırkı</span>':''}</h3><div class="big">${y?'180 ₼ <small>ildə</small>':'20 ₼ <small>ayda</small>'}</div><p class="save" style="margin:0">${y?'Ayda 15 ₼, ildə 60 ₼ qənaət':''}</p><div class="soonbox" style="margin:10px 0 0"><b>Tezliklə əlçatan olacaq</b><span>İmkanları hazırlayırıq.</span></div></div></div></div>
+ <div class="df"><span class="sp"></span><button class="btn p" data-act="close">Bağla</button></div>`}
 function renderBg(){
  index();
  for(const a of document.querySelectorAll('#nav a'))a.classList.toggle('on',a.dataset.v===view);
  const n=S.orders.filter(o=>o.status==='new').length,cn=$('#cntNew');cn.hidden=!n;cn.textContent=n;
- const lo=S.products.filter(p=>+p.stock<=3).length,cl=$('#cntLow');cl.hidden=!lo;cl.textContent=lo;
+ const lo=S.products.filter(p=>ptype(p)!=='online'&&+p.stock<=3).length,cl=$('#cntLow');cl.hidden=!lo;cl.textContent=lo;
  $('#bizName').textContent=S.settings.bizName;
  const m=$('#mode');m.className='mode '+P.mode;m.querySelector('span').textContent=P.mode==='cloud'?'Sinxron':'Bu cihazda';
- $('#gq').value=F.q}
+ $('#gq').value=F.q;
+ const k=curPlan(),ch=$('#planChip');ch.className='planchip'+(k==='pro'?' pro':'');ch.innerHTML=`<i></i>${k==='pro'?'Pro':'Standart'}<span>${k==='pro'?'':' · Pulsuz'}</span>`;ch.title=planLine();
+ $('#planCard').innerHTML=k==='pro'?`<b>Pro plan</b>`:`<b>Standart plan</b><small>Pulsuz versiya, limitsiz sifariş</small><button class="btn sm" data-act="plans">Pro: tezliklə</button>`}
 
 /* ---------- order form ---------- */
 let D=null;
-function draftFrom(o){const c=o&&CM[o.customerId];return o?{id:o.id,no:o.no,cName:c?c.name:'',cPhone:c?c.phone:'',cIg:c?c.ig:'',channel:o.channel,status:o.status,createdAt:o.createdAt,items:o.items.map(l=>({pid:l.pid||'_',name:l.name,qty:l.qty,price:l.price})),dType:o.delivery.type,address:o.delivery.address,fee:o.delivery.fee,discount:o.discount||0,paid:o.paid||0,payMethod:o.payMethod||PAY[0],note:o.note||''}
- :{cName:'',cPhone:'',cIg:'',channel:(S.settings.channels&&S.settings.channels[0])||'Instagram',status:'new',createdAt:iso(new Date()),items:[{pid:S.products[0]?S.products[0].id:'_',name:'',qty:1,price:S.products[0]?S.products[0].price:''}],dType:'kuryer',address:'',fee:S.settings.fee,discount:0,paid:0,payMethod:PAY[0],note:''}}
+function kindOf(items){const sl=sells();if(sl!=='both')return sl==='online'?'online':'physical';return items.length&&items.every(l=>PM[l.pid]&&ptype(PM[l.pid])==='online')?'online':'physical'}
+function defKind(){const p=S.products[0];return kindOf(p?[{pid:p.id}]:[])}
+function draftFrom(o){const c=o&&CM[o.customerId];return o?{kind:okind(o),id:o.id,no:o.no,cName:c?c.name:'',cPhone:c?c.phone:'',cIg:c?c.ig:'',channel:o.channel,status:o.status,createdAt:o.createdAt,items:o.items.map(l=>({pid:l.pid||'_',name:l.name,qty:l.qty,price:l.price})),dType:o.delivery.type,address:o.delivery.address,fee:o.delivery.fee,discount:o.discount||0,paid:o.paid||0,payMethod:o.payMethod||PAY[0],note:o.note||''}
+ :{kind:defKind(),cName:'',cPhone:'',cIg:'',channel:(S.settings.channels&&S.settings.channels[0])||'Instagram',status:'new',createdAt:iso(new Date()),items:[{pid:S.products[0]?S.products[0].id:'_',name:'',qty:1,price:S.products[0]?S.products[0].price:''}],dType:dmode()==='self'?'self':'kuryer',address:'',fee:S.settings.fee,discount:0,paid:0,payMethod:PAY[0],note:''}}
 function orderHtml(d){
  const o=d.id&&S.orders.find(x=>x.id===d.id);const c=o&&CM[o.customerId];
  const opts=sel=>S.products.map(p=>`<option value="${esc(p.id)}" ${sel===p.id?'selected':''}>${esc(p.name)}, ${esc(money(p.price))}${+p.stock<=0?' (stok yox)':''}</option>`).join('')+`<option value="_" ${sel==='_'?'selected':''}>Başqa məhsul…</option>`;
- return`<div class="dh"><h2>${d.id?'Sifariş #'+d.no:'Yeni sifariş'}</h2>${d.id?stp(d.status):''}<button class="btn g" data-act="close" aria-label="Bağla">✕</button></div><form class="db" id="of" autocomplete="off">
+ return`<div class="dh"><h2>${d.id?'Sifariş #'+d.no:'Yeni sifariş'}</h2>${d.id?stp(d.status,d):''}<button class="btn g" data-act="close" aria-label="Bağla">✕</button></div><form class="db" id="of" autocomplete="off">
  ${!d.id?`<details class="ai" id="aiBox" ${P.sample?'':'hidden'}><summary>DM mesajından avtomatik doldur (AI)</summary><p class="mut" style="font-size:14px;margin:8px 0">Müştərinin Instagram və ya WhatsApp yazışmasını bura yapışdır: ad, telefon, ünvan və məhsullar forma köçürüləcək.</p><textarea class="f" id="ai-in" placeholder="Salam, qara yun sviterdən 1 dənə istəyirəm, M ölçü. Ünvan: Yasamal, Şərifzadə 12. Nömrəm 055 555 12 34, Leyla"></textarea><div style="display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap"><button type="button" class="btn p sm" data-act="ai">Doldur</button><span id="ai-st" class="mut" style="font-size:14px"></span></div><div id="ai-out"></div></details>`:''}
  <div class="sec">Müştəri</div>
  <div class="fg"><label class="fl"><span>Ad, soyad *</span><input class="f" id="o-name" list="clist" value="${esc(d.cName)}" ${d.id?'':'autofocus'}></label>
@@ -726,26 +840,27 @@ function orderHtml(d){
  <label class="fl"><span>Instagram</span><input class="f" id="o-ig" placeholder="@istifadəçi" value="${esc(d.cIg)}"></label></div>
  <datalist id="clist">${S.customers.map(c=>`<option value="${esc(c.name)}">${esc(c.phone||'')}</option>`).join('')}</datalist>
  <div class="fg"><label class="fl"><span>Kanal</span><select class="f" id="o-ch">${CH.map(x=>`<option ${d.channel===x?'selected':''}>${x}</option>`).join('')}</select></label>
- <label class="fl"><span>Status</span><select class="f" id="o-st">${ST.map(([k,l])=>`<option value="${k}" ${d.status===k?'selected':''}>${l}</option>`).join('')}</select></label>
+ <label class="fl"><span>Status</span><select class="f" id="o-st">${ST.filter(([k])=>k==='cancel'||flowOf(d).includes(k)||d.status===k).map(([k])=>`<option value="${k}" ${d.status===k?'selected':''}>${esc(stLabel(k,d))}</option>`).join('')}</select></label>
+ ${sells()==='both'?`<label class="fl"><span>Sifariş növü</span><select class="f" id="o-kind"><option value="physical" ${d.kind!=='online'?'selected':''}>Fiziki (çatdırılma ilə)</option><option value="online" ${d.kind==='online'?'selected':''}>Onlayn (ara mərhələ yoxdur)</option></select></label>`:''}
  <label class="fl"><span>Tarix</span><input class="f" id="o-dt" type="datetime-local" value="${esc(d.createdAt)}"></label></div>
  <div class="sec">Məhsullar</div>
  <div id="lines">${d.items.map((l,i)=>`<div class="li" data-i="${i}"><select class="f li-p" aria-label="Məhsul">${opts(l.pid)}</select><input class="f li-q" type="number" min="1" inputmode="numeric" aria-label="Say" value="${esc(l.qty)}"><input class="f li-pr" type="number" min="0" step="0.01" inputmode="decimal" aria-label="Qiymət" value="${esc(l.price)}"><button type="button" class="x" data-act="rmLine" data-i="${i}" aria-label="Sil">×</button>${l.pid==='_'?`<input class="f li-n nm" placeholder="Məhsulun adı" value="${esc(l.name)}">`:''}</div>`).join('')}</div>
  <button type="button" class="btn sm" data-act="addLine" style="margin-bottom:14px">+ Məhsul əlavə et</button>
- <div class="sec">Çatdırılma və ödəniş</div>
- <div class="fg"><label class="fl"><span>Çatdırılma</span><select class="f" id="o-dtype">${DLV.map(([k,l])=>`<option value="${k}" ${d.dType===k?'selected':''}>${l}</option>`).join('')}</select></label>
+ <div class="sec">${d.kind==='online'?'Ödəniş':'Çatdırılma və ödəniş'}</div>
+ ${d.kind==='online'?`<div class="fg"><label class="fl"><span>Endirim (₼)</span><input class="f" id="o-disc" type="number" min="0" step="0.5" inputmode="decimal" value="${esc(d.discount)}"></label></div>`:`<div class="fg"><label class="fl"><span>Çatdırılma</span><select class="f" id="o-dtype">${(dlvOpts().some(x=>x[0]===d.dType)?dlvOpts():[...dlvOpts(),[d.dType,DLVL[d.dType]||d.dType]]).map(([k,l])=>`<option value="${k}" ${d.dType===k?'selected':''}>${l}</option>`).join('')}</select></label>
  <label class="fl"><span>Çatdırılma haqqı (₼)</span><input class="f" id="o-fee" type="number" min="0" step="0.5" inputmode="decimal" value="${esc(d.fee)}"></label>
  <label class="fl"><span>Endirim (₼)</span><input class="f" id="o-disc" type="number" min="0" step="0.5" inputmode="decimal" value="${esc(d.discount)}"></label></div>
- <label class="fl"><span>Ünvan</span><input class="f" id="o-addr" value="${esc(d.address)}" placeholder="Rayon, küçə, ev"></label>
+ <label class="fl"><span>Ünvan</span><input class="f" id="o-addr" value="${esc(d.address)}" placeholder="Rayon, küçə, ev"></label>`}
  <div class="fg"><label class="fl"><span>Ödənilib (₼)</span><input class="f" id="o-paid" type="number" min="0" step="0.01" inputmode="decimal" value="${esc(d.paid)}"></label>
  <label class="fl"><span>Ödəniş üsulu</span><select class="f" id="o-pay">${PAY.map(x=>`<option ${d.payMethod===x?'selected':''}>${x}</option>`).join('')}</select></label>
  <div class="fl"><span>&nbsp;</span><button type="button" class="btn" data-act="fullPaid">Tam ödənilib</button></div></div>
  <label class="fl"><span>Qeyd</span><textarea class="f" id="o-note" placeholder="Ölçü, rəng, çatdırılma vaxtı…">${esc(d.note)}</textarea></label>
  <div class="sum" id="sum"></div>
- ${o&&c?`<div class="sec" style="margin-top:16px">Müştəriyə yaz</div><div class="msgs">${waBtn(c,fillTpl(S.settings.tpl.confirm,o,c),'Təsdiq')}${waBtn(c,fillTpl(S.settings.tpl.ship,o,c),'Yoldadır')}${calc(o).debt>0?waBtn(c,fillTpl(S.settings.tpl.debt,o,c),'Borc'):''}<button type="button" class="btn sm" data-act="copyTxt" data-t="${esc(fillTpl(S.settings.tpl.confirm,o,c))}">Təsdiq mətnini kopyala</button></div>${c.phone?'':'<p class="mut" style="font-size:14px">WhatsApp düymələri üçün telefon nömrəsi əlavə et.</p>'}`:''}
+ ${o&&c?`<div class="sec" style="margin-top:16px">Müştəriyə yaz</div><div class="msgs">${waBtn(c,fillTpl(S.settings.tpl.confirm,o,c),'Təsdiq')}${okind(o)==='online'?'':waBtn(c,fillTpl(S.settings.tpl.ship,o,c),'Yoldadır')}${calc(o).debt>0?waBtn(c,fillTpl(S.settings.tpl.debt,o,c),'Borc'):''}<button type="button" class="btn sm" data-act="copyTxt" data-t="${esc(fillTpl(S.settings.tpl.confirm,o,c))}">Təsdiq mətnini kopyala</button></div>${c.phone?'':'<p class="mut" style="font-size:14px">WhatsApp düymələri üçün telefon nömrəsi əlavə et.</p>'}`:''}
  <p class="err" id="o-err"></p></form>
- <div class="df">${d.id?'<button class="btn" data-act="delOrder" style="color:var(--red)">Sil</button>':''}<span class="sp"></span><button class="btn" data-act="close">İmtina</button><button class="btn p" data-act="saveOrder">${d.id?'Yadda saxla':'Sifarişi yarat'}</button></div>`}
+ <div class="df">${d.id?'<button class="btn" data-act="delOrder" style="color:var(--red)">Sil</button>':''}${d.id&&d.status!=='cancel'?'<button class="btn" data-act="custCancel">Müştəri ləğv etdi</button>':''}<span class="sp"></span><button class="btn" data-act="close">İmtina</button><button class="btn p" data-act="saveOrder">${d.id?'Yadda saxla':'Sifarişi yarat'}</button></div>`}
 function readOrder(){const v=id=>{const e=$('#'+id);return e?e.value:''};const d={...D};
- d.cName=v('o-name');d.cPhone=v('o-phone');d.cIg=v('o-ig');d.channel=v('o-ch');d.status=v('o-st');d.createdAt=v('o-dt')||d.createdAt;d.dType=v('o-dtype');d.fee=v('o-fee');d.discount=v('o-disc');d.address=v('o-addr');d.paid=v('o-paid');d.payMethod=v('o-pay');d.note=v('o-note');
+ d.cName=v('o-name');d.cPhone=v('o-phone');d.cIg=v('o-ig');d.channel=v('o-ch');d.status=v('o-st');d.createdAt=v('o-dt')||d.createdAt;if($('#o-kind'))d.kind=v('o-kind');if(d.kind==='online'){d.fee=0;d.address='';d.dType='online'}else{d.dType=v('o-dtype')||d.dType;d.fee=v('o-fee');d.address=v('o-addr')}d.discount=v('o-disc');d.paid=v('o-paid');d.payMethod=v('o-pay');d.note=v('o-note');
  d.items=[...document.querySelectorAll('#lines .li')].map(r=>({pid:r.querySelector('.li-p').value,qty:r.querySelector('.li-q').value,price:r.querySelector('.li-pr').value,name:r.querySelector('.li-n')?r.querySelector('.li-n').value:''}));return d}
 function linesOf(d){return d.items.filter(l=>(l.pid&&l.pid!=='_'&&PM[l.pid])||String(l.name).trim()).map(l=>{const p=l.pid!=='_'&&PM[l.pid];return{pid:p?p.id:'',name:p?p.name:String(l.name).trim(),qty:Math.max(1,Math.round(+l.qty||1)),price:Math.max(0,+l.price||0),cost:p?(+p.cost||0):0}})}
 function updSum(){D=readOrder();const k=calc({items:linesOf(D),delivery:{fee:D.fee},discount:D.discount,paid:D.paid,status:D.status});
@@ -753,7 +868,7 @@ function updSum(){D=readOrder();const k=calc({items:linesOf(D),delivery:{fee:D.f
 function openOrder(o){D=draftFrom(o);openDlg(orderHtml(D));updSum()}
 function reOrder(){D=readOrder();openDlg(orderHtml(D));updSum()}
 function refreshAI(){const b=$('#aiBox');if(b)b.hidden=!P.sample}
-function stock(items,sign,touched){for(const l of items){const p=PM[l.pid];if(p){p.stock=(+p.stock||0)+sign*(+l.qty||0);touched.add(p)}}}
+function stock(items,sign,touched){for(const l of items){const p=PM[l.pid];if(p&&ptype(p)!=='online'){p.stock=(+p.stock||0)+sign*(+l.qty||0);touched.add(p)}}}
 function upsertCustomer(d){
  const name=d.cName.trim(),pk=pkey(d.cPhone);
  let c=(pk.length>=7&&S.customers.find(x=>pkey(x.phone)===pk))||S.customers.find(x=>x.name.trim().toLowerCase()===name.toLowerCase());
@@ -765,14 +880,15 @@ function saveOrder(){
  if(!D.cName.trim()){err.textContent='Müştərinin adını yaz.';$('#o-name').focus();return}
  const items=linesOf(D);if(!items.length){err.textContent='Ən azı bir məhsul əlavə et.';return}
  const c=upsertCustomer(D);const old=D.id&&S.orders.find(x=>x.id===D.id);
- const o={id:D.id||uid(),no:old?old.no:+S.settings.nextNo,customerId:c.id,channel:D.channel,status:D.status,items,delivery:{type:D.dType,address:D.address.trim(),fee:Math.max(0,+D.fee||0)},discount:Math.max(0,+D.discount||0),paid:Math.max(0,+D.paid||0),payMethod:D.payMethod,note:D.note.trim(),createdAt:D.createdAt||iso(new Date()),updatedAt:iso(new Date())};
+ if(!flowOf(D).includes(D.status)&&D.status!=='cancel')D.status=D.kind==='online'&&D.status!=='new'?'done':'new';
+ const o={id:D.id||uid(),no:old?old.no:+S.settings.nextNo,kind:D.kind==='online'?'online':'physical',customerId:c.id,channel:D.channel,status:D.status,items,delivery:D.kind==='online'?{type:'online',address:'',fee:0}:{type:D.dType==='online'?(dmode()==='self'?'self':'kuryer'):D.dType,address:D.address.trim(),fee:Math.max(0,+D.fee||0)},discount:Math.max(0,+D.discount||0),paid:Math.max(0,+D.paid||0),payMethod:D.payMethod,note:D.note.trim(),createdAt:D.createdAt||iso(new Date()),updatedAt:iso(new Date())};
  const touched=new Set();if(old&&old.status!=='cancel')stock(old.items,1,touched);if(o.status!=='cancel')stock(o.items,-1,touched);touched.forEach(p=>persist('products',p));
- if(old)Object.assign(old,o);else{S.orders.push(o);S.settings.nextNo=+S.settings.nextNo+1;persistSet()}
+ if(o.status!=='cancel')delete o.cancelReason;else if(old&&old.cancelReason)o.cancelReason=old.cancelReason;if(old)Object.assign(old,o);else{S.orders.push(o);S.settings.nextNo=+S.settings.nextNo+1;persistSet()}
  persist('orders',o);closeDlg();toast(old?`#${o.no} yeniləndi`:`#${o.no} yaradıldı`)}
-function setStatus(o,s){if(o.status===s)return;const touched=new Set();if(o.status==='cancel')stock(o.items,-1,touched);if(s==='cancel')stock(o.items,1,touched);touched.forEach(p=>persist('products',p));
- const prev=o.status;o.status=s;o.updatedAt=iso(new Date());persist('orders',o);render();
+function setStatus(o,s,quiet){if(o.status===s)return;if(s!=='cancel'&&!flowOf(o).includes(s)){toast('Onlayn sifarişdə ara mərhələ yoxdur: Yeni → Tamamlandı');return}if(s!=='cancel')delete o.cancelReason;const touched=new Set();if(o.status==='cancel')stock(o.items,-1,touched);if(s==='cancel')stock(o.items,1,touched);touched.forEach(p=>persist('products',p));
+ const prev=o.status;o.status=s;o.updatedAt=iso(new Date());persist('orders',o);if(quiet)return;render();
  const c=CM[o.customerId];const t=s==='conf'?S.settings.tpl.confirm:s==='ship'?S.settings.tpl.ship:'';const l=t&&c&&waLink(c.phone,fillTpl(t,o,c));
- toast(`#${o.no}: ${STL[s]}`,'Geri al',()=>setStatus(o,prev));if(l){const a=document.createElement('a');a.href=l;a.target='_blank';a.rel='noopener';a.className='btn sm';a.style.cssText='background:#25d366;color:#05301a;border:0';a.textContent='WhatsApp-da bildir';$('#toast').insertBefore(a,$('#toast').querySelector('button'))}}
+ toast(`#${o.no}: ${stLabel(s,o)}`,'Geri al',()=>setStatus(o,prev));if(l){const a=document.createElement('a');a.href=l;a.target='_blank';a.rel='noopener';a.className='btn sm';a.style.cssText='background:#25d366;color:#05301a;border:0';a.textContent='WhatsApp-da bildir';$('#toast').insertBefore(a,$('#toast').querySelector('button'))}}
 
 async function aiFill(){
  const txt=($('#ai-in').value||'').trim();const st=$('#ai-st');if(!txt){st.textContent='Əvvəlcə mesajı yapışdır.';return}
@@ -795,16 +911,22 @@ function openCustomer(c){const isNew=!c;c=c||{name:'',phone:'',ig:'',address:'',
  openDlg(`<div class="dh"><h2>${isNew?'Yeni müştəri':esc(c.name)}</h2>${isNew?'':`<span class="tag ${seg(c)[1]}">${seg(c)[0]}</span>`}<button class="btn g" data-act="close" aria-label="Bağla">✕</button></div><form class="db" id="cf" data-id="${esc(c.id||'')}">
  ${isNew?'':`<div class="kpis" style="margin-bottom:14px"><div class="kpi"><span>Sifariş</span><b>${st.n}</b></div><div class="kpi"><span>Xərcləyib</span><b>${esc(money(st.spent))}</b></div><div class="kpi debt"><span>Borc</span><b>${esc(money(st.debt))}</b></div></div>`}
  <div class="fg"><label class="fl"><span>Ad, soyad *</span><input class="f" id="c-name" value="${esc(c.name)}" ${isNew?'autofocus':''}></label><label class="fl"><span>Telefon</span><input class="f" id="c-phone" type="tel" value="${esc(c.phone)}"></label><label class="fl"><span>Instagram</span><input class="f" id="c-ig" value="${esc(c.ig)}"></label></div>
- <label class="fl"><span>Ünvan</span><input class="f" id="c-addr" value="${esc(c.address)}"></label>
+ <div class="fg"><label class="fl"><span>Ünvan</span><input class="f" id="c-addr" value="${esc(c.address)}"></label><label class="fl"><span>Seqment</span><select class="f" id="c-seg"><option value="">Avtomatik${isNew?'':' ('+autoSeg(c)+')'}</option>${SEGS.map(([k])=>`<option ${c.segment===k?'selected':''}>${k}</option>`).join('')}</select></label></div>
  <label class="fl"><span>Qeyd</span><textarea class="f" id="c-note" placeholder="Ölçü, zövq, xüsusi istək…">${esc(c.note)}</textarea></label>
  ${isNew?'':`<div class="msgs" style="margin-bottom:14px">${waBtn(c,'Salam '+c.name.split(' ')[0]+'! ','WhatsApp')}${st.debt>0?waBtn(c,fillTpl(S.settings.tpl.debt,null,c),'Borcu xatırlat'):''}<button type="button" class="btn sm" data-act="orderFor" data-id="${esc(c.id)}">+ Sifariş</button></div>
- <div class="sec">Sifariş tarixçəsi</div><ul class="hist">${st.orders.slice().sort((a,b)=>a.createdAt<b.createdAt?1:-1).map(o=>`<li data-act="openOrder" data-id="${esc(o.id)}"><b>#${o.no}</b><span class="mut nw">${esc(fdate(o.createdAt))}</span><span style="flex:1;min-width:8em">${esc(itemsTxt(o))}</span><span class="nw">${esc(money(calc(o).total))}</span>${stp(o.status)}</li>`).join('')||'<li class="mut">Hələ sifariş yoxdur</li>'}</ul>`}
+ <div class="sec">Sifariş tarixçəsi</div><ul class="hist">${st.orders.slice().sort((a,b)=>a.createdAt<b.createdAt?1:-1).map(o=>`<li data-act="openOrder" data-id="${esc(o.id)}"><b>#${o.no}</b><span class="mut nw">${esc(fdate(o.createdAt))}</span><span style="flex:1;min-width:8em">${esc(itemsTxt(o))}</span><span class="nw">${esc(money(calc(o).total))}</span>${stp(o.status,o)}</li>`).join('')||'<li class="mut">Hələ sifariş yoxdur</li>'}</ul>`}
  <p class="err" id="c-err"></p></form><div class="df">${isNew?'':'<button class="btn" data-act="delCustomer" style="color:var(--red)">Sil</button>'}<span class="sp"></span><button class="btn" data-act="close">İmtina</button><button class="btn p" data-act="saveCustomer">Yadda saxla</button></div>`)}
-function openProduct(p){const isNew=!p;p=p||{name:'',sku:'',price:'',cost:'',stock:0};
+function newSku(){const used=new Set([...(S.settings.usedSku||[]),...S.products.map(p=>p.sku).filter(Boolean)]);let k;do{k='LA-'+Array.from(crypto.getRandomValues(new Uint8Array(6)),b=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b%32]).join('')}while(used.has(k));return k}
+function useSku(k){const u=S.settings.usedSku=S.settings.usedSku||[];if(!u.includes(k))u.push(k)}
+function migrate(){if(!registered())return;let ch=false;const seen=new Set();
+ for(const p of S.products){if(!p.sku||seen.has(p.sku)){p.sku=newSku();useSku(p.sku);persist('products',p);ch=true}seen.add(p.sku);if(!(S.settings.usedSku||[]).includes(p.sku)){useSku(p.sku);ch=true}if(!p.type){p.type=sells()==='online'?'online':'physical';persist('products',p);ch=true}}
+ if(ch)persistSet()}
+function openProduct(p){const isNew=!p;p=p||{name:'',sku:'',price:'',cost:'',stock:0,type:sells()==='online'?'online':'physical'};const on=ptype(p)==='online';
  openDlg(`<div class="dh"><h2>${isNew?'Yeni məhsul':esc(p.name)}</h2><button class="btn g" data-act="close" aria-label="Bağla">✕</button></div><form class="db" id="pf" data-id="${esc(p.id||'')}">
  <label class="fl"><span>Adı *</span><input class="f" id="p-name" value="${esc(p.name)}" ${isNew?'autofocus':''}></label>
- <div class="fg"><label class="fl"><span>Kod (SKU)</span><input class="f" id="p-sku" value="${esc(p.sku||'')}"></label><label class="fl"><span>Satış qiyməti (₼) *</span><input class="f" id="p-price" type="number" min="0" step="0.01" inputmode="decimal" value="${esc(p.price)}"></label><label class="fl"><span>Maya dəyəri (₼)</span><input class="f" id="p-cost" type="number" min="0" step="0.01" inputmode="decimal" value="${esc(p.cost)}"></label><label class="fl"><span>Stok (ədəd)</span><input class="f" id="p-stock" type="number" step="1" inputmode="numeric" value="${esc(p.stock)}"></label></div>
- <p class="mut" style="font-size:14px">Sifariş yaradılanda stok avtomatik azalır, ləğv ediləndə geri qayıdır.</p><p class="err" id="p-err"></p></form>
+ ${sells()==='both'?`<label class="fl"><span>Növ</span><select class="f" id="p-type"><option value="physical" ${!on?'selected':''}>Fiziki (stok və çatdırılma)</option><option value="online" ${on?'selected':''}>Onlayn (stok yoxdur)</option></select></label>`:''}
+ <div class="fg"><label class="fl"><span>Kod (SKU)</span><input class="f" id="p-sku" value="${esc(p.sku||'Avtomatik yaradılacaq')}" readonly style="background:var(--sf);color:var(--mut)"></label><label class="fl"><span>Satış qiyməti (₼) *</span><input class="f" id="p-price" type="number" min="0" step="0.01" inputmode="decimal" value="${esc(p.price)}"></label><label class="fl"><span>Maya dəyəri (₼)</span><input class="f" id="p-cost" type="number" min="0" step="0.01" inputmode="decimal" value="${esc(p.cost)}"></label><label class="fl" id="p-stockw" ${on?'hidden':''}><span>Stok (ədəd)</span><input class="f" id="p-stock" type="number" step="1" inputmode="numeric" value="${esc(p.stock)}"></label></div>
+ <p class="mut" style="font-size:14px">${on?'Onlayn məhsulda stok izlənmir.':'Sifariş yaradılanda stok avtomatik azalır, ləğv ediləndə geri qayıdır.'} Kod unikaldır: silinmiş məhsulun kodu da yenidən istifadə olunmur.</p><p class="err" id="p-err"></p></form>
  <div class="df">${isNew?'':'<button class="btn" data-act="delProduct" style="color:var(--red)">Sil</button>'}<span class="sp"></span><button class="btn" data-act="close">İmtina</button><button class="btn p" data-act="saveProduct">Yadda saxla</button></div>`)}
 function payDebt(c){const debt=CS[c.id].debt;
  openDlg(`<div class="dh"><h2>Ödəniş: ${esc(c.name)}</h2><button class="btn g" data-act="close" aria-label="Bağla">✕</button></div><div class="db" id="payf" data-id="${esc(c.id)}"><p>Cəmi borc: <b>${esc(money(debt))}</b>. Məbləğ ən köhnə sifarişdən başlayaraq bağlanacaq.</p>
@@ -817,9 +939,11 @@ async function copy(t,msg){try{await navigator.clipboard.writeText(t);toast(msg|
 
 /* ---------- events ---------- */
 const A={
+ plans:()=>openDlg(planDlg()),
+ bill:b=>{P.bill=b.dataset.b;for(const g of document.querySelectorAll('.bill'))for(const x of g.children)x.classList.toggle('on',x.dataset.b===P.bill);const L=$('#plansL');if(L)L.classList.toggle('yearly',P.bill==='y');if(dlg.open&&dlg.querySelector('.pcmp'))openDlg(planDlg())},
  newOrder:()=>openOrder(null),close:closeDlg,
  openOrder:b=>{const o=S.orders.find(x=>x.id===b.dataset.id);if(o)openOrder(o)},
- adv:b=>{const o=S.orders.find(x=>x.id===b.dataset.id);if(o){const i=FLOW.indexOf(o.status);if(i>=0&&i<FLOW.length-1)setStatus(o,FLOW[i+1])}},
+ adv:b=>{const o=S.orders.find(x=>x.id===b.dataset.id);if(o){const fl=flowOf(o),i=fl.indexOf(o.status);if(i>=0&&i<fl.length-1)setStatus(o,fl[i+1])}},
  addLine:()=>{D=readOrder();D.items.push({pid:S.products[0]?S.products[0].id:'_',qty:1,price:S.products[0]?S.products[0].price:'',name:''});openDlg(orderHtml(D));updSum()},
  rmLine:b=>{D=readOrder();D.items.splice(+b.dataset.i,1);if(!D.items.length)D.items.push({pid:'_',qty:1,price:'',name:''});openDlg(orderHtml(D));updSum()},
  fullPaid:()=>{D=readOrder();$('#o-paid').value=calc({items:linesOf(D),delivery:{fee:D.fee},discount:D.discount}).total;updSum()},
@@ -829,26 +953,61 @@ const A={
  delOrder:async()=>{const o=S.orders.find(x=>x.id===D.id);if(!o||!await ask(`#${o.no} silinsin?`,'Sifariş və onun ödəniş qeydi silinəcək.','Sil'))return;
   const touched=new Set();if(o.status!=='cancel')stock(o.items,1,touched);touched.forEach(p=>persist('products',p));S.orders=S.orders.filter(x=>x!==o);persist('orders',o,true);closeDlg();
   toast(`#${o.no} silindi`,'Geri qaytar',()=>{const t2=new Set();if(o.status!=='cancel')stock(o.items,-1,t2);t2.forEach(p=>persist('products',p));S.orders.push(o);persist('orders',o);render()})},
- mode:b=>{F.mode=b.dataset.m;render()},clrq:()=>{F.q='';render()},
+ mode:b=>{F.mode=b.dataset.m;render()},
+ pickMode:()=>{F.pick=!F.pick;F.sel.clear();render()},
+ pick:b=>{const id=b.dataset.id;F.sel.has(id)?F.sel.delete(id):F.sel.add(id);render()},
+ pickAll:()=>{for(const o of filtered())if(F.cancel||o.status!=='cancel')F.sel.add(o.id);render()},
+ pickNone:()=>{F.sel.clear();render()},
+ bulkCancel:()=>{const os=S.orders.filter(o=>F.sel.has(o.id)&&o.status!=='cancel');if(!os.length){toast('Seçilənlər artıq ləğv edilib');return}
+  const prev=os.map(o=>[o,o.status,o.cancelReason]);for(const o of os){setStatus(o,'cancel',true);o.cancelReason='customer';persist('orders',o)}F.sel.clear();render();
+  toast(`${os.length} sifariş ləğv edildi (müştəri)`,'Geri al',()=>{for(const [o,st,r] of prev){setStatus(o,st,true);if(r)o.cancelReason=r;persist('orders',o)}render()})},
+ bulkDel:async()=>{const os=S.orders.filter(o=>F.sel.has(o.id));if(!os.length)return;if(!await ask(`${os.length} sifariş silinsin?`,'Seçilən sifarişlər və ödəniş qeydləri silinəcək. Stok geri qaytarılacaq.','Sil'))return;
+  const t=new Set();for(const o of os)if(o.status!=='cancel')stock(o.items,1,t);S.orders=S.orders.filter(o=>!F.sel.has(o.id));for(const o of os)persist('orders',o,true);t.forEach(p=>persist('products',p));F.sel.clear();render();
+  toast(`${os.length} sifariş silindi`,'Geri qaytar',()=>{const t2=new Set();for(const o of os){if(o.status!=='cancel')stock(o.items,-1,t2);S.orders.push(o);persist('orders',o)}t2.forEach(p=>persist('products',p));render()})},
+ custCancel:()=>{const o=S.orders.find(x=>x.id===D.id);if(!o)return;const prev=o.status;setStatus(o,'cancel',true);o.cancelReason='customer';persist('orders',o);closeDlg();toast(`#${o.no}: müştəri ləğv etdi`,'Geri al',()=>{setStatus(o,prev,true);persist('orders',o);render()})},
+ oper:b=>{F.op=b.dataset.v;render()},oseg:b=>{F.os=b.dataset.v;render()},
+ dper:b=>{F.dp=b.dataset.v;render()},dseg:b=>{F.ds=b.dataset.v;render()},
+ ptab:b=>{F.pt=b.dataset.v;render()},
+ cpickMode:()=>{F.cpick=!F.cpick;F.csel.clear();render()},
+ cpick:b=>{const id=b.dataset.id;F.csel.has(id)?F.csel.delete(id):F.csel.add(id);render()},
+ cpickAll:()=>{const s=F.cq.trim().toLowerCase();for(const c of S.customers)if((!F.seg||seg(c)[0]===F.seg)&&(!s||[c.name,c.phone,c.ig,c.address].join(' ').toLowerCase().includes(s)))F.csel.add(c.id);render()},
+ setSeg:b=>{const v=b.dataset.v;let n=0;for(const id of F.csel){const c=CM[id];if(!c)continue;if(v)c.segment=v;else delete c.segment;persist('customers',c);n++}F.csel.clear();render();toast(`${n} müştəri: ${v||'avtomatik seqment'}`)},clrq:()=>{F.q='';render()},
  seg:b=>{F.seg=b.dataset.s;render()},
  newCustomer:()=>openCustomer(null),openCustomer:b=>openCustomer(CM[b.dataset.id]),
  orderFor:b=>{const c=CM[b.dataset.id];D=draftFrom(null);D.cName=c.name;D.cPhone=c.phone;D.cIg=c.ig;D.address=c.address;openDlg(orderHtml(D));updSum()},
  saveCustomer:()=>{const id=$('#cf').dataset.id;const name=$('#c-name').value.trim();if(!name){$('#c-err').textContent='Ad lazımdır.';return}
   const pk=pkey($('#c-phone').value);if(pk.length>=7&&S.customers.some(x=>x.id!==id&&pkey(x.phone)===pk)){$('#c-err').textContent='Bu nömrə ilə müştəri artıq var.';return}
-  let c=id&&CM[id];const v={name,phone:$('#c-phone').value.trim(),ig:$('#c-ig').value.trim(),address:$('#c-addr').value.trim(),note:$('#c-note').value.trim()};
-  if(c)Object.assign(c,v);else{c={id:uid(),...v,createdAt:iso(new Date())};S.customers.push(c)}persist('customers',c);closeDlg();toast('Müştəri saxlanıldı')},
+  let c=id&&CM[id];const v={name,phone:$('#c-phone').value.trim(),ig:$('#c-ig').value.trim(),address:$('#c-addr').value.trim(),note:$('#c-note').value.trim(),segment:$('#c-seg').value};if(!v.segment)delete v.segment;
+  if(c){Object.assign(c,v);if(!v.segment)delete c.segment}else{c={id:uid(),...v,createdAt:iso(new Date())};S.customers.push(c)}persist('customers',c);closeDlg();toast('Müştəri saxlanıldı')},
  delCustomer:async()=>{const c=CM[$('#cf').dataset.id];const n=CS[c.id].orders.length;if(!await ask(c.name+' silinsin?',n?`${n} sifarişi qalacaq, amma müştəri adı görünməyəcək.`:'Bu əməliyyat geri qaytarıla bilər (toastdan).','Sil'))return;
   S.customers=S.customers.filter(x=>x!==c);persist('customers',c,true);closeDlg();toast('Müştəri silindi','Geri qaytar',()=>{S.customers.push(c);persist('customers',c);render()})},
  newProduct:()=>openProduct(null),openProduct:b=>openProduct(PM[b.dataset.id]),
  saveProduct:()=>{const id=$('#pf').dataset.id;const name=$('#p-name').value.trim(),price=$('#p-price').value;if(!name||price===''){$('#p-err').textContent='Ad və qiymət lazımdır.';return}
-  let p=id&&PM[id];const v={name,sku:$('#p-sku').value.trim(),price:Math.max(0,+price),cost:Math.max(0,+$('#p-cost').value||0),stock:Math.round(+$('#p-stock').value||0)};
-  if(p)Object.assign(p,v);else{p={id:uid(),...v};S.products.push(p)}persist('products',p);closeDlg();toast('Məhsul saxlanıldı')},
+  let p=id&&PM[id];const ty=$('#p-type')?$('#p-type').value:(sells()==='online'?'online':'physical');
+  const v={name,type:ty,price:Math.max(0,+price),cost:Math.max(0,+$('#p-cost').value||0),stock:Math.round(+$('#p-stock').value||0)};
+  if(p)Object.assign(p,v);else{p={id:uid(),sku:newSku(),...v};S.products.push(p)}if(!p.sku)p.sku=newSku();useSku(p.sku);persistSet();persist('products',p);closeDlg();toast('Məhsul saxlanıldı: '+p.sku)},
  delProduct:async()=>{const p=PM[$('#pf').dataset.id];if(!await ask(p.name+' silinsin?','Köhnə sifarişlərdə adı qalacaq.','Sil'))return;S.products=S.products.filter(x=>x!==p);persist('products',p,true);closeDlg();toast('Məhsul silindi','Geri qaytar',()=>{S.products.push(p);persist('products',p);render()})},
  payDebt:b=>payDebt(CM[b.dataset.id]),
  applyPay:()=>{const c=CM[$('#payf').dataset.id];let rem=Math.max(0,+$('#pay-am').value||0);const m=$('#pay-m').value;if(!rem)return;const got=rem;
   for(const o of CS[c.id].orders.filter(o=>calc(o).debt>0).sort((a,b)=>a.createdAt<b.createdAt?-1:1)){if(rem<=0)break;const d=calc(o).debt,x=Math.min(d,rem);o.paid=Math.round(((+o.paid||0)+x)*100)/100;o.payMethod=m;o.updatedAt=iso(new Date());rem-=x;persist('orders',o)}
   closeDlg();toast(`${money(got-Math.max(0,rem))} qəbul edildi`)},
- saveSet:()=>{const t=S.settings;t.bizName=$('#s-name').value.trim()||t.bizName;t.owner=$('#s-owner').value.trim();t.phone=$('#s-phone').value.trim();t.city=$('#s-city').value;t.sector=$('#s-sector').value;t.tplSaved=true;t.fee=Math.max(0,+$('#s-fee').value||0);t.nextNo=Math.max(1,Math.round(+$('#s-no').value||t.nextNo));t.tpl={confirm:$('#s-t1').value,ship:$('#s-t2').value,debt:$('#s-t3').value};persistSet();render();toast('Ayarlar saxlanıldı')},
+ saveSet:async()=>{const t=S.settings,v=id=>$('#'+id).value.trim();const b=readBiz('s');
+  const ch=[...document.querySelectorAll('input[name=s-ch]:checked')].map(x=>x.value);
+  const nw={bizName:v('s-name')||t.bizName,owner:v('s-owner'),phone:v('s-phone'),city:$('#s-city').value,sector:$('#s-sector').value,sells:b.sells,dmode:b.dmode,fee:b.sells==='online'||b.dmode==='self'?0:b.fee,channels:ch.length?ch:['Instagram']};
+  const L={bizName:'Biznesin adı',owner:'Sahibkar',phone:'Telefon',city:'Şəhər',sector:'Sahə',sells:'Nə satır',dmode:'Çatdırılma',fee:'Kuryer haqqı',channels:'Kanallar'};
+  const fmt=(k,x)=>k==='sells'?SELLSL[x||'physical']:k==='dmode'?DMODEL[x||'courier']:k==='fee'?money(x):k==='channels'?(x||[]).join(', '):(x||'—');
+  const diff=Object.keys(nw).filter(k=>JSON.stringify(k==='sells'?t.sells||'physical':k==='dmode'?t.dmode||'courier':k==='fee'?+t.fee:t[k]??'')!==JSON.stringify(k==='fee'?+nw.fee:nw[k]));
+  if(diff.length){const fx=[];
+   if(diff.includes('sells')){if(nw.sells==='online')fx.push('Bütün məhsullar “Onlayn” olacaq, stok izlənməyəcək; yeni sifarişlərdə ara mərhələ olmayacaq.');else if(nw.sells==='physical')fx.push('Bütün məhsullar “Fiziki” olacaq; sifarişlər tam çatdırılma axını ilə gedəcək.');else fx.push('Məhsulları Onlayn və Fiziki kimi ayırmaq mümkün olacaq.')}
+   if(diff.includes('dmode')&&nw.sells!=='online')fx.push(nw.dmode==='self'?'Kuryer haqqı sıfırlanacaq, yeni sifarişlərdə “Özüm çatdırıram” seçiləcək.':'Yeni sifarişlərə kuryer haqqı əlavə olunacaq.');
+   const ok=await ask('Ledger Aze sisteminiz dəyişəcək','Bu dəyişikliklər Ledger Aze sisteminizi dəyişdirəcək:\n'+diff.map(k=>'• '+L[k]+': '+fmt(k,k==='sells'?t.sells:k==='dmode'?t.dmode:t[k])+' → '+fmt(k,nw[k])).join('\n')+(fx.length?'\n\n'+fx.join('\n'):'')+(window.defterSb?'\n\nDəyişiklik Supabase bazasında da yenilənəcək.':'')+'\n\nƏminsiniz?','Bəli, dəyiş');
+   if(!ok)return}
+  const oldDm=t.dmode||'courier',oldSells=t.sells||'physical';Object.assign(t,nw);
+  if(oldSells!==t.sells&&t.sells!=='both')for(const p of S.products){p.type=t.sells;persist('products',p)}
+  t.tplSaved=true;t.nextNo=Math.max(1,Math.round(+$('#s-no').value||t.nextNo));
+  t.tpl={confirm:$('#s-t1').value,ship:$('#s-t2').value,debt:$('#s-t3').value};
+  if(oldDm!==t.dmode&&t.tpl.ship===SHIP_TPL[oldDm])t.tpl.ship=SHIP_TPL[t.dmode];
+  t.updatedAt=iso(new Date());persistSet();render();toast(diff.length?'Biznes modeli yeniləndi':'Ayarlar saxlanıldı')},
  csv:async()=>{const data='﻿'+csv();if(P.dl){try{await P.dl.save({filename:'sifarisler-'+dkey(new Date())+'.csv',data});return}catch(e){if(e&&e.code==='declined')return}}copy(data,'Yükləmə əlçatan deyil, CSV kopyalandı')},
  csvCopy:()=>copy(csv(),'CSV kopyalandı (Excel-ə yapışdır)'),
  go:b=>{const t=document.getElementById(b.dataset.t);if(location.hash.slice(1)!=='home'&&location.hash){location.hash='#home';setTimeout(()=>{const x=document.getElementById(b.dataset.t);x&&x.scrollIntoView({behavior:'smooth'})},60)}else if(t)t.scrollIntoView({behavior:'smooth'})},
@@ -873,11 +1032,14 @@ document.addEventListener('input',e=>{const t=e.target;
  else if(t.id==='cq'||t.id==='pq'){F[t.id]=t.value;const pos=t.selectionStart;render();const n=$('#'+t.id);n.focus();try{n.setSelectionRange(pos,pos)}catch(x){}}
  else if(t.closest&&t.closest('#of')&&t.id!=='ai-in')updSum()});
 document.addEventListener('change',e=>{const t=e.target;
+ if(t.name&&/^[rs]-(sells|dm)$/.test(t.name)){syncBiz(t.name[0]);return}
  if(t.id==='fch'){F.ch=t.value;$('#ordWrap').innerHTML=ordList()}
  else if(t.id==='fpay'){F.pay=t.value;$('#ordWrap').innerHTML=ordList()}
  else if(t.id==='fcan'){F.cancel=t.checked;$('#ordWrap').innerHTML=ordList()}
- else if(t.classList.contains('li-p')){const r=t.closest('.li');const p=PM[t.value];if(p)r.querySelector('.li-pr').value=p.price;if((t.value==='_')!==!!r.querySelector('.li-n'))reOrder();else updSum()}
+ else if(t.classList.contains('li-p')){const r=t.closest('.li');const p=PM[t.value];if(p)r.querySelector('.li-pr').value=p.price;if(sells()==='both'&&$('#o-kind')){const k=kindOf(readOrder().items);if(k!==$('#o-kind').value){$('#o-kind').value=k;$('#o-kind').dispatchEvent(new Event('change',{bubbles:true}));return}}if((t.value==='_')!==!!r.querySelector('.li-n'))reOrder();else updSum()}
  else if(t.id==='o-dtype'){const f=$('#o-fee');f.value=t.value==='ozu'?0:t.value==='poct'?Math.min(+S.settings.fee,4):S.settings.fee;updSum()}
+ else if(t.id==='p-type'){const w=$('#p-stockw');if(w)w.hidden=t.value==='online'}
+ else if(t.id==='o-kind'){D=readOrder();if(D.kind!=='online'&&D.dType==='online'){D.dType=dmode()==='self'?'self':'kuryer';D.fee=S.settings.fee}if(!flowOf(D).includes(D.status)&&D.status!=='cancel')D.status='new';openDlg(orderHtml(D));updSum()}
  else if(t.id==='o-name'){const c=S.customers.find(x=>x.name===t.value);if(c){if(!$('#o-phone').value)$('#o-phone').value=c.phone||'';if(!$('#o-ig').value)$('#o-ig').value=c.ig||'';if(!$('#o-addr').value)$('#o-addr').value=c.address||'';const d=CS[c.id].debt;if(d>0)$('#o-err').textContent=`Diqqət: bu müştərinin ${money(d)} köhnə borcu var.`}}});
 let dragId=null;
 document.addEventListener('dragstart',e=>{const c=e.target.closest&&e.target.closest('.card');if(!c)return;dragId=c.dataset.id;c.classList.add('drag');try{e.dataTransfer.setData('text/plain',dragId);e.dataTransfer.effectAllowed='move'}catch(x){}});
@@ -885,6 +1047,7 @@ document.addEventListener('dragend',e=>{const c=e.target.closest&&e.target.close
 document.addEventListener('dragover',e=>{const col=e.target.closest&&e.target.closest('.col');if(col&&dragId){e.preventDefault();document.querySelectorAll('.col.over').forEach(x=>x!==col&&x.classList.remove('over'));col.classList.add('over')}});
 document.addEventListener('drop',e=>{const col=e.target.closest&&e.target.closest('.col');if(!col||!dragId)return;e.preventDefault();const o=S.orders.find(x=>x.id===dragId);dragId=null;col.classList.remove('over');if(o)setStatus(o,col.dataset.st)});
 function route(){
+ if(dlg.open)dlg.close();
  const h=location.hash.slice(1)||'home';let v=APPV.includes(h)||SITEV.includes(h)?h:'home';
  if(APPV.includes(v)&&(!P.ready||!registered()||P.out)){if(P.ready){location.replace(registered()?'#giris':'#qeydiyyat');return}v='giris'}
  view=v;const app=APPV.includes(v);$('#site').hidden=app;$('.app').hidden=!app;
@@ -895,7 +1058,7 @@ data:function(){return{products:S.products.map(function(p){return{id:p.id,name:p
 draft:function(o){o=o||{};var d=draftFrom(null);d.cName=o.customer_name||'';d.cPhone=o.phone||'';d.cIg=o.instagram||'';
 if(o.channel&&CH.indexOf(o.channel)>=0)d.channel=o.channel;
 var its=(o.items||[]).map(function(it){var p=it.product_id&&S.products.find(function(x){return x.id===it.product_id});return{pid:p?p.id:'_',name:p?p.name:(it.name||''),qty:Math.max(1,Math.round(+it.qty||1)),price:(it.price!=null&&it.price!=='')?+it.price:(p?p.price:'')}});
-if(its.length)d.items=its;
+if(its.length){d.items=its;d.kind=kindOf(its.map(function(l){return{pid:l.pid}}));if(d.kind==='online'){d.fee=0;d.dType='online'}}
 if(['kuryer','poct','ozu'].indexOf(o.delivery_type)>=0)d.dType=o.delivery_type;if(d.dType==='ozu')d.fee=0;
 d.address=o.address||'';d.paid=Math.max(0,+o.paid||0);d.note=o.note||'';
 if(o.date&&/^\d{4}-\d{2}-\d{2}$/.test(o.date)){var t=new Date(o.date+'T12:00:00');if(!isNaN(t))d.createdAt=iso(t);}
@@ -940,11 +1103,11 @@ var f=document.getElementById('r-owner');var n=user&&user.user_metadata&&(user.u
 new MutationObserver(inject).observe(document.body,{childList:true,subtree:true});
 var LSK='defter.v2',TSK='defter.v2.ts',UIDK='defter.v2.uid';
 var _set=Storage.prototype.setItem,_rem=Storage.prototype.removeItem,pushT=0;
-function push(){if(!user)return;var u=user.id;clearTimeout(pushT);pushT=setTimeout(function(){var raw=localStorage.getItem(LSK);if(!raw)return;var ts=localStorage.getItem(TSK)||new Date().toISOString();sb.from('defter_state').upsert({user_id:u,data:JSON.parse(raw),updated_at:ts}).then(function(r){if(r.error)console.warn('Dəftər sync:',r.error.message);else _set.call(localStorage,UIDK,u);});},800);}
+function push(){if(!user)return;var u=user.id;clearTimeout(pushT);pushT=setTimeout(function(){var raw=localStorage.getItem(LSK);if(!raw)return;var ts=localStorage.getItem(TSK)||new Date().toISOString();sb.from('defter_state').upsert({user_id:u,data:JSON.parse(raw),updated_at:ts}).then(function(r){if(r.error)console.warn('Ledger Aze sync:',r.error.message);else _set.call(localStorage,UIDK,u);});},800);}
 Storage.prototype.setItem=function(k,v){_set.call(this,k,v);if(this===localStorage&&k===LSK){_set.call(this,TSK,new Date().toISOString());push();}};
 Storage.prototype.removeItem=function(k){_rem.call(this,k);if(this===localStorage&&k===LSK&&user){_rem.call(this,TSK);sb.from('defter_state').delete().eq('user_id',user.id).then(function(){});}};
 function pull(u){return sb.from('defter_state').select('data,updated_at').eq('user_id',u.id).maybeSingle().then(function(r){
-if(r.error){console.warn('Dəftər sync:',r.error.message);return false;}
+if(r.error){console.warn('Ledger Aze sync:',r.error.message);return false;}
 var row=r.data,local=localStorage.getItem(LSK),lts=localStorage.getItem(TSK),luid=localStorage.getItem(UIDK);
 var foreign=!!(local&&luid&&luid!==u.id);
 if(row&&(!local||foreign||!lts||new Date(row.updated_at)>new Date(lts))){var str=JSON.stringify(row.data);_set.call(localStorage,TSK,row.updated_at);_set.call(localStorage,UIDK,u.id);if(str!==local){_set.call(localStorage,LSK,str);return true;}return false;}
@@ -960,7 +1123,7 @@ inject();if(user)guard();
 inject();
 })();
 </script>
-<!-- Dəftər: sifariş botu -->
+<!-- Ledger Aze: sifariş botu -->
 <style>
 #dbot-fab{position:fixed;right:22px;bottom:22px;z-index:50;display:flex;align-items:center;gap:8px;padding:12px 18px;border:0;border-radius:999px;background:#2536a8;color:#fff;font:inherit;font-weight:700;box-shadow:0 8px 24px rgb(20 30 90/.3);cursor:pointer}
 #dbot{position:fixed;right:22px;bottom:84px;z-index:50;width:min(380px,calc(100vw - 28px));height:min(560px,calc(100vh - 120px));display:flex;flex-direction:column;background:#fff;border:1px solid #dfe2ea;border-radius:16px;box-shadow:0 18px 50px rgb(20 30 90/.25);overflow:hidden}
