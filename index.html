@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dəftər sifariş paneli</title>
-<meta name="claude:search" content="Dəftər: Azərbaycan dilində kiçik onlayn bizneslər üçün sifariş paneli və mini CRM xidməti. Açılış səhifəsində imkanlar, iş qaydası, qiymət planları və suallar var; biznes qeydiyyatdan keçib öz panelinə daxil olur. Panel Instagram və WhatsApp sifarişlərini lövhədə izləyir, müştəri bazası, borc, stok və WhatsApp şablonları saxlayır. Tünd nar rəngli SaaS saytı və iş paneli.">
+<title>Ledger Aze sifariş paneli</title>
+<meta name="claude:search" content="Ledger Aze: Azərbaycan dilində kiçik onlayn bizneslər üçün sifariş paneli və mini CRM xidməti. Açılış səhifəsində imkanlar, iş qaydası, qiymət planları və suallar var; biznes qeydiyyatdan keçib öz panelinə daxil olur. Panel Instagram və WhatsApp sifarişlərini lövhədə izləyir, müştəri bazası, borc, stok və WhatsApp şablonları saxlayır. Tünd nar rəngli SaaS saytı və iş paneli.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -69,17 +69,22 @@ button,input,select,textarea{font:inherit;color:inherit}
 .banner .acts{display:flex;gap:8px;flex-wrap:wrap}
 @media(max-width:760px){
  body{overflow:hidden}
- .app{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}
- .side{order:2;padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px));flex-direction:row}
- .brand,.mode,.nav .lg,.nav a[href="#ayarlar"]{display:none}
- .nav{flex-direction:row;width:100%}
- .nav a{flex:1;flex-direction:column;gap:2px;padding:7px 2px;font-size:13px;justify-content:center;position:relative;border-radius:8px}
- .nav .sh{display:block}
- .nav .cnt{position:absolute;top:3px;right:calc(50% - 22px);margin:0;padding:0 6px;line-height:18px}
- .top .mb{display:block}
- .top .srch{display:none}
- .top .gear{display:inline-flex}
+ .app{grid-template-columns:1fr}
+ .side{position:fixed;top:0;bottom:0;left:0;z-index:70;width:min(84vw,300px);transform:translateX(-105%);transition:transform .26s cubic-bezier(.2,.8,.2,1);padding:calc(18px + env(safe-area-inset-top,0px)) 14px calc(14px + env(safe-area-inset-bottom,0px));overflow-y:auto;box-shadow:8px 0 40px rgb(0 0 0/.28)}
+ .app.mopen .side{transform:none}
+ .app .scrim{display:block;position:fixed;inset:0;z-index:65;background:rgb(10 14 35/.45);opacity:0;pointer-events:none;transition:opacity .26s}
+ .app.mopen .scrim{opacity:1;pointer-events:auto}
+ .top .hamb{display:inline-flex}
+ .top{gap:6px;padding:10px 12px;min-height:58px}
+ .top .mb{display:block;white-space:nowrap;flex:none;font-size:19px}
+ .top .srch,.top .planchip,.top .gear{display:none}
+ .view{padding:16px 14px 110px}
+ .ph{flex-wrap:wrap;gap:10px}
+ .ph>.sp{display:none}
+ .tb input.f{max-width:none!important;flex:1 1 100%}
 }
+.hamb{display:none;padding:0;width:42px;min-height:42px;justify-content:center}.hamb svg{width:24px;height:24px}
+.scrim{display:none}
 .gear{display:none}
 </style>
 <style>
@@ -137,7 +142,42 @@ button,input,select,textarea{font:inherit;color:inherit}
 .steps h3{font-size:19px;margin-bottom:6px}.steps p{margin:0;color:var(--mut);font-size:16px}
 .who{font-size:clamp(26px,3vw,40px);line-height:1.3;font-weight:700;letter-spacing:-.02em;max-width:26em;margin:0}
 .who span{color:var(--mut);font-weight:500}
-.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink)}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:2px solid var(--ink);max-width:880px}
+.bill{display:inline-flex;border:1px solid var(--line);border-radius:99px;padding:3px;margin:0 0 22px;background:var(--bg)}
+.bill button{border:0;background:none;color:var(--mut);font:600 15px Onest,sans-serif;padding:7px 16px;border-radius:99px;cursor:pointer;min-height:36px}
+.bill button.on{background:var(--ink);color:var(--bg)}
+.bill em{font-style:normal;color:var(--ok);font-weight:700;margin-left:4px}
+.bill button.on em{color:var(--mark)}
+.yr{display:none}.yearly .pr .mo{display:none}.yearly .yr{display:inline}
+.save{font-size:14px;color:var(--ok);font-weight:600;min-height:1.4em;margin:0}
+.plancard{margin:12px 0 0;padding:12px;border-radius:12px;background:rgb(255 255 255/.07);font-size:13px}
+.plancard b{display:block;font-size:15px}.plancard small{opacity:.75}
+.plancard .bar{height:6px;border-radius:9px;background:rgb(255 255 255/.15);margin:8px 0 4px;overflow:hidden}.plancard .bar i{display:block;height:100%;background:var(--mark)}
+.plancard .btn{margin-top:10px;width:100%;background:var(--mark);color:#141a33;border:0}
+.soonbox{border:1px dashed var(--line);border-radius:12px;padding:14px 16px;margin:18px 0 26px;flex:1;display:flex;flex-direction:column;gap:4px;background:var(--bg)}
+.soonbox b{font-size:17px}.soonbox span{color:var(--mut);font-size:15px}
+.soonbtn{opacity:.6;cursor:default;pointer-events:none}
+.ck{display:inline-block;width:18px;height:18px;border:2px solid var(--line);border-radius:5px;vertical-align:-3px;margin-right:6px;background:var(--bg);flex:none}
+.ck.on{background:var(--nar);border-color:var(--nar);box-shadow:inset 0 0 0 3px var(--bg)}
+.card.picked,tr.picked td{background:color-mix(in srgb,var(--nar) 9%,var(--bg))}.card.picked{outline:2px solid var(--nar)}
+.chip.on{background:#e3ebff;color:#1f47b8}
+.bulk{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;border:1px solid var(--nar);border-radius:12px;margin-bottom:14px;background:color-mix(in srgb,var(--nar) 5%,var(--bg))}
+.bulk b{margin-right:auto}
+.cbox{margin-bottom:16px}.cbox .ch{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}.cbox .ch h2{flex:1;margin:0;min-width:10em}
+.cbox .bars{min-height:170px}
+.cgrid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;margin-bottom:16px}.cgrid .cbox{margin:0}
+@media(max-width:900px){.cgrid{grid-template-columns:1fr}}
+.hint{display:block;font-size:14px;color:var(--mut);margin-top:6px;line-height:1.45}
+.manual{font-size:11px;color:var(--mut);margin-left:4px}
+#cfmP{white-space:pre-line}
+.planchip{border:1px solid var(--line);background:var(--sf);color:var(--ink);border-radius:99px;padding:0 12px;min-height:34px;font:600 14px Onest,sans-serif;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.planchip i{width:8px;height:8px;border-radius:50%;background:var(--mut)}.planchip.pro{border-color:var(--nar);color:var(--nar)}.planchip.pro i{background:var(--nar)}
+.pcmp{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pcmp>div{border:1px solid var(--line);border-radius:12px;padding:14px}.pcmp>div.hot{border:2px solid var(--nar)}
+.pcmp h3{font-size:17px;margin:0}.pcmp .big{font:800 30px/1.1 Onest,sans-serif;margin:8px 0 2px}.pcmp .big small{font:500 14px Onest,sans-serif;color:var(--mut)}
+.pcmp ul{list-style:none;padding:0;margin:10px 0 0;font-size:14px;display:flex;flex-direction:column;gap:6px}.pcmp li::before{content:"✓ ";color:var(--ok);font-weight:700}
+.cur{display:inline-block;font-size:12px;font-weight:700;background:var(--sf2);border-radius:99px;padding:2px 8px;margin-left:6px;vertical-align:middle}
+@media(max-width:560px){.pcmp{grid-template-columns:1fr}.planchip span{display:none}}
 .plan{padding:26px 28px 28px 0;display:flex;flex-direction:column}
 .plan+.plan{padding-left:28px;border-left:1px solid var(--line)}
 .plan h3{font-size:20px}
@@ -191,20 +231,125 @@ button,input,select,textarea{font:inherit;color:inherit}
 .ob li.ok span{color:var(--mut);text-decoration:line-through;text-decoration-color:var(--red)}
 .ob li button{margin-left:auto}
 @media(max-width:960px){.hero .wrap{grid-template-columns:1fr}.feat{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.plans{grid-template-columns:1fr}.plan,.plan+.plan{padding:24px 0;border-left:0;border-bottom:1px solid var(--line)}.links{display:none}.auth{grid-template-columns:1fr}.auth .side2{order:2}.ruled>div{grid-template-columns:1fr}}
-@media(max-width:560px){.wrap{padding-inline:30px 16px}.wrap::before{left:12px}.steps{grid-template-columns:1fr}.snav .o2{display:none}.sheet{font-size:21px;line-height:38px;background-size:19px 19px;padding:18px 14px 64px 44px}.sheet::before{left:32px}.hand{display:none}.pin{width:86%}}
+.sdraw,.sscrim{display:none}
+@media(max-width:960px){.shamb{display:inline-flex;margin-left:-8px}
+ .sscrim{display:block;position:fixed;inset:0;z-index:40;background:rgb(10 14 35/.45);opacity:0;pointer-events:none;transition:opacity .26s}
+ .sdraw{display:flex;flex-direction:column;position:fixed;top:0;bottom:0;left:0;z-index:41;width:min(84vw,320px);background:var(--bg);transform:translateX(-105%);transition:transform .26s cubic-bezier(.2,.8,.2,1);box-shadow:8px 0 40px rgb(0 0 0/.25);padding:calc(14px + env(safe-area-inset-top,0px)) 18px calc(18px + env(safe-area-inset-bottom,0px))}
+ #site.sopen .sdraw{transform:none}#site.sopen .sscrim{opacity:1;pointer-events:auto}
+ .sdh{display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:8px}
+ .sdraw nav{display:flex;flex-direction:column}
+ .sdraw nav button{border:0;background:none;text-align:left;font:600 18px Onest,sans-serif;color:var(--ink);padding:14px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+ .sda{margin-top:auto;display:grid;gap:10px}.sda .btn{min-height:48px;justify-content:center}}
+@media(max-width:560px){.snav .wrap{flex-wrap:nowrap;min-height:60px;gap:4px}.snav .logo{font-size:20px;margin-right:0}.snav .logo svg{width:22px;height:26px}#navAuth .btn{min-height:40px;padding:0 14px;font-size:15px;white-space:nowrap}
+ .hero .wrap{padding-block:28px 36px;gap:28px}.blk>.wrap{padding-block:44px}.blk .intro{margin:10px 0 26px;font-size:17px}.sheet li{white-space:normal}.nb{padding-bottom:28px}.band2 .wrap{padding-block:40px}
+ .wrap{padding-inline:30px 16px}.wrap::before{left:12px}.steps{grid-template-columns:1fr}.snav .o2{display:none}.sheet{font-size:21px;line-height:38px;background-size:19px 19px;padding:18px 14px 64px 44px}.sheet::before{left:32px}.hand{display:none}.pin{width:86%}}
+/* ---------- ictimai sifariş ---------- */
+.links a{display:inline-flex;align-items:center;padding:0 12px;min-height:44px;border-radius:8px;font-weight:600;color:var(--nar);text-decoration:none}
+.links a:hover{background:var(--sf)}
+.sdraw nav a{font:600 18px Onest,sans-serif;color:var(--nar);padding:14px 4px;border-bottom:1px solid var(--line);text-decoration:none}
+.two-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.two-c{border-radius:20px;padding:clamp(26px,3.4vw,44px);display:flex;flex-direction:column;align-items:flex-start;min-height:300px}
+.two-c h2{font-size:clamp(26px,2.6vw,36px);letter-spacing:-.03em;margin:6px 0 12px;max-width:14em}
+.two-c p{margin:0 0 26px;font-size:17px;line-height:1.55;max-width:30em}
+.two-c .cta{margin-top:auto}
+.two-c.buy{border:1px solid var(--line);background-color:var(--sf);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+.two-c.buy p{color:var(--mut)}
+.two-c.sel{background:var(--narD);color:#fff}
+.two-c.sel p{color:rgb(255 255 255/.78)}
+.two-c.sel .mk-eye{color:var(--mark)}
+.two-c.sel .btn.p{background:var(--mark);border-color:var(--mark);color:#141a33}
+.two-c.sel .btn.g{color:#fff}.two-c.sel .btn.g:hover{background:rgb(255 255 255/.1)}
+.mk-eye{font:700 14px Onest,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--nar);margin:0}
+.mk{min-height:calc(100% - 69px)}
+.mk>.wrap{padding-block:clamp(28px,4vw,56px) 72px}
+.mk-h h1{font-size:clamp(34px,4vw,52px);letter-spacing:-.035em;margin:6px 0 10px}
+.mk-lead{color:var(--mut);font-size:18px;line-height:1.55;max-width:40em;margin:0 0 26px}
+.mk-bar{display:flex;gap:10px;margin-bottom:14px}
+.mk-s{flex:1;max-width:520px;display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:0 14px;min-height:50px;background:var(--bg)}
+.mk-s:focus-within{border-color:var(--nar);box-shadow:0 0 0 3px color-mix(in srgb,var(--nar) 18%,transparent)}
+.mk-s svg{width:20px;height:20px;color:var(--mut);flex:none}
+.mk-s input{border:0;outline:0;background:none;flex:1;min-width:0;font-size:16px;color:var(--ink)}
+.mk-cats{display:flex;gap:8px;overflow-x:auto;padding:2px 0 14px;margin-bottom:10px;scrollbar-width:thin}
+.mk-cat{flex:none;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:0 14px;min-height:40px;font:600 15px Onest,sans-serif;cursor:pointer}
+.mk-cat span{font-size:12px;font-weight:700;color:var(--mut);background:var(--sf2);border-radius:99px;padding:1px 7px}
+.mk-cat:hover{border-color:var(--nar)}
+.mk-cat.on{background:var(--nar);border-color:var(--nar);color:#fff}.mk-cat.on span{background:rgb(255 255 255/.22);color:#fff}
+.mk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.mk-card{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--bg);color:var(--ink);text-decoration:none;transition:border-color .15s,box-shadow .15s,transform .15s}
+.mk-card:hover{border-color:var(--nar);box-shadow:0 10px 30px rgb(20 30 90/.1);transform:translateY(-2px)}
+.mk-av{width:48px;height:48px;border-radius:12px;background:var(--narD);color:#fff;display:grid;place-items:center;font:800 22px Onest,sans-serif;flex:none}
+.mk-av.lg{width:64px;height:64px;font-size:30px;border-radius:16px}
+.mk-ci{display:flex;flex-direction:column;min-width:0}
+.mk-ci b{font-size:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mk-ci span{color:var(--mut);font-size:14px}
+.mk-meta{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:14px;color:var(--mut)}
+.mk-meta span{display:inline-flex;align-items:center;gap:5px}.mk-meta svg{width:16px;height:16px}
+.mk-go{grid-column:1/-1;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);color:var(--nar);font-weight:700}
+.mk-card.sk{pointer-events:none;min-height:150px}.mk-card.sk .mk-av,.mk-card.sk b,.mk-card.sk .mk-ci span{background:var(--sf2);color:transparent;border-radius:8px;animation:mkp 1.2s ease-in-out infinite}
+.mk-card.sk b{height:18px;width:70%}.mk-card.sk .mk-ci span{height:14px;width:45%;margin-top:6px}
+@keyframes mkp{50%{opacity:.5}}
+.mk-empty{border:1px dashed var(--line);border-radius:16px;padding:40px 20px;text-align:center;color:var(--mut)}
+.mk-empty b{display:block;color:var(--ink);font-size:18px;margin-bottom:6px}.mk-empty p{margin:6px 0 0}
+.mk-biz{margin-top:36px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;border-radius:16px;padding:20px 22px;background:var(--sf);border:1px solid var(--line)}
+.mk-biz div{flex:1 1 300px;display:flex;flex-direction:column;gap:2px}.mk-biz span{color:var(--mut)}
+.mk-back{display:inline-flex;gap:6px;align-items:center;color:var(--mut);text-decoration:none;font-weight:600;margin-bottom:18px;min-height:40px}
+.mk-back:hover{color:var(--nar)}
+.mk-shop{display:flex;gap:16px;align-items:center;margin-bottom:26px}
+.mk-shop h1{font-size:clamp(28px,3.2vw,40px);letter-spacing:-.03em;margin:0}
+.mk-shop p{margin:4px 0 0;color:var(--mut)}
+.mk-cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:start}
+.mk-prod h2,.mk-form h2{font-size:20px;margin:0 0 14px}
+.mk-pl{list-style:none;padding:0;margin:0 0 18px;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.mk-p{display:flex;align-items:center;gap:14px;padding:14px 16px;border-top:1px solid var(--line);background:var(--bg);transition:background .15s}
+.mk-p:first-child{border-top:0}
+.mk-p.in{background:color-mix(in srgb,var(--nar) 6%,var(--bg))}
+.mk-pi{flex:1;min-width:0;display:flex;flex-direction:column}.mk-pi b{font-size:16px}.mk-pi span{color:var(--mut);font-size:14px;font-variant-numeric:tabular-nums}
+.mk-q{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg);flex:none}
+.mk-q button{width:42px;height:42px;border:0;background:none;font:700 20px Onest,sans-serif;color:var(--nar);cursor:pointer}
+.mk-q button:hover:not(:disabled){background:var(--sf)}.mk-q button:disabled{color:var(--line);cursor:default}
+.mk-q output{min-width:28px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.mk-form{position:sticky;top:84px;border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--bg);box-shadow:0 14px 40px rgb(20 30 90/.07)}
+.mk-onl{margin:0 0 12px;color:var(--mut);font-size:15px}
+.mk-sum{margin:6px 0 10px;padding:14px 16px;border-radius:12px;background:var(--sf)}
+.mk-sumg{display:grid;grid-template-columns:1fr auto;gap:6px 0;font-variant-numeric:tabular-nums}.mk-sumg>:nth-child(even){padding-left:12px}
+.buyl{display:inline-flex;gap:6px;margin-top:18px;font-weight:700;color:var(--nar);text-decoration:none;min-height:32px;align-items:center}.buyl:hover{text-decoration:underline}
+.mk-sumg span:nth-child(even),.mk-sumg b:last-child{text-align:right}
+.mk-sumg b{font-size:18px;padding-top:8px;border-top:1px solid var(--line)}
+.mk-sum0{margin:0;color:var(--mut);font-size:15px}
+.mk-fine{font-size:13px;color:var(--mut);margin:12px 0 0;line-height:1.45}
+.mk-ok{max-width:560px;margin:clamp(10px,4vw,48px) auto;text-align:center;border:1px solid var(--line);border-radius:20px;padding:clamp(28px,5vw,48px) clamp(20px,4vw,40px);background:var(--bg)}
+.mk-ok h1{font-size:clamp(28px,3vw,38px);letter-spacing:-.03em;margin:16px 0 10px}
+.mk-ok p{color:var(--mut);margin:0 0 10px;line-height:1.55}.mk-ok p b{color:var(--ink)}
+.mk-ok .cta{justify-content:center;margin-top:22px}
+.mk-okic{width:68px;height:68px;border-radius:50%;margin:0 auto;display:grid;place-items:center;background:var(--okB);color:var(--ok)}
+.mk-okic svg{width:34px;height:34px}
+.mk-code{font-size:16px}.mk-code b{font:800 20px Onest,sans-serif;letter-spacing:.08em;background:var(--mark);color:#141a33;border-radius:6px;padding:2px 8px;margin-left:4px}
+.mk-sw{display:flex;align-items:center;gap:10px;font-weight:600;margin:0 0 14px;cursor:pointer}
+.mk-sw input{width:20px;height:20px;accent-color:var(--nar)}
+.mk-link{display:flex;gap:8px}.mk-link .f{flex:1;min-width:0;font-size:14px;color:var(--mut)}
+.demobar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 16px;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--mark) 30%,var(--bg));border:1px solid color-mix(in srgb,var(--mark) 70%,var(--line))}
+.demobar span{flex:1 1 260px}
+@media(max-width:960px){.two-g{grid-template-columns:1fr}.two-c{min-height:0}.mk-cols{grid-template-columns:1fr}.mk-form{position:static}}
+@media(max-width:560px){.mk-grid{grid-template-columns:1fr}.mk-link{flex-wrap:wrap}.mk-p{padding:12px}.mk-shop{gap:12px}.mk-av.lg{width:52px;height:52px;font-size:24px}}
 </style>
 <div id="site">
 <claude-header class="snav"><div class="wrap">
- <a class="logo" href="#home"><svg viewBox="0 0 28 32" aria-hidden="true"><rect x="2" y="1" width="24" height="30" rx="3" fill="#1b2766"/><path d="M8 1v30" stroke="#ff6b76" stroke-width="2"/><path d="M12 11h10M12 16h10M12 21h6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>Dəftər</a>
- <nav class="links" aria-label="Bölmələr"><button data-act="go" data-t="imkanlar">İmkanlar</button><button data-act="go" data-t="isleyis">Necə işləyir</button><button data-act="go" data-t="qiymet">Qiymətlər</button><button data-act="go" data-t="suallar">Suallar</button></nav>
+ <button class="btn g hamb shamb" data-act="smenu" aria-label="Menyunu aç"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+ <a class="logo" href="#home"><svg viewBox="0 0 28 32" aria-hidden="true"><rect x="2" y="1" width="24" height="30" rx="3" fill="#1b2766"/><path d="M8 1v30" stroke="#ff6b76" stroke-width="2"/><path d="M12 11h10M12 16h10M12 21h6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>Ledger Aze</a>
+ <nav class="links" aria-label="Bölmələr"><a href="#sifaris">Sifariş ver</a><button data-act="go" data-t="imkanlar">İmkanlar</button><button data-act="go" data-t="isleyis">Necə işləyir</button><button data-act="go" data-t="qiymet">Qiymətlər</button><button data-act="go" data-t="suallar">Suallar</button></nav>
  <span style="flex:1"></span>
  <span id="navAuth" style="display:flex;gap:6px"><a class="btn g o2" href="#giris">Daxil ol</a><a class="btn p" href="#qeydiyyat">Qeydiyyatdan keç</a></span>
 </div></claude-header>
+<div class="sscrim" data-act="smenuClose"></div>
+<aside class="sdraw" aria-label="Menyu"><div class="sdh"><span class="logo">Ledger Aze</span><button class="btn g" data-act="smenuClose" aria-label="Bağla">✕</button></div>
+ <nav><a href="#sifaris">Sifariş ver</a><button data-act="go" data-t="imkanlar">İmkanlar</button><button data-act="go" data-t="isleyis">Necə işləyir</button><button data-act="go" data-t="qiymet">Qiymətlər</button><button data-act="go" data-t="suallar">Suallar</button></nav>
+ <div class="sda"><a class="btn" href="#giris">Daxil ol</a><a class="btn p" href="#qeydiyyat">Qeydiyyatdan keç</a></div></aside>
 <div id="pgHome">
 <section class="hero"><div class="wrap">
- <div><h1>Sifarişlər dəftərdə yox, Dəftər-də</h1>
+ <div><h1>Sifarişlər dəftərdə yox, Ledger Aze-də</h1>
  <p class="lead">Instagram və WhatsApp-dan gələn sifarişləri, müştəriləri, borcları və stoku bir yerdə apar. Kiçik bizneslər üçün, Azərbaycan dilində.</p>
- <div class="cta"><a class="btn p lg" href="#qeydiyyat">Pulsuz qeydiyyatdan keç</a><button class="btn lg" data-act="go" data-t="isleyis">Necə işləyir</button></div>
+ <div class="cta"><a class="btn p lg" href="#qeydiyyat">Pulsuz qeydiyyatdan keç</a><button class="btn lg" data-act="demo">Demo panelə bax</button></div>
+ <a class="buyl" href="#sifaris">Alıcısan? Satıcılara bax və sifariş ver <span aria-hidden="true">→</span></a>
  <p class="fine"><span>Kart məlumatı lazım deyil</span><span>Telefonda və kompüterdə</span><span>Bir dəqiqəyə hazır</span></p></div>
  <div class="nb" aria-hidden="true">
   <div class="sheet"><div class="dt">11 dekabr</div><ol>
@@ -219,8 +364,14 @@ button,input,select,textarea{font:inherit;color:inherit}
  </div>
 </div></section>
 
+<section class="blk" id="giris-yollari"><div class="wrap">
+ <div class="two-g">
+  <article class="two-c buy"><p class="mk-eye">Alıcısan?</p><h2>Satıcını seç, sifarişini birbaşa göndər</h2><p>Kateqoriyaya görə satıcıları gəz, məhsulları seç və sifariş ver. Sifariş DM-lərdə itmir: birbaşa satıcının panelinə düşür.</p><div class="cta"><a class="btn p lg" href="#sifaris">Satıcılara bax</a></div></article>
+  <article class="two-c sel"><p class="mk-eye">Satıcısan?</p><h2>Sifarişlərini bir paneldə idarə et</h2><p>Lövhə, müştəri bazası, borc və stok uçotu. Mağaza linkini paylaş, sifarişlər özü panelinə gəlsin.</p><div class="cta"><a class="btn p lg" href="#qeydiyyat">Qeydiyyatdan keç</a><a class="btn g lg" href="#giris">Panelə daxil ol</a></div></article>
+ </div></div></section>
+
 <section class="blk sheetbg"><div class="wrap">
- <h2>Dəftər qarışanda pul itir</h2><p class="intro">Sosial şəbəkədə satanların çoxu sifarişi DM-də qəbul edir, kağıza yazır, borcu yadda saxlamağa çalışır. Dəftər bunların yerini tutur.</p>
+ <h2>Dəftər qarışanda pul itir</h2><p class="intro">Sosial şəbəkədə satanların çoxu sifarişi DM-də qəbul edir, kağıza yazır, borcu yadda saxlamağa çalışır. Ledger Aze bunların yerini tutur.</p>
  <div class="ruled">
   <div><span class="was">Sifariş DM-lər arasında itdi</span><div><h3>Hər sifariş lövhədə bir kartdır</h3><p>Kimdən gəldiyi, nə istədiyi və hansı mərhələdə olduğu bir baxışda görünür. Kartı növbəti sütuna sürüşdürmək kifayətdir.</p></div></div>
   <div><span class="was">Kimin nə qədər borcu var?</span><div><h3>Nisyə özü hesablanır</h3><p>Qismən ödəniş borca yazılır. Xatırlatma mesajı WhatsApp-da bir kliklə açılır, ödəniş ən köhnə sifarişdən bağlanır.</p></div></div>
@@ -255,32 +406,32 @@ button,input,select,textarea{font:inherit;color:inherit}
 
 <section class="blk sheetbg" id="qiymet"><div class="wrap">
  <h2>Qiymətlər</h2><p class="intro">Kiçik başla, biznes böyüdükcə planı dəyiş.</p>
- <p class="note"><b>Erkən giriş:</b> hazırda bütün planların imkanları qeydiyyatdan keçən hər biznes üçün pulsuzdur.</p>
- <div class="plans">
-  <div class="plan"><h3>Başlanğıc</h3><p class="sub">Yeni başlayan ev biznesləri üçün</p><div class="pr">0 ₼ <small>ayda</small></div><ul><li>Ayda 50 sifarişə qədər</li><li>Sifariş lövhəsi və müştəri bazası</li><li>Borc və stok uçotu</li><li>WhatsApp şablonları</li></ul><a class="btn" href="#qeydiyyat">Pulsuz başla</a></div>
-  <div class="plan hot"><h3>Biznes</h3><p class="sub">Hər gün sifariş alan bizneslər üçün</p><div class="pr">19 ₼ <small>ayda</small></div><ul><li>Limitsiz sifariş</li><li>AI sifariş köməkçisi</li><li>Satış və mənfəət hesabatı</li><li>Excel (CSV) ixracı</li></ul><a class="btn p" href="#qeydiyyat">Biznes planı ilə başla</a></div>
-  <div class="plan"><h3>Pro</h3><p class="sub">Komanda ilə işləyən mağazalar üçün</p><div class="pr">39 ₼ <small>ayda</small></div><ul><li>Biznes planındakı hər şey</li><li class="soon">Bir neçə işçi hesabı, tezliklə</li><li class="soon">Kuryer üçün ayrıca görünüş, tezliklə</li><li>Prioritet dəstək</li></ul><a class="btn" href="#qeydiyyat">Pro planı ilə başla</a></div>
+ <div class="bill" role="group" aria-label="Ödəniş dövrü"><button type="button" class="on" data-act="bill" data-b="m">Aylıq</button><button type="button" data-act="bill" data-b="y">İllik <em>−25%</em></button></div>
+ <div class="plans" id="plansL">
+  <div class="plan"><h3>Standart</h3><p class="sub">Hər yeni hesab bu planla başlayır</p><div class="pr">0 ₼ <small>həmişəlik</small></div><p class="save"></p><ul><li>Limitsiz sifariş</li><li>Sifariş lövhəsi və müştəri bazası</li><li>Müştəri seqmentləri, borc və stok uçotu</li><li>Satış və borc qrafikləri</li><li>WhatsApp şablonları</li></ul><a class="btn" href="#qeydiyyat">Pulsuz başla</a></div>
+  <div class="plan hot"><h3>Pro</h3><p class="sub">Böyüyən bizneslər üçün</p><div class="pr"><span class="mo">20 ₼ <small>ayda</small></span><span class="yr">180 ₼ <small>ildə</small></span></div><p class="save"><span class="yr">Ayda 15 ₼ çıxır, ildə 60 ₼ qənaət</span></p><div class="soonbox"><b>Tezliklə əlçatan olacaq</b><span>Pro planın imkanlarını hazırlayırıq. Açılanda Ledger Aze hesabına bildiriş gələcək.</span></div><span class="btn soonbtn" aria-disabled="true">Tezliklə</span></div>
  </div></div></section>
 
 <section class="blk" id="suallar"><div class="wrap">
  <h2>Suallar</h2><p class="intro">Cavabını tapmadığın sual olsa, qeydiyyatdan sonra bizə yaz.</p>
  <div class="faq">
   <details><summary>Məlumatlarım harada saxlanır?</summary><p>Hər biznesin məlumatı öz hesabına bağlı ayrıca bazada saxlanır. Başqa bizneslər və digər istifadəçilər onu görmür.</p></details>
-  <details><summary>Telefondan istifadə etmək olar?</summary><p>Bəli. Dəftər brauzerdə açılır və telefon ekranına uyğunlaşır: alt menyu, sürüşən lövhə, böyük düymələr.</p></details>
+  <details><summary>Telefondan istifadə etmək olar?</summary><p>Bəli. Ledger Aze brauzerdə açılır və telefon ekranına uyğunlaşır: alt menyu, sürüşən lövhə, böyük düymələr.</p></details>
   <details><summary>Instagram hesabıma birbaşa qoşulur?</summary><p>Hələ yox. Müştərinin mesajını kopyalayıb AI köməkçiyə yapışdırırsan, sifariş forması özü dolur. Birbaşa qoşulma planlaşdırılır.</p></details>
   <details><summary>Qismən ödəniş necə işləyir?</summary><p>Sifarişdə ödənilən məbləği yazırsan, qalanı avtomatik borca düşür. Borclar bölməsində ödənişi qəbul edəndə əvvəlcə ən köhnə sifariş bağlanır.</p></details>
   <details><summary>Məlumatı Excel-ə çıxarmaq olar?</summary><p>Bəli. Ayarlar bölməsindən bütün sifarişləri CSV faylı kimi yükləyə və ya kopyalaya bilərsən.</p></details>
-  <details><summary>Ödəniş etməliyəm?</summary><p>Erkən giriş dövründə yox. Pullu planlar başlamazdan əvvəl xəbər veriləcək, məlumatların olduğu kimi qalacaq.</p></details>
+  <details><summary>Ödəniş etməliyəm?</summary><p>Yox. Hər hesab pulsuz Standart planla açılır və sifariş sayına limit yoxdur. Pro plan (ayda 20 ₼ və ya ildə 180 ₼) tezliklə açılacaq; keçid istəyə bağlıdır və məlumatların olduğu kimi qalır.</p></details>
  </div></div></section>
 
 <section class="band2"><div class="wrap"><h2>Yeni dəftəri bu gün aç</h2><a class="btn lg" href="#qeydiyyat">Pulsuz qeydiyyatdan keç</a></div></section>
-<footer class="foot"><div class="wrap"><a class="logo" href="#home">Dəftər</a><span class="t">Azərbaycanın kiçik biznesləri üçün sifariş paneli, 2026</span><span style="flex:1"></span><button data-act="go" data-t="qiymet">Qiymətlər</button><button data-act="go" data-t="suallar">Suallar</button><a class="l" href="#giris">Daxil ol</a></div></footer>
+<footer class="foot"><div class="wrap"><a class="logo" href="#home">Ledger Aze</a><span class="t">Azərbaycanın kiçik biznesləri üçün sifariş paneli, 2026</span><span style="flex:1"></span><button data-act="go" data-t="qiymet">Qiymətlər</button><button data-act="go" data-t="suallar">Suallar</button><a class="l" href="#giris">Daxil ol</a></div></footer>
 </div>
 <div id="pgAuth" hidden></div>
 </div>
 <div class="app" hidden>
+<div class="scrim" data-act="menuClose"></div>
 <aside class="side">
- <div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="5" y="3" width="24" height="28" rx="4" fill="#fff"/><path d="M5 9h-2M5 15h-2M5 21h-2M5 27h-2" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M10 3v28" stroke="#d92b3a" stroke-width="2"/><path d="M14 12h10M14 17h10M14 22h6" stroke="#2237b0" stroke-width="2" stroke-linecap="round"/></svg><div><b>Dəftər</b><small id="bizName">Nar Butik</small></div></div>
+ <div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="5" y="3" width="24" height="28" rx="4" fill="#fff"/><path d="M5 9h-2M5 15h-2M5 21h-2M5 27h-2" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M10 3v28" stroke="#d92b3a" stroke-width="2"/><path d="M14 12h10M14 17h10M14 22h6" stroke="#2237b0" stroke-width="2" stroke-linecap="round"/></svg><div><b>Ledger Aze</b><small id="bizName">Nar Butik</small></div></div>
  <nav class="nav" id="nav">
   <a href="#panel" data-v="panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13h7V4H3zM14 20h7v-9h-7zM14 4h7v4h-7zM3 17h7v3H3z"/></svg><span class="lg">Panel</span><span class="sh">Panel</span></a>
   <a href="#sifarisler" data-v="sifarisler"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span class="lg">Sifarişlər</span><span class="sh">Sifariş</span><span class="cnt" id="cntNew" hidden></span></a>
@@ -289,13 +440,16 @@ button,input,select,textarea{font:inherit;color:inherit}
   <a href="#mehsullar" data-v="mehsullar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span class="lg">Məhsullar</span><span class="sh">Məhsul</span><span class="cnt" id="cntLow" hidden></span></a>
   <a href="#ayarlar" data-v="ayarlar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span class="lg">Ayarlar</span></a>
  </nav>
+ <div class="plancard" id="planCard"></div>
  <div class="mode" id="mode"><i></i><span>Yüklənir…</span><button class="btn sm" data-act="logout" style="margin-left:auto;background:none;color:#fff;border-color:rgb(255 255 255/.3)">Çıxış</button></div>
 </aside>
 <main class="main">
  <claude-header class="top">
-  <span class="mb">Dəftər</span>
+  <button class="btn g hamb" data-act="menu" aria-label="Menyunu aç"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <span class="mb">Ledger Aze</span>
   <label class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="gq" type="search" placeholder="Sifariş №, müştəri və ya telefon" autocomplete="off"></label>
   <span class="sp"></span>
+  <button class="planchip" id="planChip" data-act="plans"></button>
   <a class="btn g gear" href="#ayarlar" aria-label="Ayarlar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></a>
   <button class="btn p" data-act="newOrder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Yeni sifariş</button>
  </claude-header>
@@ -385,7 +539,7 @@ td small{display:block;color:var(--mut);font-size:13px}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tag.vip{background:#3a0b18;color:#ff8aa3}:root:not([data-theme=light]) .tag.new{background:#16204a;color:#9db4ff}}
 .low{color:var(--red);font-weight:700}
 @media(max-width:760px){.board{grid-auto-columns:84%;scroll-snap-type:x mandatory}}
-@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding:10px 12px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mut);font-size:13px;text-align:left}.stack td small{display:inline;margin-left:6px}.stack tbody tr:last-child{border-bottom:0}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding:10px 12px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td{justify-content:flex-end;align-items:center;flex-wrap:wrap}.stack td::before{margin-right:auto;content:attr(data-l);color:var(--mut);font-size:13px;text-align:left}.stack td small{display:inline;margin-left:6px}.stack tbody tr:last-child{border-bottom:0}}
 </style>
 <style>
 .dbt{display:grid;gap:12px}
@@ -432,7 +586,7 @@ dialog::backdrop{background:rgb(16 20 50/.5)}
 @media(max-width:520px){.li{grid-template-columns:minmax(0,1fr) 4.2em 5.6em 36px}dialog{width:100vw;max-height:100vh;height:100%;border-radius:0;max-width:100vw}}
 </style>
 <dialog id="dlg"></dialog>
-<dialog id="cfm" style="width:min(420px,calc(100vw - 24px))"><div class="db"><h2 id="cfmT" style="font-size:20px;margin-bottom:8px"></h2><p id="cfmP" class="mut" style="margin:0"></p></div><div class="df"><span class="sp"></span><button class="btn" id="cfmN">İmtina</button><button class="btn p" id="cfmY">Bəli</button></div></dialog>
+<dialog id="cfm" style="width:min(460px,calc(100vw - 24px))"><div class="db"><h2 id="cfmT" style="font-size:20px;margin-bottom:8px"></h2><p id="cfmP" class="mut" style="margin:0"></p></div><div class="df"><span class="sp"></span><button class="btn" id="cfmN">İmtina</button><button class="btn p" id="cfmY">Bəli</button></div></dialog>
 <div id="toast" role="status"><span id="toastT"></span></div>
 
 <script>
@@ -441,14 +595,28 @@ const ST=[['new','Yeni'],['conf','Təsdiqləndi'],['pack','Hazırlanır'],['ship
 const STL=Object.fromEntries(ST);
 const FLOW=['new','conf','pack','ship','done'];
 const NEXT={new:'Təsdiqlə',conf:'Hazırla',pack:'Yola sal',ship:'Çatdı'};
-const CH=['Instagram','WhatsApp','TikTok','Telefon','Mağaza'];
+const CH=['Instagram','WhatsApp','TikTok','Telefon','Mağaza','Sayt'];
 const PAY=['Nağd','Kartdan karta','Terminal','Onlayn ödəniş'];
 const DLV=[['kuryer','Kuryer'],['poct','Poçt'],['ozu','Özü götürür']];
-const DLVL=Object.fromEntries(DLV);
+const DLVS=[['self','Özüm çatdırıram'],['poct','Poçt'],['ozu','Müştəri özü götürür']];
+const DLVL={...Object.fromEntries(DLV),self:'Özüm çatdırıram',online:'Onlayn'};
+const SELLS=[['physical','Fiziki məhsul'],['online','Onlayn məhsul / xidmət'],['both','Hər ikisi']];
+const DMODE=[['courier','Kuryer xidməti'],['self','Özüm çatdırıram']];
+const SELLSL=Object.fromEntries(SELLS),DMODEL=Object.fromEntries(DMODE);
+const SHIP_TPL={courier:'Salam {ad}! Sifarişiniz №{no} yoldadır, kuryer tezliklə sizinlə əlaqə saxlayacaq. Ödəniləcək: {borc}.',self:'Salam {ad}! Sifarişiniz №{no} yoldadır, özümüz çatdıracağıq. Ödəniləcək: {borc}.'};
+const SEGS=[['Yeni','new'],['Daimi','dm'],['VIP','vip']];
 const MON=['yan','fev','mar','apr','may','iyn','iyl','avq','sen','okt','noy','dek'];
 const WD=['bazar','bazar ertəsi','çərşənbə axşamı','çərşənbə','cümə axşamı','cümə','şənbə'];
 const TPL={confirm:'Salam {ad}! {biznes}: sifarişiniz №{no} təsdiqləndi. Cəmi: {mebleg}. Təşəkkür edirik!',ship:'Salam {ad}! Sifarişiniz №{no} yoldadır, kuryer tezliklə sizinlə əlaqə saxlayacaq. Ödəniləcək: {borc}.',debt:'Salam {ad}! {biznes} xatırladır: ödənilməmiş məbləğ {borc}. Uyğun vaxtda ödəyə bilərsiniz. Təşəkkürlər!'};
-const defSet=n=>({bizName:n,fee:5,nextNo:1001,tpl:{...TPL}});
+const defSet=n=>({bizName:n,fee:5,nextNo:1001,sells:'physical',dmode:'courier',usedSku:[],tpl:{...TPL}});
+const sells=()=>S.settings.sells||'physical';
+const dmode=()=>S.settings.dmode||'courier';
+const okind=o=>o&&o.kind==='online'?'online':'physical';
+const flowOf=o=>okind(o)==='online'?['new','done']:FLOW;
+const stLabel=(s,o)=>s==='done'&&okind(o)==='online'?'Tamamlandı':STL[s];
+const nextLabel=o=>okind(o)==='online'?(o.status==='new'?'Tamamla':''):NEXT[o.status];
+const ptype=p=>sells()==='online'?'online':sells()==='physical'?'physical':(p&&p.type==='online'?'online':'physical');
+const dlvOpts=()=>dmode()==='self'?DLVS:DLV;
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -488,7 +656,7 @@ function persist(kind,obj,del){
  else if(P.mode==='local')saveLS();
 }
 const persistSet=()=>persist('meta',S.settings);
-function saveLS(){try{localStorage.setItem('defter.v2',JSON.stringify(S))}catch(e){toast('Brauzer yaddaşı əlçatan deyil')}}
+function saveLS(){if(P.demo)return;try{localStorage.setItem('defter.v2',JSON.stringify(S))}catch(e){toast('Brauzer yaddaşı əlçatan deyil')}}
 function useLS(){P.backend='ls';P.mode='local';let d=null;try{d=JSON.parse(localStorage.getItem('defter.v2')||'null')}catch(e){}if(d&&d.settings&&d.settings.createdAt)S=d;P.ready=true;route()}
 async function boot(){
  const cl=window.claude;
@@ -527,15 +695,15 @@ function openDlg(html){dlg.innerHTML=html;if(!dlg.open)dlg.showModal();const f=d
 function closeDlg(){if(dlg.open)dlg.close();render()}
 function closeDlgQuiet(){if(dlg.open)dlg.close()}
 dlg.addEventListener('cancel',()=>setTimeout(render,0));
-function stp(s){return`<span class="stp st-${s}"><i></i>${esc(STL[s])}</span>`}
+function stp(s,o){return`<span class="stp st-${s}"><i></i>${esc(stLabel(s,o))}${s==='cancel'&&o&&o.cancelReason==='customer'?' (müştəri)':''}</span>`}
 function itemsTxt(o){return o.items.map(l=>l.name+(l.qty>1?' ×'+l.qty:'')).join(', ')}
 function fillTpl(t,o,c){const k=o?calc(o):null;const debt=o?k.debt:(CS[c.id]?CS[c.id].debt:0);return t.replace(/\{ad\}/g,(c&&c.name||'').split(' ')[0]).replace(/\{no\}/g,o?o.no:'').replace(/\{mebleg\}/g,o?money(k.total):'').replace(/\{borc\}/g,money(debt)).replace(/\{biznes\}/g,S.settings.bizName)}
 function waBtn(c,text,label){const l=c&&waLink(c.phone,text);return l?`<a class="btn wa sm" href="${esc(l)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>${esc(label)}</a>`:''}
 
 /* ---------- views ---------- */
-const F={q:'',ch:'',pay:'',mode:'board',cancel:false,cq:'',seg:'',pq:''};
+const F={q:'',ch:'',pay:'',mode:'board',cancel:false,cq:'',seg:'',pq:'',pt:'',pick:false,sel:new Set(),cpick:false,csel:new Set(),op:'d',os:'',dp:'d',ds:''};
 let view='home';
-const APPV=['panel','sifarisler','musteriler','borclar','mehsullar','ayarlar'],SITEV=['home','qeydiyyat','giris'];
+const APPV=['panel','sifarisler','musteriler','borclar','mehsullar','ayarlar'],SITEV=['home','qeydiyyat','giris','sifaris','magaza'];
 function banner(){
  if(view!=='panel'||S.settings.onbHide)return'';
  const st=[[true,'Biznes profili yaradıldı',''],[S.products.length>0,'İlk məhsulu əlavə et','newProduct'],[S.orders.length>0,'İlk sifarişi yarat','newOrder'],[!!S.settings.tplSaved,'WhatsApp şablonlarını yoxla','toSet']];
@@ -556,9 +724,9 @@ function vPanel(){
  const top=Object.values(tp).sort((a,b)=>b.v-a.v).slice(0,5),tv=Math.max(1,...top.map(x=>x.v));
  const att=[];
  const nw=S.orders.filter(o=>o.status==='new').sort((a,b)=>a.createdAt<b.createdAt?-1:1);
- for(const o of nw.slice(0,4))att.push(`<li data-act="openOrder" data-id="${esc(o.id)}" style="cursor:pointer"><span class="dot" style="background:#e8a200"></span><span class="tx">#${o.no} ${esc(cname(o.customerId))} gözləyir<small>${esc(o.channel)}, ${esc(ago(o.createdAt))} əvvəl, ${esc(money(calc(o).total))}</small></span><button class="btn sm" data-act="adv" data-id="${esc(o.id)}">Təsdiqlə</button></li>`);
- for(const o of S.orders.filter(o=>o.status==='ship'&&dAgo(o.createdAt)>=2).slice(0,3))att.push(`<li data-act="openOrder" data-id="${esc(o.id)}" style="cursor:pointer"><span class="dot" style="background:#0b8592"></span><span class="tx">#${o.no} ${dAgo(o.createdAt)} gündür yoldadır<small>${esc(cname(o.customerId))}, kuryerlə yoxla</small></span></li>`);
- for(const p of S.products.filter(p=>+p.stock<=3).slice(0,3))att.push(`<li data-act="openProduct" data-id="${esc(p.id)}" style="cursor:pointer"><span class="dot" style="background:var(--red)"></span><span class="tx">${esc(p.name)}: stokda ${+p.stock} ədəd qalıb<small>Sifariş et və ya qiyməti yenilə</small></span></li>`);
+ for(const o of nw.slice(0,4))att.push(`<li data-act="openOrder" data-id="${esc(o.id)}" style="cursor:pointer"><span class="dot" style="background:#e8a200"></span><span class="tx">#${o.no} ${esc(cname(o.customerId))} gözləyir<small>${esc(o.channel)}, ${esc(ago(o.createdAt))} əvvəl, ${esc(money(calc(o).total))}</small></span><button class="btn sm" data-act="adv" data-id="${esc(o.id)}">${esc(nextLabel(o))}</button></li>`);
+ for(const o of S.orders.filter(o=>o.status==='ship'&&dAgo(o.createdAt)>=2).slice(0,3))att.push(`<li data-act="openOrder" data-id="${esc(o.id)}" style="cursor:pointer"><span class="dot" style="background:#0b8592"></span><span class="tx">#${o.no} ${dAgo(o.createdAt)} gündür yoldadır<small>${esc(cname(o.customerId))}, ${dmode()==='self'?'çatdırılmanı yoxla':'kuryerlə yoxla'}</small></span></li>`);
+ for(const p of S.products.filter(p=>ptype(p)!=='online'&&+p.stock<=3).slice(0,3))att.push(`<li data-act="openProduct" data-id="${esc(p.id)}" style="cursor:pointer"><span class="dot" style="background:var(--red)"></span><span class="tx">${esc(p.name)}: stokda ${+p.stock} ədəd qalıb<small>Sifariş et və ya qiyməti yenilə</small></span></li>`);
  if(debt>0)att.push(`<li><span class="dot" style="background:var(--saf)"></span><span class="tx">${dc.size} müştərinin cəmi ${esc(money(debt))} borcu var<small>Xatırlatma göndər</small></span><a class="btn sm" href="#borclar">Borclar</a></li>`);
  const now=new Date();
  const fn=(S.settings.owner||'').split(' ')[0];
@@ -582,6 +750,25 @@ function vPanel(){
  </div>
  <section class="pan"><h2>Diqqət tələb edir</h2><p class="hs">${att.length?'Bu gün ilk bunlarla məşğul ol':'Hər şey qaydasındadır'}</p><ul class="att">${att.join('')}</ul></section>`}
 
+function buckets(per){const now=new Date(),B=[];
+ if(per==='m'){for(let i=11;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);B.push({k:dkey(d).slice(0,7),l:MON[d.getMonth()],t:MON[d.getMonth()]+' '+d.getFullYear(),v:0,n:0})}}
+ else for(let i=13;i>=0;i--){const d=addDays(now,-i);B.push({k:dkey(d),l:i?String(d.getDate()):'bu gün',t:fdate(dkey(d)),v:0,n:0})}
+ const m=Object.fromEntries(B.map(x=>[x.k,x]));return{B,at:s=>m[String(s).slice(0,per==='m'?7:10)]}}
+function barChart(B,unit){const mx=Math.max(1,...B.map(x=>x.v)),n=B.length,gc=`grid-template-columns:repeat(${n},minmax(0,1fr))`;
+ return`<div class="bars" style="${gc}">${B.map((x,i)=>{const h=(x.v/mx*100).toFixed(1)+'%';return`<div class="bar ${i===n-1?'t':''} ${x.v===mx&&x.v>0&&i!==n-1?'mx':''}" style="--h:${h}" title="${esc(x.t+': '+money(x.v)+', '+x.n+' '+unit)}"><em>${esc(money(Math.round(x.v)))}</em><i style="height:${h}"></i></div>`}).join('')}</div>
+ <div class="bx" style="${gc}">${B.map((x,i)=>`<span class="${i===n-1?'t':''}">${esc(x.l)}</span>`).join('')}</div>`}
+function segRows(vals){const mx=Math.max(1,...SEGS.map(([k])=>vals[k]||0)),tot=SEGS.reduce((a,[k])=>a+(vals[k]||0),0);
+ return`<div class="rows">${SEGS.map(([k,c])=>`<div class="row"><span><span class="tag ${c}">${k}</span></span><span class="tr"><i style="width:${((vals[k]||0)/mx*100).toFixed(1)}%"></i></span><span class="v">${esc(money(vals[k]||0))}</span></div>`).join('')}</div><p class="hs" style="margin-top:10px">Cəmi ${esc(money(tot))}</p>`}
+function chartCtl(pa,sa,per,sg){return`<div class="seg">${[['d','Günlər'],['m','Aylar']].map(([k,l])=>`<button data-act="${pa}" data-v="${k}" class="${per===k?'on':''}">${l}</button>`).join('')}</div><div class="seg">${['',...SEGS.map(x=>x[0])].map(x=>`<button data-act="${sa}" data-v="${x}" class="${sg===x?'on':''}">${x||'Hamısı'}</button>`).join('')}</div>`}
+function ordChart(){const {B,at}=buckets(F.op);const bys={};
+ for(const o of S.orders){if(o.status==='cancel')continue;const c=CM[o.customerId];const sg=c?seg(c)[0]:'Yeni';const v=calc(o).total;bys[sg]=(bys[sg]||0)+((F.op==='m'?dAgo(o.createdAt)<366:dAgo(o.createdAt)<14)?v:0);if(F.os&&sg!==F.os)continue;const x=at(o.createdAt);if(x){x.v+=v;x.n++}}
+ const n=B.reduce((a,x)=>a+x.n,0),v=B.reduce((a,x)=>a+x.v,0);
+ return`<div class="cgrid"><section class="pan pchart cbox"><div class="ch"><h2>Sifarişlər: ${n} ədəd, ${esc(money(v))}</h2>${chartCtl('oper','oseg',F.op,F.os)}</div><p class="hs">${F.op==='m'?'Son 12 ay':'Son 14 gün'}${F.os?', '+F.os+' müştərilər':''}, ləğv edilənlər daxil deyil</p>${barChart(B,'sifariş')}</section>
+ <section class="pan cbox"><h2>Seqmentlər üzrə satış</h2><p class="hs">${F.op==='m'?'Son 12 ay':'Son 14 gün'}</p>${segRows(bys)}</section></div>`}
+function debtChart(){const {B,at}=buckets(F.dp);const bys={};
+ for(const o of S.orders){const d=calc(o).debt;if(!(d>0))continue;const c=CM[o.customerId];const sg=c?seg(c)[0]:'Yeni';bys[sg]=(bys[sg]||0)+d;if(F.ds&&sg!==F.ds)continue;const x=at(o.createdAt);if(x){x.v+=d;x.n++}}
+ return`<div class="cgrid"><section class="pan pchart cbox"><div class="ch"><h2>Açıq borc: yaranma tarixinə görə</h2>${chartCtl('dper','dseg',F.dp,F.ds)}</div><p class="hs">${F.dp==='m'?'Son 12 ay':'Son 14 gün'}${F.ds?', '+F.ds+' müştərilər':''}</p>${barChart(B,'sifariş')}</section>
+ <section class="pan cbox"><h2>Seqmentlər üzrə borc</h2><p class="hs">Bütün açıq borclar</p>${segRows(bys)}</section></div>`}
 function filtered(){
  const s=F.q.trim().toLowerCase();
  return S.orders.filter(o=>{
@@ -590,23 +777,26 @@ function filtered(){
   if(F.pay==='debt'&&!(c.debt>0))return false;if(F.pay==='paid'&&c.debt>0)return false;
   if(s){const cu=CM[o.customerId]||{};const hay=[o.no,cu.name,cu.phone,cu.ig,itemsTxt(o),o.note].join(' ').toLowerCase();if(!hay.includes(s)&&!(digits(s)&&digits(cu.phone).includes(digits(s))))return false}
   return true}).sort((a,b)=>a.createdAt<b.createdAt?1:-1)}
-function card(o){const c=calc(o);return`<article class="card st-${o.status}" draggable="true" data-id="${esc(o.id)}" data-act="openOrder" tabindex="0">
- <div class="c1"><b>#${o.no}</b><span class="chip">${esc(o.channel)}</span><span class="tm">${esc(ago(o.createdAt))}</span></div>
+function card(o){const c=calc(o),pk=F.pick,on=pk&&F.sel.has(o.id);return`<article class="card st-${o.status}${on?' picked':''}" draggable="${pk?'false':'true'}" data-id="${esc(o.id)}" data-act="${pk?'pick':'openOrder'}" tabindex="0">
+ <div class="c1">${pk?`<span class="ck${on?' on':''}"></span>`:''}<b>#${o.no}</b>${okind(o)==='online'&&sells()==='both'?'<span class="chip on">Onlayn</span>':''}<span class="chip">${esc(o.channel)}</span><span class="tm">${esc(ago(o.createdAt))}</span></div>
  <div class="cn">${esc(cname(o.customerId))}</div><div class="ci">${esc(itemsTxt(o))}</div>
- <div class="c2"><span class="tot">${M(c.total)}</span>${c.debt>0?`<span class="debt">Borc ${esc(money(c.debt))}</span>`:c.live?'<span class="paid">Ödənilib</span>':''}${NEXT[o.status]?`<button class="btn sm adv" data-act="adv" data-id="${esc(o.id)}">${NEXT[o.status]}</button>`:''}</div></article>`}
+ <div class="c2"><span class="tot">${M(c.total)}</span>${c.debt>0?`<span class="debt">Borc ${esc(money(c.debt))}</span>`:c.live?'<span class="paid">Ödənilib</span>':''}${!F.pick&&nextLabel(o)?`<button class="btn sm adv" data-act="adv" data-id="${esc(o.id)}">${nextLabel(o)}</button>`:''}</div></article>`}
 function ordList(){
  const L=filtered();
  if(F.mode==='board'){
-  const cols=F.cancel?[...FLOW,'cancel']:FLOW;
+  const base=FLOW.filter(s=>sells()!=='online'||s==='new'||s==='done'||L.some(o=>o.status===s));const cols=F.cancel?[...base,'cancel']:base;
   return`<div class="board">${cols.map(s=>{let os=L.filter(o=>o.status===s);let more=0;if(s==='done'||s==='cancel'){more=Math.max(0,os.length-12);os=os.slice(0,12)}
    const n=L.filter(o=>o.status===s).length;
-   return`<section class="col st-${s}" data-st="${s}"><h3><i style="background:var(--c)"></i>${esc(STL[s])}<small>${n}</small></h3><div class="cards">${os.map(card).join('')||'<div class="empty">Boşdur</div>'}${more?`<div class="more">+${more} daha (siyahı görünüşündə)</div>`:''}</div></section>`}).join('')}</div>`}
+   return`<section class="col st-${s}" data-st="${s}"><h3><i style="background:var(--c)"></i>${esc(s==='done'&&sells()==='online'?'Tamamlandı':s==='done'&&sells()==='both'?'Çatdırıldı / Tamamlandı':STL[s])}<small>${n}</small></h3><div class="cards">${os.map(card).join('')||'<div class="empty">Boşdur</div>'}${more?`<div class="more">+${more} daha (siyahı görünüşündə)</div>`:''}</div></section>`}).join('')}</div>`}
  const rows=(F.cancel?L:L.filter(o=>o.status!=='cancel'));
  if(!rows.length)return'<div class="empty">Sifariş tapılmadı</div>';
- return`<div class="tw"><table class="stack"><thead><tr><th>№</th><th>Tarix</th><th>Müştəri</th><th>Kanal</th><th class="r">Məbləğ</th><th class="r">Borc</th><th>Status</th></tr></thead><tbody>${rows.map(o=>{const c=calc(o);return`<tr data-act="openOrder" data-id="${esc(o.id)}"><td data-l="№"><b>#${o.no}</b></td><td data-l="Tarix" class="nw">${esc(fdate(o.createdAt))}, ${esc(o.createdAt.slice(11,16))}</td><td data-l="Müştəri">${esc(cname(o.customerId))}<small>${esc(itemsTxt(o))}</small></td><td data-l="Kanal">${esc(o.channel)}</td><td data-l="Məbləğ" class="r">${esc(money(c.total))}</td><td data-l="Borc" class="r">${c.debt>0?`<span class="debt">${esc(money(c.debt))}</span>`:'—'}</td><td data-l="Status">${stp(o.status)}</td></tr>`}).join('')}</tbody></table></div>`}
+ return`<div class="tw"><table class="stack"><thead><tr><th>№</th><th>Tarix</th><th>Müştəri</th><th>Kanal</th><th class="r">Məbləğ</th><th class="r">Borc</th><th>Status</th></tr></thead><tbody>${rows.map(o=>{const c=calc(o);const on=F.pick&&F.sel.has(o.id);return`<tr data-act="${F.pick?'pick':'openOrder'}" data-id="${esc(o.id)}" class="${on?'picked':''}"><td data-l="№">${F.pick?`<span class="ck${on?' on':''}"></span> `:''}<b>#${o.no}</b></td><td data-l="Tarix" class="nw">${esc(fdate(o.createdAt))}, ${esc(o.createdAt.slice(11,16))}</td><td data-l="Müştəri">${esc(cname(o.customerId))}<small>${esc(itemsTxt(o))}</small></td><td data-l="Kanal">${esc(o.channel)}</td><td data-l="Məbləğ" class="r">${esc(money(c.total))}</td><td data-l="Borc" class="r">${c.debt>0?`<span class="debt">${esc(money(c.debt))}</span>`:'—'}</td><td data-l="Status">${stp(o.status,o)}</td></tr>`}).join('')}</tbody></table></div>`}
 function vOrders(){
  const act=S.orders.filter(o=>!['done','cancel'].includes(o.status)).length;
- return`${banner()}<div class="ph"><div><h1>Sifarişlər</h1><p>${act} aktiv sifariş. Kartı növbəti sütuna sürüşdürərək statusu dəyiş.</p></div></div>
+ const ns=F.sel.size;
+ return`${banner()}<div class="ph"><div><h1>Sifarişlər</h1><p>${act} aktiv sifariş. ${F.pick?'Sifarişlərə toxunaraq seç.':'Kartı növbəti sütuna sürüşdürərək statusu dəyiş.'}</p></div><span class="sp"></span><button class="btn" data-act="pickMode">${F.pick?'Seçimi bağla':'Seç'}</button></div>
+ ${F.pick?`<div class="bulk"><b>${ns} sifariş seçildi</b><button class="btn sm" data-act="pickAll">Görünənlərin hamısı</button><button class="btn sm" data-act="pickNone" ${ns?'':'disabled'}>Təmizlə</button><button class="btn sm" data-act="bulkCancel" ${ns?'':'disabled'}>Müştəri ləğv etdi</button><button class="btn sm" data-act="bulkDel" ${ns?'':'disabled'} style="color:var(--red)">Sil</button></div>`:''}
+ ${ordChart()}
  <div class="tb"><div class="seg"><button data-act="mode" data-m="board" class="${F.mode==='board'?'on':''}">Lövhə</button><button data-act="mode" data-m="list" class="${F.mode==='list'?'on':''}">Siyahı</button></div>
  <select class="f" id="fch" aria-label="Kanal"><option value="">Bütün kanallar</option>${CH.map(c=>`<option ${F.ch===c?'selected':''}>${c}</option>`).join('')}</select>
  <select class="f" id="fpay" aria-label="Ödəniş"><option value="">Bütün ödənişlər</option><option value="debt" ${F.pay==='debt'?'selected':''}>Borclu</option><option value="paid" ${F.pay==='paid'?'selected':''}>Ödənilib</option></select>
@@ -614,47 +804,58 @@ function vOrders(){
  ${F.q?`<button class="btn sm" data-act="clrq">“${esc(F.q)}” ×</button>`:''}</div>
  <div id="ordWrap">${ordList()}</div>`}
 
-function seg(c){const s=CS[c.id];if(!s.n)return['Yeni','new'];if(s.n>=3||s.spent>=200)return['VIP','vip'];if(dAgo(s.last)>30)return['Yatmış','sl'];if(s.n===1)return['Yeni','new'];return['Daimi','dm']}
+function autoSeg(c){const s=CS[c.id]||{n:0,spent:0};if(s.n>=3||s.spent>=200)return'VIP';if(s.n<=1)return'Yeni';return'Daimi'}
+function seg(c){const k=SEGS.some(x=>x[0]===c.segment)?c.segment:autoSeg(c);return[k,SEGS.find(x=>x[0]===k)[1]]}
+function segTag(c){const g=seg(c);return`<span class="tag ${g[1]}">${g[0]}</span>${c.segment?'<span class="manual" title="Əl ilə seçilib">●</span>':''}`}
 function vCustomers(){
  const s=F.cq.trim().toLowerCase();
  let L=S.customers.filter(c=>!s||[c.name,c.phone,c.ig,c.address].join(' ').toLowerCase().includes(s)||(digits(s)&&digits(c.phone).includes(digits(s))));
  if(F.seg)L=L.filter(c=>seg(c)[0]===F.seg);
  L.sort((a,b)=>CS[b.id].spent-CS[a.id].spent);
  const vip=S.customers.filter(c=>seg(c)[0]==='VIP').length;
- return`${banner()}<div class="ph"><div><h1>Müştərilər</h1><p>${S.customers.length} müştəri, onlardan ${vip} VIP</p></div><span class="sp"></span><button class="btn" data-act="newCustomer">+ Müştəri</button></div>
- <div class="tb"><input class="f" id="cq" type="search" placeholder="Ad, telefon, Instagram…" value="${esc(F.cq)}" style="max-width:320px"><div class="seg">${['','VIP','Daimi','Yeni','Yatmış'].map(x=>`<button data-act="seg" data-s="${x}" class="${F.seg===x?'on':''}">${x||'Hamısı'}</button>`).join('')}</div></div>
- ${L.length?`<div class="tw"><table class="stack"><thead><tr><th>Müştəri</th><th>Telefon</th><th class="r">Sifariş</th><th class="r">Xərcləyib</th><th class="r">Borc</th><th>Son sifariş</th><th>Seqment</th></tr></thead><tbody>${L.map(c=>{const st=CS[c.id],sg=seg(c);return`<tr data-act="openCustomer" data-id="${esc(c.id)}"><td data-l="Müştəri"><b>${esc(c.name)}</b><small>${esc(c.ig||'')}</small></td><td data-l="Telefon" class="nw">${esc(c.phone||'—')}</td><td data-l="Sifariş" class="r">${st.n}</td><td data-l="Xərcləyib" class="r">${esc(money(st.spent))}</td><td data-l="Borc" class="r">${st.debt>0?`<span class="debt">${esc(money(st.debt))}</span>`:'—'}</td><td data-l="Son sifariş" class="nw">${st.last?esc(ago(st.last)+(dAgo(st.last)>0&&dAgo(st.last)<7?' əvvəl':'')):'—'}</td><td data-l="Seqment"><span class="tag ${sg[1]}">${sg[0]}</span></td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">Müştəri yoxdur. İlk sifarişi əlavə edəndə müştəri avtomatik yaranır.</div>'}`}
+ const ns=F.csel.size;
+ return`${banner()}<div class="ph"><div><h1>Müştərilər</h1><p>${S.customers.length} müştəri, onlardan ${vip} VIP. ● işarəsi seqmentin əl ilə seçildiyini göstərir.</p></div><span class="sp"></span><button class="btn" data-act="cpickMode">${F.cpick?'Seçimi bağla':'Seqmentləşdir'}</button><button class="btn" data-act="newCustomer">+ Müştəri</button></div>
+ ${F.cpick?`<div class="bulk"><b>${ns} müştəri seçildi</b><button class="btn sm" data-act="cpickAll">Görünənlərin hamısı</button>${SEGS.map(([k])=>`<button class="btn sm" data-act="setSeg" data-v="${k}" ${ns?'':'disabled'}>${k} et</button>`).join('')}<button class="btn sm" data-act="setSeg" data-v="" ${ns?'':'disabled'}>Avtomatik</button></div>`:''}
+ <div class="tb"><input class="f" id="cq" type="search" placeholder="Ad, telefon, Instagram…" value="${esc(F.cq)}" style="max-width:320px"><div class="seg">${['',...SEGS.map(x=>x[0])].map(x=>`<button data-act="seg" data-s="${x}" class="${F.seg===x?'on':''}">${x||'Hamısı'}</button>`).join('')}</div></div>
+ ${L.length?`<div class="tw"><table class="stack"><thead><tr><th>Müştəri</th><th>Telefon</th><th class="r">Sifariş</th><th class="r">Xərcləyib</th><th class="r">Borc</th><th>Son sifariş</th><th>Seqment</th></tr></thead><tbody>${L.map(c=>{const st=CS[c.id],on=F.cpick&&F.csel.has(c.id);return`<tr data-act="${F.cpick?'cpick':'openCustomer'}" data-id="${esc(c.id)}" class="${on?'picked':''}"><td data-l="Müştəri">${F.cpick?`<span class="ck${on?' on':''}"></span> `:''}<b>${esc(c.name)}</b><small>${esc(c.ig||'')}</small></td><td data-l="Telefon" class="nw">${esc(c.phone||'—')}</td><td data-l="Sifariş" class="r">${st.n}</td><td data-l="Xərcləyib" class="r">${esc(money(st.spent))}</td><td data-l="Borc" class="r">${st.debt>0?`<span class="debt">${esc(money(st.debt))}</span>`:'—'}</td><td data-l="Son sifariş" class="nw">${st.last?esc(ago(st.last)+(dAgo(st.last)>0&&dAgo(st.last)<7?' əvvəl':'')):'—'}</td><td data-l="Seqment">${segTag(c)}</td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">Müştəri yoxdur. İlk sifarişi əlavə edəndə müştəri avtomatik yaranır.</div>'}`}
 
 function vDebts(){
- const L=S.customers.filter(c=>CS[c.id].debt>0).sort((a,b)=>CS[b.id].debt-CS[a.id].debt);
+ const L=S.customers.filter(c=>CS[c.id].debt>0&&(!F.ds||seg(c)[0]===F.ds)).sort((a,b)=>CS[b.id].debt-CS[a.id].debt);
  const tot=L.reduce((a,c)=>a+CS[c.id].debt,0);
- return`${banner()}<div class="ph"><div><h1>${tot?esc(money(tot))+' alınmalıdır':'Borc yoxdur'}</h1><p>${L.length} müştərinin nisyə və ya qismən ödənişi var</p></div></div>
+ return`${banner()}<div class="ph"><div><h1>${tot?esc(money(tot))+' alınmalıdır':'Borc yoxdur'}</h1><p>${L.length} müştərinin${F.ds?' ('+F.ds+')':''} nisyə və ya qismən ödənişi var</p></div></div>
+ ${debtChart()}
  <div class="dbt">${L.map(c=>{const os=CS[c.id].orders.filter(o=>calc(o).debt>0).sort((a,b)=>a.createdAt<b.createdAt?-1:1);const old=os.length?dAgo(os[0].createdAt):0;
-  return`<div class="dc"><div><h3>${esc(c.name)}</h3><span class="mut nw" style="font-size:14px">${esc(c.phone||'telefon yoxdur')}, ən köhnəsi ${old} gün əvvəl</span></div><div class="am">${esc(money(CS[c.id].debt))}</div>
+  return`<div class="dc"><div><h3>${esc(c.name)} ${segTag(c)}</h3><span class="mut nw" style="font-size:14px">${esc(c.phone||'telefon yoxdur')}, ən köhnəsi ${old} gün əvvəl</span></div><div class="am">${esc(money(CS[c.id].debt))}</div>
   <div class="os">${os.map(o=>`<button class="btn sm" data-act="openOrder" data-id="${esc(o.id)}">#${o.no}: ${esc(money(calc(o).debt))}</button>`).join('')}</div>
   <div class="acts">${waBtn(c,fillTpl(S.settings.tpl.debt,null,c),'Xatırlat')}<button class="btn sm" data-act="copyTxt" data-t="${esc(fillTpl(S.settings.tpl.debt,null,c))}">Mətni kopyala</button><button class="btn p sm" data-act="payDebt" data-id="${esc(c.id)}">Ödəniş qəbul et</button></div></div>`}).join('')||'<div class="empty">Bütün sifarişlər ödənilib.</div>'}</div>`}
 
 function vProducts(){
  const sold={};for(const o of S.orders)if(o.status!=='cancel'&&dAgo(o.createdAt)<30)for(const l of o.items){if(!l.pid)continue;sold[l.pid]=sold[l.pid]||{q:0,v:0};sold[l.pid].q+=+l.qty;sold[l.pid].v+=l.qty*l.price}
- const s=F.pq.trim().toLowerCase();const L=S.products.filter(p=>!s||(p.name+' '+(p.sku||'')).toLowerCase().includes(s));
- const sv=S.products.reduce((a,p)=>a+Math.max(0,+p.stock)*(+p.cost||0),0);
- return`${banner()}<div class="ph"><div><h1>Məhsullar</h1><p>${S.products.length} məhsul, anbar dəyəri maya ilə ${esc(money(sv))}</p></div><span class="sp"></span><button class="btn" data-act="newProduct">+ Məhsul</button></div>
- <div class="tb"><input class="f" id="pq" type="search" placeholder="Məhsul və ya kod…" value="${esc(F.pq)}" style="max-width:320px"></div>
- ${L.length?`<div class="tw"><table class="stack"><thead><tr><th>Məhsul</th><th class="r">Qiymət</th><th class="r">Maya</th><th class="r">Marja</th><th class="r">Stok</th><th class="r">Satılıb (30 g)</th><th class="r">Satış (30 g)</th></tr></thead><tbody>${L.map(p=>{const m=+p.price?Math.round((p.price-(+p.cost||0))/p.price*100):0;const x=sold[p.id]||{q:0,v:0};return`<tr data-act="openProduct" data-id="${esc(p.id)}"><td data-l="Məhsul"><b>${esc(p.name)}</b><small>${esc(p.sku||'')}</small></td><td data-l="Qiymət" class="r">${esc(money(p.price))}</td><td data-l="Maya" class="r">${esc(money(p.cost||0))}</td><td data-l="Marja" class="r">${m}%</td><td data-l="Stok" class="r ${+p.stock<=3?'low':''}">${+p.stock}${+p.stock<=3?', az qalıb':''}</td><td data-l="Satılıb (30 g)" class="r">${x.q}</td><td data-l="Satış (30 g)" class="r">${esc(money(x.v))}</td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">Kataloq boşdur. Məhsul əlavə et ki, sifarişdə qiymət avtomatik dolsun.</div>'}`}
+ const s=F.pq.trim().toLowerCase(),both=sells()==='both';const L=S.products.filter(p=>(!s||(p.name+' '+(p.sku||'')).toLowerCase().includes(s))&&(!both||!F.pt||ptype(p)===F.pt));
+ const sv=S.products.reduce((a,p)=>a+(ptype(p)==='online'?0:Math.max(0,+p.stock)*(+p.cost||0)),0);
+ const no=S.products.filter(p=>ptype(p)==='online').length;
+ return`${banner()}<div class="ph"><div><h1>Məhsullar</h1><p>${S.products.length} məhsul${both?` (${no} onlayn, ${S.products.length-no} fiziki)`:''}${sells()==='online'?'':', anbar dəyəri maya ilə '+esc(money(sv))}. Kodlar sistem tərəfindən yaradılır və təkrarlanmır.</p></div><span class="sp"></span><button class="btn" data-act="newProduct">+ Məhsul</button></div>
+ <div class="tb"><input class="f" id="pq" type="search" placeholder="Məhsul və ya kod…" value="${esc(F.pq)}" style="max-width:320px">${both?`<div class="seg">${[['','Hamısı'],['online','Onlayn'],['physical','Fiziki']].map(([k,l])=>`<button data-act="ptab" data-v="${k}" class="${F.pt===k?'on':''}">${l}</button>`).join('')}</div>`:''}</div>
+ ${L.length?`<div class="tw"><table class="stack"><thead><tr><th>Məhsul</th><th class="r">Qiymət</th><th class="r">Maya</th><th class="r">Marja</th><th class="r">Stok</th><th class="r">Satılıb (30 g)</th><th class="r">Satış (30 g)</th></tr></thead><tbody>${L.map(p=>{const m=+p.price?Math.round((p.price-(+p.cost||0))/p.price*100):0;const x=sold[p.id]||{q:0,v:0};return`<tr data-act="openProduct" data-id="${esc(p.id)}"><td data-l="Məhsul"><b>${esc(p.name)}</b><small>${esc(p.sku||'')}${both?' · '+(ptype(p)==='online'?'Onlayn':'Fiziki'):''}</small></td><td data-l="Qiymət" class="r">${esc(money(p.price))}</td><td data-l="Maya" class="r">${esc(money(p.cost||0))}</td><td data-l="Marja" class="r">${m}%</td>${ptype(p)==='online'?'<td data-l="Stok" class="r mut">limitsiz</td>':`<td data-l="Stok" class="r ${+p.stock<=3?'low':''}">${+p.stock}${+p.stock<=3?', az qalıb':''}</td>`}<td data-l="Satılıb (30 g)" class="r">${x.q}</td><td data-l="Satış (30 g)" class="r">${esc(money(x.v))}</td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">Kataloq boşdur. Məhsul əlavə et ki, sifarişdə qiymət avtomatik dolsun.</div>'}`}
 
 function vSettings(){const t=S.settings;
  const md=P.mode==='cloud'?'Məlumatların hesabına bağlı şəxsi bazada saxlanır və bütün cihazlarında eyni görünür. Başqa istifadəçilər onu görmür.':'Məlumatlar bu cihazın brauzerində saxlanır. Brauzer təmizlənsə itə bilər, ona görə vaxtaşırı CSV ixrac et.';
- return`<div class="ph"><div><h1>Ayarlar</h1><p>Biznes profili, mesaj şablonları və məlumatlar</p></div></div>
+ return`<div class="ph"><div><h1>Ayarlar</h1><p>Biznes profili, iş modeli, mesaj şablonları və məlumatlar. ${P.mode==='local'&&window.defterSb?'Dəyişikliklər Supabase hesabına da sinxronlaşır.':''}</p></div></div>
  <div class="set"><section class="pan"><h2 style="margin-bottom:14px">Biznes profili</h2>
   <div class="fg"><label class="fl"><span>Biznesin adı</span><input class="f" id="s-name" value="${esc(t.bizName)}"></label><label class="fl"><span>Sahibkarın adı</span><input class="f" id="s-owner" value="${esc(t.owner||'')}"></label></div>
   <div class="fg"><label class="fl"><span>Telefon</span><input class="f" id="s-phone" type="tel" value="${esc(t.phone||'')}"></label><label class="fl"><span>Şəhər</span><select class="f" id="s-city">${CITY.map(c=>`<option ${t.city===c?'selected':''}>${c}</option>`).join('')}</select></label><label class="fl"><span>Sahə</span><select class="f" id="s-sector">${SECT.map(c=>`<option ${t.sector===c?'selected':''}>${c}</option>`).join('')}</select></label></div>
-  <div class="fg"><label class="fl"><span>Standart kuryer haqqı (₼)</span><input class="f" id="s-fee" type="number" min="0" step="0.5" inputmode="decimal" value="${+t.fee}"></label><label class="fl"><span>Növbəti sifariş nömrəsi</span><input class="f" id="s-no" type="number" min="1" value="${+t.nextNo}"></label></div>
+  <h2 style="margin:18px 0 10px">Biznes modeli</h2>
+  ${bizFields('s',t)}
+  <div class="fl" style="margin-top:14px"><span>Satış kanalları</span><div class="chk">${CH.map(c=>`<label><input type="checkbox" name="s-ch" value="${c}" ${(t.channels||CH.slice(0,2)).includes(c)?'checked':''}>${c}</label>`).join('')}</div></div>
+  <div class="fg"><label class="fl"><span>Növbəti sifariş nömrəsi</span><input class="f" id="s-no" type="number" min="1" value="${+t.nextNo}"></label></div>
   <h2 style="margin:18px 0 6px">WhatsApp şablonları</h2><p class="mut" style="font-size:14px;margin:0 0 12px">Dəyişənlər: {ad} {no} {mebleg} {borc} {biznes}</p>
   <label class="fl"><span>Sifariş təsdiqi</span><textarea class="f" id="s-t1">${esc(t.tpl.confirm)}</textarea></label>
-  <label class="fl"><span>Yolda</span><textarea class="f" id="s-t2">${esc(t.tpl.ship)}</textarea></label>
+  <label class="fl" ${t.sells==='online'?'hidden':''}><span>Yolda</span><textarea class="f" id="s-t2">${esc(t.tpl.ship)}</textarea></label>
   <label class="fl"><span>Borc xatırlatması</span><textarea class="f" id="s-t3">${esc(t.tpl.debt)}</textarea></label>
   <button class="btn p" data-act="saveSet">Yadda saxla</button></section>
- <section class="pan"><h2 style="margin-bottom:8px">Hesab</h2><p>${esc(md)}</p><p class="mut" style="font-size:14px">Qeydiyyat tarixi: ${esc(t.createdAt?fdate(t.createdAt)+' '+t.createdAt.slice(0,4):'—')}. Plan: erkən giriş.</p>
+ ${shopPanel()}
+ <section class="pan"><h2 style="margin-bottom:8px">Plan</h2>${planBox()}</section>
+ <section class="pan"><h2 style="margin-bottom:8px">Hesab</h2><p>${esc(md)}</p><p class="mut" style="font-size:14px">Qeydiyyat tarixi: ${esc(t.createdAt?fdate(t.createdAt)+' '+t.createdAt.slice(0,4):'—')}. </p>
   <div class="msgs" style="margin:14px 0 22px"><button class="btn" data-act="csv">Sifarişləri CSV ixrac et</button><button class="btn" data-act="csvCopy">CSV-ni kopyala</button><button class="btn" data-act="logout">Çıxış</button></div>
   <h2 style="margin-bottom:8px">Qısa bələdçi</h2>
   <ol style="padding-left:20px;margin:0 0 18px;color:var(--mut)"><li>DM və ya zəng gələndə <b>Yeni sifariş</b> aç (klaviaturada N). Mesajı AI xanasına yapışdırsan, forma özü dolur.</li><li>Müştəri telefonla tanınır: təkrar sifarişdə tarixçə və köhnə borc görünür.</li><li>Lövhədə kartı növbəti sütuna sürüşdür və ya düyməyə bas; WhatsApp mesajı bir kliklə hazırdır.</li><li>Qismən ödəniş borca düşür, <b>Borclar</b> bölməsindən xatırlat və ödənişi qəbul et.</li></ol>
@@ -663,7 +864,19 @@ function vSettings(){const t=S.settings;
 /* ---------- site: landing, sign up, sign in ---------- */
 const CITY=['Bakı','Sumqayıt','Gəncə','Mingəçevir','Lənkəran','Şəki','Quba','Şirvan','Naxçıvan','Digər'];
 const SECT=['Geyim və aksesuar','Ev yeməkləri və şirniyyat','Kosmetika və parfümeriya','Gül və hədiyyə','Əl işləri','Elektronika','Uşaq məhsulları','Digər'];
-function sidePanel(){return`<aside class="side2" aria-label="Üstünlüklər"><h2>Dəftərlə nə dəyişir</h2><ul><li>Bütün sifarişlər bir lövhədə, heç biri DM-də itmir</li><li>Borclar avtomatik hesablanır, xatırlatma bir kliklə gedir</li><li>Stok və mənfəət hər satışda yenilənir</li><li>Telefonda da, kompüterdə də eyni məlumat</li></ul></aside>`}
+function bizHint(sl,dm){
+ if(sl==='online')return'Sifarişlər Yeni → Tamamlandı axını ilə gedir: təsdiq, qablaşdırma və çatdırılma mərhələsi olmur, stok izlənmir.';
+ const d=dm==='self'?'Çatdırılmanı özün edirsən: kuryer haqqı yoxdur, sifarişdə “Özüm çatdırıram” seçilir.':'Kuryer xidməti işləyir: sifarişə standart kuryer haqqı əlavə olunur.';
+ return(sl==='both'?'Hər məhsul Onlayn və ya Fiziki kimi işarələnir. Onlayn sifarişlərdə ara mərhələ olmur. ':'Sifariş axını: Yeni → Təsdiqləndi → Hazırlanır → Yolda → Çatdırıldı. ')+d}
+function bizFields(pf,t){const sl=t.sells||'physical',dm=t.dmode||'courier';
+ return`<div class="fl"><span>Nə satırsan? *</span><div class="chk">${SELLS.map(([k,l])=>`<label><input type="radio" name="${pf}-sells" value="${k}" ${sl===k?'checked':''}>${l}</label>`).join('')}</div></div>
+ <div class="fl" data-biz="phys" ${sl==='online'?'hidden':''}><span>Çatdırılmanı kim edir?</span><div class="chk">${DMODE.map(([k,l])=>`<label><input type="radio" name="${pf}-dm" value="${k}" ${dm===k?'checked':''}>${l}</label>`).join('')}</div></div>
+ <label class="fl" data-biz="courier" ${sl==='online'||dm==='self'?'hidden':''}><span>Standart kuryer haqqı (₼)</span><input class="f" id="${pf}-fee" type="number" min="0" step="0.5" inputmode="decimal" value="${+(t.fee??5)}" style="max-width:10em"></label>
+ <small class="hint" id="${pf}-hint">${esc(bizHint(sl,dm))}</small>`}
+function readBiz(pf){const g=n=>{const x=document.querySelector(`input[name=${pf}-${n}]:checked`);return x?x.value:''};const sl=g('sells')||'physical';return{sells:sl,dmode:sl==='online'?'courier':(g('dm')||'courier'),fee:Math.max(0,+(($('#'+pf+'-fee')||{}).value)||0)}}
+function syncBiz(pf){const b=readBiz(pf);const box=document.querySelector(`input[name=${pf}-sells]`).closest('form,section');
+ box.querySelector('[data-biz=phys]').hidden=b.sells==='online';box.querySelector('[data-biz=courier]').hidden=b.sells==='online'||b.dmode==='self';$('#'+pf+'-hint').textContent=bizHint(b.sells,b.dmode)}
+function sidePanel(){return`<aside class="side2" aria-label="Üstünlüklər"><h2>Ledger Aze ilə nə dəyişir</h2><ul><li>Bütün sifarişlər bir lövhədə, heç biri DM-də itmir</li><li>Borclar avtomatik hesablanır, xatırlatma bir kliklə gedir</li><li>Stok və mənfəət hər satışda yenilənir</li><li>Telefonda da, kompüterdə də eyni məlumat</li></ul></aside>`}
 function vLogin(){
  let body;
  if(!P.ready)body=`<p class="mut"><span class="spin"></span>Hesab yoxlanılır…</p>`;
@@ -678,14 +891,14 @@ function vSignup(){
   <div class="fg"><label class="fl"><span>Adın, soyadın *</span><input class="f" id="r-owner" autocomplete="name" required></label><label class="fl"><span>Telefon *</span><input class="f" id="r-phone" type="tel" inputmode="tel" placeholder="+994 50 123 45 67" autocomplete="tel" required></label></div>
   <div class="fg"><label class="fl"><span>Şəhər</span><select class="f" id="r-city">${CITY.map(c=>`<option>${c}</option>`).join('')}</select></label><label class="fl"><span>Sahə</span><select class="f" id="r-sector">${SECT.map(c=>`<option>${c}</option>`).join('')}</select></label></div>
   <div class="fl"><span>Harada satırsan?</span><div class="chk">${CH.map((c,i)=>`<label><input type="checkbox" name="r-ch" value="${c}" ${i<2?'checked':''}>${c}</label>`).join('')}</div></div>
-  <label class="fl"><span>Standart kuryer haqqı (₼)</span><input class="f" id="r-fee" type="number" min="0" step="0.5" inputmode="decimal" value="5" style="max-width:10em"></label>
+  ${bizFields('r',{sells:'physical',dmode:'courier',fee:5})}
   <p class="err" id="r-err"></p>
   <button class="btn p" type="submit" style="width:100%;min-height:48px" ${P.ready?'':'disabled'}>${P.ready?'Qeydiyyatı tamamla':'<span class="spin"></span>Hesab yoxlanılır…'}</button>
   <p class="mut" style="font-size:14px;text-align:center">Artıq hesabın var? <a href="#giris" style="color:var(--nar);font-weight:600">Daxil ol</a></p>
  </form></div></div>${sidePanel()}</div>`}
 function renderSite(){
  const home=view==='home';$('#pgHome').hidden=!home;$('#site').classList.toggle('au',!home);const pa=$('#pgAuth');pa.hidden=home;
- if(!home)pa.innerHTML=view==='qeydiyyat'?vSignup():vLogin();
+ if(!home)pa.innerHTML=view==='qeydiyyat'?vSignup():view==='sifaris'?vMarket():view==='magaza'?vShop():vLogin();
  $('#navAuth').innerHTML=P.ready&&registered()&&!P.out?`<button class="btn p" data-act="enter">Panelə keç</button>`:`<a class="btn g o2" href="#giris">Daxil ol</a><a class="btn p" href="#qeydiyyat">Qeydiyyatdan keç</a>`;
  if(!home)$('#site').scrollTop=0}
 function doRegister(){
@@ -695,30 +908,48 @@ function doRegister(){
  if(!owner){err.textContent='Adını yaz.';$('#r-owner').focus();return}
  if(digits(phone).length<9){err.textContent='Telefon nömrəsini tam yaz (məs. 050 123 45 67).';$('#r-phone').focus();return}
  const ch=[...document.querySelectorAll('input[name=r-ch]:checked')].map(x=>x.value);
- S={orders:[],customers:[],products:[],settings:{...defSet(biz),owner,phone,city:v('r-city'),sector:v('r-sector'),channels:ch.length?ch:['Instagram'],fee:Math.max(0,+$('#r-fee').value||0),createdAt:iso(new Date())}};
+ const b=readBiz('r');
+ S={orders:[],customers:[],products:[],settings:{...defSet(biz),owner,phone,city:v('r-city'),sector:v('r-sector'),channels:ch.length?ch:['Instagram'],sells:b.sells,dmode:b.dmode,fee:b.sells==='online'||b.dmode==='self'?0:b.fee,createdAt:iso(new Date())}};
+ S.settings.tpl.ship=SHIP_TPL[b.dmode];
  P.pendingMeta=S.settings;persistSet();setOut(false);location.hash='#panel';toast(`Xoş gəldin! ${biz} qeydiyyatdan keçdi.`)}
 function render(){
- index();
+ index();if(!P.migrated&&APPV.includes(view)){P.migrated=true;migrate();index()}
  const v=$('#view');const st=v.scrollTop;
- v.innerHTML={panel:vPanel,sifarisler:vOrders,musteriler:vCustomers,borclar:vDebts,mehsullar:vProducts,ayarlar:vSettings}[view]();
+ v.innerHTML=demoBar()+{panel:vPanel,sifarisler:vOrders,musteriler:vCustomers,borclar:vDebts,mehsullar:vProducts,ayarlar:vSettings}[view]();
  v.scrollTop=st;renderBg()}
+const curPlan=()=>S.settings.plan==='pro'?'pro':'free';
+function planLine(){const k=curPlan();return k==='pro'?`Pro plan${S.settings.billing==='y'?', illik':', aylıq'}`:'Standart plan, pulsuz'}
+function planBox(){const k=curPlan();
+ return k==='pro'?`<p><b>Pro</b> <span class="cur">aktiv</span></p>`
+ :`<p><b>Standart</b> <span class="cur">pulsuz, hazırkı plan</span></p><p class="mut" style="font-size:14px;margin:4px 0 12px">Sifariş sayına limit yoxdur. Pro plan tezliklə əlçatan olacaq.</p><button class="btn" data-act="plans">Planlara bax</button>`}
+function planDlg(){const y=P.bill==='y',k=curPlan();
+ return`<div class="dh"><h2>Planlar</h2><button class="btn g" data-act="close" aria-label="Bağla" style="margin-left:auto">✕</button></div><div class="db">
+ <p style="margin:0 0 12px">Hazırda <b>${planLine()}</b> istifadə edirsən.</p>
+ <div class="bill" role="group" aria-label="Ödəniş dövrü" style="margin-bottom:14px"><button type="button" class="${y?'':'on'}" data-act="bill" data-b="m">Aylıq</button><button type="button" class="${y?'on':''}" data-act="bill" data-b="y">İllik <em>−25%</em></button></div>
+ <div class="pcmp"><div><h3>Standart${k==='free'?'<span class="cur">hazırkı</span>':''}</h3><div class="big">0 ₼ <small>həmişəlik</small></div><ul><li>Limitsiz sifariş</li><li>Sifariş lövhəsi, müştəri bazası</li><li>Seqmentlər, borc və stok uçotu</li><li>Satış və borc qrafikləri</li><li>WhatsApp şablonları</li></ul></div>
+ <div class="hot"><h3>Pro${k==='pro'?'<span class="cur">hazırkı</span>':''}</h3><div class="big">${y?'180 ₼ <small>ildə</small>':'20 ₼ <small>ayda</small>'}</div><p class="save" style="margin:0">${y?'Ayda 15 ₼, ildə 60 ₼ qənaət':''}</p><div class="soonbox" style="margin:10px 0 0"><b>Tezliklə əlçatan olacaq</b><span>İmkanları hazırlayırıq.</span></div></div></div></div>
+ <div class="df"><span class="sp"></span><button class="btn p" data-act="close">Bağla</button></div>`}
 function renderBg(){
  index();
  for(const a of document.querySelectorAll('#nav a'))a.classList.toggle('on',a.dataset.v===view);
  const n=S.orders.filter(o=>o.status==='new').length,cn=$('#cntNew');cn.hidden=!n;cn.textContent=n;
- const lo=S.products.filter(p=>+p.stock<=3).length,cl=$('#cntLow');cl.hidden=!lo;cl.textContent=lo;
+ const lo=S.products.filter(p=>ptype(p)!=='online'&&+p.stock<=3).length,cl=$('#cntLow');cl.hidden=!lo;cl.textContent=lo;
  $('#bizName').textContent=S.settings.bizName;
  const m=$('#mode');m.className='mode '+P.mode;m.querySelector('span').textContent=P.mode==='cloud'?'Sinxron':'Bu cihazda';
- $('#gq').value=F.q}
+ $('#gq').value=F.q;
+ const k=curPlan(),ch=$('#planChip');ch.className='planchip'+(k==='pro'?' pro':'');ch.innerHTML=`<i></i>${k==='pro'?'Pro':'Standart'}<span>${k==='pro'?'':' · Pulsuz'}</span>`;ch.title=planLine();
+ $('#planCard').innerHTML=k==='pro'?`<b>Pro plan</b>`:`<b>Standart plan</b><small>Pulsuz versiya, limitsiz sifariş</small><button class="btn sm" data-act="plans">Pro: tezliklə</button>`}
 
 /* ---------- order form ---------- */
 let D=null;
-function draftFrom(o){const c=o&&CM[o.customerId];return o?{id:o.id,no:o.no,cName:c?c.name:'',cPhone:c?c.phone:'',cIg:c?c.ig:'',channel:o.channel,status:o.status,createdAt:o.createdAt,items:o.items.map(l=>({pid:l.pid||'_',name:l.name,qty:l.qty,price:l.price})),dType:o.delivery.type,address:o.delivery.address,fee:o.delivery.fee,discount:o.discount||0,paid:o.paid||0,payMethod:o.payMethod||PAY[0],note:o.note||''}
- :{cName:'',cPhone:'',cIg:'',channel:(S.settings.channels&&S.settings.channels[0])||'Instagram',status:'new',createdAt:iso(new Date()),items:[{pid:S.products[0]?S.products[0].id:'_',name:'',qty:1,price:S.products[0]?S.products[0].price:''}],dType:'kuryer',address:'',fee:S.settings.fee,discount:0,paid:0,payMethod:PAY[0],note:''}}
+function kindOf(items){const sl=sells();if(sl!=='both')return sl==='online'?'online':'physical';return items.length&&items.every(l=>PM[l.pid]&&ptype(PM[l.pid])==='online')?'online':'physical'}
+function defKind(){const p=S.products[0];return kindOf(p?[{pid:p.id}]:[])}
+function draftFrom(o){const c=o&&CM[o.customerId];return o?{kind:okind(o),id:o.id,no:o.no,cName:c?c.name:'',cPhone:c?c.phone:'',cIg:c?c.ig:'',channel:o.channel,status:o.status,createdAt:o.createdAt,items:o.items.map(l=>({pid:l.pid||'_',name:l.name,qty:l.qty,price:l.price})),dType:o.delivery.type,address:o.delivery.address,fee:o.delivery.fee,discount:o.discount||0,paid:o.paid||0,payMethod:o.payMethod||PAY[0],note:o.note||''}
+ :{kind:defKind(),cName:'',cPhone:'',cIg:'',channel:(S.settings.channels&&S.settings.channels[0])||'Instagram',status:'new',createdAt:iso(new Date()),items:[{pid:S.products[0]?S.products[0].id:'_',name:'',qty:1,price:S.products[0]?S.products[0].price:''}],dType:dmode()==='self'?'self':'kuryer',address:'',fee:S.settings.fee,discount:0,paid:0,payMethod:PAY[0],note:''}}
 function orderHtml(d){
  const o=d.id&&S.orders.find(x=>x.id===d.id);const c=o&&CM[o.customerId];
  const opts=sel=>S.products.map(p=>`<option value="${esc(p.id)}" ${sel===p.id?'selected':''}>${esc(p.name)}, ${esc(money(p.price))}${+p.stock<=0?' (stok yox)':''}</option>`).join('')+`<option value="_" ${sel==='_'?'selected':''}>Başqa məhsul…</option>`;
- return`<div class="dh"><h2>${d.id?'Sifariş #'+d.no:'Yeni sifariş'}</h2>${d.id?stp(d.status):''}<button class="btn g" data-act="close" aria-label="Bağla">✕</button></div><form class="db" id="of" autocomplete="off">
+ return`<div class="dh"><h2>${d.id?'Sifariş #'+d.no:'Yeni sifariş'}</h2>${d.id?stp(d.status,d):''}<button class="btn g" data-act="close" aria-label="Bağla">✕</button></div><form class="db" id="of" autocomplete="off">
  ${!d.id?`<details class="ai" id="aiBox" ${P.sample?'':'hidden'}><summary>DM mesajından avtomatik doldur (AI)</summary><p class="mut" style="font-size:14px;margin:8px 0">Müştərinin Instagram və ya WhatsApp yazışmasını bura yapışdır: ad, telefon, ünvan və məhsullar forma köçürüləcək.</p><textarea class="f" id="ai-in" placeholder="Salam, qara yun sviterdən 1 dənə istəyirəm, M ölçü. Ünvan: Yasamal, Şərifzadə 12. Nömrəm 055 555 12 34, Leyla"></textarea><div style="display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap"><button type="button" class="btn p sm" data-act="ai">Doldur</button><span id="ai-st" class="mut" style="font-size:14px"></span></div><div id="ai-out"></div></details>`:''}
  <div class="sec">Müştəri</div>
  <div class="fg"><label class="fl"><span>Ad, soyad *</span><input class="f" id="o-name" list="clist" value="${esc(d.cName)}" ${d.id?'':'autofocus'}></label>
@@ -726,26 +957,27 @@ function orderHtml(d){
  <label class="fl"><span>Instagram</span><input class="f" id="o-ig" placeholder="@istifadəçi" value="${esc(d.cIg)}"></label></div>
  <datalist id="clist">${S.customers.map(c=>`<option value="${esc(c.name)}">${esc(c.phone||'')}</option>`).join('')}</datalist>
  <div class="fg"><label class="fl"><span>Kanal</span><select class="f" id="o-ch">${CH.map(x=>`<option ${d.channel===x?'selected':''}>${x}</option>`).join('')}</select></label>
- <label class="fl"><span>Status</span><select class="f" id="o-st">${ST.map(([k,l])=>`<option value="${k}" ${d.status===k?'selected':''}>${l}</option>`).join('')}</select></label>
+ <label class="fl"><span>Status</span><select class="f" id="o-st">${ST.filter(([k])=>k==='cancel'||flowOf(d).includes(k)||d.status===k).map(([k])=>`<option value="${k}" ${d.status===k?'selected':''}>${esc(stLabel(k,d))}</option>`).join('')}</select></label>
+ ${sells()==='both'?`<label class="fl"><span>Sifariş növü</span><select class="f" id="o-kind"><option value="physical" ${d.kind!=='online'?'selected':''}>Fiziki (çatdırılma ilə)</option><option value="online" ${d.kind==='online'?'selected':''}>Onlayn (ara mərhələ yoxdur)</option></select></label>`:''}
  <label class="fl"><span>Tarix</span><input class="f" id="o-dt" type="datetime-local" value="${esc(d.createdAt)}"></label></div>
  <div class="sec">Məhsullar</div>
  <div id="lines">${d.items.map((l,i)=>`<div class="li" data-i="${i}"><select class="f li-p" aria-label="Məhsul">${opts(l.pid)}</select><input class="f li-q" type="number" min="1" inputmode="numeric" aria-label="Say" value="${esc(l.qty)}"><input class="f li-pr" type="number" min="0" step="0.01" inputmode="decimal" aria-label="Qiymət" value="${esc(l.price)}"><button type="button" class="x" data-act="rmLine" data-i="${i}" aria-label="Sil">×</button>${l.pid==='_'?`<input class="f li-n nm" placeholder="Məhsulun adı" value="${esc(l.name)}">`:''}</div>`).join('')}</div>
  <button type="button" class="btn sm" data-act="addLine" style="margin-bottom:14px">+ Məhsul əlavə et</button>
- <div class="sec">Çatdırılma və ödəniş</div>
- <div class="fg"><label class="fl"><span>Çatdırılma</span><select class="f" id="o-dtype">${DLV.map(([k,l])=>`<option value="${k}" ${d.dType===k?'selected':''}>${l}</option>`).join('')}</select></label>
+ <div class="sec">${d.kind==='online'?'Ödəniş':'Çatdırılma və ödəniş'}</div>
+ ${d.kind==='online'?`<div class="fg"><label class="fl"><span>Endirim (₼)</span><input class="f" id="o-disc" type="number" min="0" step="0.5" inputmode="decimal" value="${esc(d.discount)}"></label></div>`:`<div class="fg"><label class="fl"><span>Çatdırılma</span><select class="f" id="o-dtype">${(dlvOpts().some(x=>x[0]===d.dType)?dlvOpts():[...dlvOpts(),[d.dType,DLVL[d.dType]||d.dType]]).map(([k,l])=>`<option value="${k}" ${d.dType===k?'selected':''}>${l}</option>`).join('')}</select></label>
  <label class="fl"><span>Çatdırılma haqqı (₼)</span><input class="f" id="o-fee" type="number" min="0" step="0.5" inputmode="decimal" value="${esc(d.fee)}"></label>
  <label class="fl"><span>Endirim (₼)</span><input class="f" id="o-disc" type="number" min="0" step="0.5" inputmode="decimal" value="${esc(d.discount)}"></label></div>
- <label class="fl"><span>Ünvan</span><input class="f" id="o-addr" value="${esc(d.address)}" placeholder="Rayon, küçə, ev"></label>
+ <label class="fl"><span>Ünvan</span><input class="f" id="o-addr" value="${esc(d.address)}" placeholder="Rayon, küçə, ev"></label>`}
  <div class="fg"><label class="fl"><span>Ödənilib (₼)</span><input class="f" id="o-paid" type="number" min="0" step="0.01" inputmode="decimal" value="${esc(d.paid)}"></label>
  <label class="fl"><span>Ödəniş üsulu</span><select class="f" id="o-pay">${PAY.map(x=>`<option ${d.payMethod===x?'selected':''}>${x}</option>`).join('')}</select></label>
  <div class="fl"><span>&nbsp;</span><button type="button" class="btn" data-act="fullPaid">Tam ödənilib</button></div></div>
  <label class="fl"><span>Qeyd</span><textarea class="f" id="o-note" placeholder="Ölçü, rəng, çatdırılma vaxtı…">${esc(d.note)}</textarea></label>
  <div class="sum" id="sum"></div>
- ${o&&c?`<div class="sec" style="margin-top:16px">Müştəriyə yaz</div><div class="msgs">${waBtn(c,fillTpl(S.settings.tpl.confirm,o,c),'Təsdiq')}${waBtn(c,fillTpl(S.settings.tpl.ship,o,c),'Yoldadır')}${calc(o).debt>0?waBtn(c,fillTpl(S.settings.tpl.debt,o,c),'Borc'):''}<button type="button" class="btn sm" data-act="copyTxt" data-t="${esc(fillTpl(S.settings.tpl.confirm,o,c))}">Təsdiq mətnini kopyala</button></div>${c.phone?'':'<p class="mut" style="font-size:14px">WhatsApp düymələri üçün telefon nömrəsi əlavə et.</p>'}`:''}
+ ${o&&c?`<div class="sec" style="margin-top:16px">Müştəriyə yaz</div><div class="msgs">${waBtn(c,fillTpl(S.settings.tpl.confirm,o,c),'Təsdiq')}${okind(o)==='online'?'':waBtn(c,fillTpl(S.settings.tpl.ship,o,c),'Yoldadır')}${calc(o).debt>0?waBtn(c,fillTpl(S.settings.tpl.debt,o,c),'Borc'):''}<button type="button" class="btn sm" data-act="copyTxt" data-t="${esc(fillTpl(S.settings.tpl.confirm,o,c))}">Təsdiq mətnini kopyala</button></div>${c.phone?'':'<p class="mut" style="font-size:14px">WhatsApp düymələri üçün telefon nömrəsi əlavə et.</p>'}`:''}
  <p class="err" id="o-err"></p></form>
- <div class="df">${d.id?'<button class="btn" data-act="delOrder" style="color:var(--red)">Sil</button>':''}<span class="sp"></span><button class="btn" data-act="close">İmtina</button><button class="btn p" data-act="saveOrder">${d.id?'Yadda saxla':'Sifarişi yarat'}</button></div>`}
+ <div class="df">${d.id?'<button class="btn" data-act="delOrder" style="color:var(--red)">Sil</button>':''}${d.id&&d.status!=='cancel'?'<button class="btn" data-act="custCancel">Müştəri ləğv etdi</button>':''}<span class="sp"></span><button class="btn" data-act="close">İmtina</button><button class="btn p" data-act="saveOrder">${d.id?'Yadda saxla':'Sifarişi yarat'}</button></div>`}
 function readOrder(){const v=id=>{const e=$('#'+id);return e?e.value:''};const d={...D};
- d.cName=v('o-name');d.cPhone=v('o-phone');d.cIg=v('o-ig');d.channel=v('o-ch');d.status=v('o-st');d.createdAt=v('o-dt')||d.createdAt;d.dType=v('o-dtype');d.fee=v('o-fee');d.discount=v('o-disc');d.address=v('o-addr');d.paid=v('o-paid');d.payMethod=v('o-pay');d.note=v('o-note');
+ d.cName=v('o-name');d.cPhone=v('o-phone');d.cIg=v('o-ig');d.channel=v('o-ch');d.status=v('o-st');d.createdAt=v('o-dt')||d.createdAt;if($('#o-kind'))d.kind=v('o-kind');if(d.kind==='online'){d.fee=0;d.address='';d.dType='online'}else{d.dType=v('o-dtype')||d.dType;d.fee=v('o-fee');d.address=v('o-addr')}d.discount=v('o-disc');d.paid=v('o-paid');d.payMethod=v('o-pay');d.note=v('o-note');
  d.items=[...document.querySelectorAll('#lines .li')].map(r=>({pid:r.querySelector('.li-p').value,qty:r.querySelector('.li-q').value,price:r.querySelector('.li-pr').value,name:r.querySelector('.li-n')?r.querySelector('.li-n').value:''}));return d}
 function linesOf(d){return d.items.filter(l=>(l.pid&&l.pid!=='_'&&PM[l.pid])||String(l.name).trim()).map(l=>{const p=l.pid!=='_'&&PM[l.pid];return{pid:p?p.id:'',name:p?p.name:String(l.name).trim(),qty:Math.max(1,Math.round(+l.qty||1)),price:Math.max(0,+l.price||0),cost:p?(+p.cost||0):0}})}
 function updSum(){D=readOrder();const k=calc({items:linesOf(D),delivery:{fee:D.fee},discount:D.discount,paid:D.paid,status:D.status});
@@ -753,7 +985,7 @@ function updSum(){D=readOrder();const k=calc({items:linesOf(D),delivery:{fee:D.f
 function openOrder(o){D=draftFrom(o);openDlg(orderHtml(D));updSum()}
 function reOrder(){D=readOrder();openDlg(orderHtml(D));updSum()}
 function refreshAI(){const b=$('#aiBox');if(b)b.hidden=!P.sample}
-function stock(items,sign,touched){for(const l of items){const p=PM[l.pid];if(p){p.stock=(+p.stock||0)+sign*(+l.qty||0);touched.add(p)}}}
+function stock(items,sign,touched){for(const l of items){const p=PM[l.pid];if(p&&ptype(p)!=='online'){p.stock=(+p.stock||0)+sign*(+l.qty||0);touched.add(p)}}}
 function upsertCustomer(d){
  const name=d.cName.trim(),pk=pkey(d.cPhone);
  let c=(pk.length>=7&&S.customers.find(x=>pkey(x.phone)===pk))||S.customers.find(x=>x.name.trim().toLowerCase()===name.toLowerCase());
@@ -765,14 +997,15 @@ function saveOrder(){
  if(!D.cName.trim()){err.textContent='Müştərinin adını yaz.';$('#o-name').focus();return}
  const items=linesOf(D);if(!items.length){err.textContent='Ən azı bir məhsul əlavə et.';return}
  const c=upsertCustomer(D);const old=D.id&&S.orders.find(x=>x.id===D.id);
- const o={id:D.id||uid(),no:old?old.no:+S.settings.nextNo,customerId:c.id,channel:D.channel,status:D.status,items,delivery:{type:D.dType,address:D.address.trim(),fee:Math.max(0,+D.fee||0)},discount:Math.max(0,+D.discount||0),paid:Math.max(0,+D.paid||0),payMethod:D.payMethod,note:D.note.trim(),createdAt:D.createdAt||iso(new Date()),updatedAt:iso(new Date())};
+ if(!flowOf(D).includes(D.status)&&D.status!=='cancel')D.status=D.kind==='online'&&D.status!=='new'?'done':'new';
+ const o={id:D.id||uid(),no:old?old.no:+S.settings.nextNo,kind:D.kind==='online'?'online':'physical',customerId:c.id,channel:D.channel,status:D.status,items,delivery:D.kind==='online'?{type:'online',address:'',fee:0}:{type:D.dType==='online'?(dmode()==='self'?'self':'kuryer'):D.dType,address:D.address.trim(),fee:Math.max(0,+D.fee||0)},discount:Math.max(0,+D.discount||0),paid:Math.max(0,+D.paid||0),payMethod:D.payMethod,note:D.note.trim(),createdAt:D.createdAt||iso(new Date()),updatedAt:iso(new Date())};
  const touched=new Set();if(old&&old.status!=='cancel')stock(old.items,1,touched);if(o.status!=='cancel')stock(o.items,-1,touched);touched.forEach(p=>persist('products',p));
- if(old)Object.assign(old,o);else{S.orders.push(o);S.settings.nextNo=+S.settings.nextNo+1;persistSet()}
+ if(o.status!=='cancel')delete o.cancelReason;else if(old&&old.cancelReason)o.cancelReason=old.cancelReason;if(old)Object.assign(old,o);else{S.orders.push(o);S.settings.nextNo=+S.settings.nextNo+1;persistSet()}
  persist('orders',o);closeDlg();toast(old?`#${o.no} yeniləndi`:`#${o.no} yaradıldı`)}
-function setStatus(o,s){if(o.status===s)return;const touched=new Set();if(o.status==='cancel')stock(o.items,-1,touched);if(s==='cancel')stock(o.items,1,touched);touched.forEach(p=>persist('products',p));
- const prev=o.status;o.status=s;o.updatedAt=iso(new Date());persist('orders',o);render();
+function setStatus(o,s,quiet){if(o.status===s)return;if(s!=='cancel'&&!flowOf(o).includes(s)){toast('Onlayn sifarişdə ara mərhələ yoxdur: Yeni → Tamamlandı');return}if(s!=='cancel')delete o.cancelReason;const touched=new Set();if(o.status==='cancel')stock(o.items,-1,touched);if(s==='cancel')stock(o.items,1,touched);touched.forEach(p=>persist('products',p));
+ const prev=o.status;o.status=s;o.updatedAt=iso(new Date());persist('orders',o);if(quiet)return;render();
  const c=CM[o.customerId];const t=s==='conf'?S.settings.tpl.confirm:s==='ship'?S.settings.tpl.ship:'';const l=t&&c&&waLink(c.phone,fillTpl(t,o,c));
- toast(`#${o.no}: ${STL[s]}`,'Geri al',()=>setStatus(o,prev));if(l){const a=document.createElement('a');a.href=l;a.target='_blank';a.rel='noopener';a.className='btn sm';a.style.cssText='background:#25d366;color:#05301a;border:0';a.textContent='WhatsApp-da bildir';$('#toast').insertBefore(a,$('#toast').querySelector('button'))}}
+ toast(`#${o.no}: ${stLabel(s,o)}`,'Geri al',()=>setStatus(o,prev));if(l){const a=document.createElement('a');a.href=l;a.target='_blank';a.rel='noopener';a.className='btn sm';a.style.cssText='background:#25d366;color:#05301a;border:0';a.textContent='WhatsApp-da bildir';$('#toast').insertBefore(a,$('#toast').querySelector('button'))}}
 
 async function aiFill(){
  const txt=($('#ai-in').value||'').trim();const st=$('#ai-st');if(!txt){st.textContent='Əvvəlcə mesajı yapışdır.';return}
@@ -795,16 +1028,22 @@ function openCustomer(c){const isNew=!c;c=c||{name:'',phone:'',ig:'',address:'',
  openDlg(`<div class="dh"><h2>${isNew?'Yeni müştəri':esc(c.name)}</h2>${isNew?'':`<span class="tag ${seg(c)[1]}">${seg(c)[0]}</span>`}<button class="btn g" data-act="close" aria-label="Bağla">✕</button></div><form class="db" id="cf" data-id="${esc(c.id||'')}">
  ${isNew?'':`<div class="kpis" style="margin-bottom:14px"><div class="kpi"><span>Sifariş</span><b>${st.n}</b></div><div class="kpi"><span>Xərcləyib</span><b>${esc(money(st.spent))}</b></div><div class="kpi debt"><span>Borc</span><b>${esc(money(st.debt))}</b></div></div>`}
  <div class="fg"><label class="fl"><span>Ad, soyad *</span><input class="f" id="c-name" value="${esc(c.name)}" ${isNew?'autofocus':''}></label><label class="fl"><span>Telefon</span><input class="f" id="c-phone" type="tel" value="${esc(c.phone)}"></label><label class="fl"><span>Instagram</span><input class="f" id="c-ig" value="${esc(c.ig)}"></label></div>
- <label class="fl"><span>Ünvan</span><input class="f" id="c-addr" value="${esc(c.address)}"></label>
+ <div class="fg"><label class="fl"><span>Ünvan</span><input class="f" id="c-addr" value="${esc(c.address)}"></label><label class="fl"><span>Seqment</span><select class="f" id="c-seg"><option value="">Avtomatik${isNew?'':' ('+autoSeg(c)+')'}</option>${SEGS.map(([k])=>`<option ${c.segment===k?'selected':''}>${k}</option>`).join('')}</select></label></div>
  <label class="fl"><span>Qeyd</span><textarea class="f" id="c-note" placeholder="Ölçü, zövq, xüsusi istək…">${esc(c.note)}</textarea></label>
  ${isNew?'':`<div class="msgs" style="margin-bottom:14px">${waBtn(c,'Salam '+c.name.split(' ')[0]+'! ','WhatsApp')}${st.debt>0?waBtn(c,fillTpl(S.settings.tpl.debt,null,c),'Borcu xatırlat'):''}<button type="button" class="btn sm" data-act="orderFor" data-id="${esc(c.id)}">+ Sifariş</button></div>
- <div class="sec">Sifariş tarixçəsi</div><ul class="hist">${st.orders.slice().sort((a,b)=>a.createdAt<b.createdAt?1:-1).map(o=>`<li data-act="openOrder" data-id="${esc(o.id)}"><b>#${o.no}</b><span class="mut nw">${esc(fdate(o.createdAt))}</span><span style="flex:1;min-width:8em">${esc(itemsTxt(o))}</span><span class="nw">${esc(money(calc(o).total))}</span>${stp(o.status)}</li>`).join('')||'<li class="mut">Hələ sifariş yoxdur</li>'}</ul>`}
+ <div class="sec">Sifariş tarixçəsi</div><ul class="hist">${st.orders.slice().sort((a,b)=>a.createdAt<b.createdAt?1:-1).map(o=>`<li data-act="openOrder" data-id="${esc(o.id)}"><b>#${o.no}</b><span class="mut nw">${esc(fdate(o.createdAt))}</span><span style="flex:1;min-width:8em">${esc(itemsTxt(o))}</span><span class="nw">${esc(money(calc(o).total))}</span>${stp(o.status,o)}</li>`).join('')||'<li class="mut">Hələ sifariş yoxdur</li>'}</ul>`}
  <p class="err" id="c-err"></p></form><div class="df">${isNew?'':'<button class="btn" data-act="delCustomer" style="color:var(--red)">Sil</button>'}<span class="sp"></span><button class="btn" data-act="close">İmtina</button><button class="btn p" data-act="saveCustomer">Yadda saxla</button></div>`)}
-function openProduct(p){const isNew=!p;p=p||{name:'',sku:'',price:'',cost:'',stock:0};
+function newSku(){const used=new Set([...(S.settings.usedSku||[]),...S.products.map(p=>p.sku).filter(Boolean)]);let k;do{k='LA-'+Array.from(crypto.getRandomValues(new Uint8Array(6)),b=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b%32]).join('')}while(used.has(k));return k}
+function useSku(k){const u=S.settings.usedSku=S.settings.usedSku||[];if(!u.includes(k))u.push(k)}
+function migrate(){if(!registered())return;let ch=false;const seen=new Set();
+ for(const p of S.products){if(!p.sku||seen.has(p.sku)){p.sku=newSku();useSku(p.sku);persist('products',p);ch=true}seen.add(p.sku);if(!(S.settings.usedSku||[]).includes(p.sku)){useSku(p.sku);ch=true}if(!p.type){p.type=sells()==='online'?'online':'physical';persist('products',p);ch=true}}
+ if(ch)persistSet()}
+function openProduct(p){const isNew=!p;p=p||{name:'',sku:'',price:'',cost:'',stock:0,type:sells()==='online'?'online':'physical'};const on=ptype(p)==='online';
  openDlg(`<div class="dh"><h2>${isNew?'Yeni məhsul':esc(p.name)}</h2><button class="btn g" data-act="close" aria-label="Bağla">✕</button></div><form class="db" id="pf" data-id="${esc(p.id||'')}">
  <label class="fl"><span>Adı *</span><input class="f" id="p-name" value="${esc(p.name)}" ${isNew?'autofocus':''}></label>
- <div class="fg"><label class="fl"><span>Kod (SKU)</span><input class="f" id="p-sku" value="${esc(p.sku||'')}"></label><label class="fl"><span>Satış qiyməti (₼) *</span><input class="f" id="p-price" type="number" min="0" step="0.01" inputmode="decimal" value="${esc(p.price)}"></label><label class="fl"><span>Maya dəyəri (₼)</span><input class="f" id="p-cost" type="number" min="0" step="0.01" inputmode="decimal" value="${esc(p.cost)}"></label><label class="fl"><span>Stok (ədəd)</span><input class="f" id="p-stock" type="number" step="1" inputmode="numeric" value="${esc(p.stock)}"></label></div>
- <p class="mut" style="font-size:14px">Sifariş yaradılanda stok avtomatik azalır, ləğv ediləndə geri qayıdır.</p><p class="err" id="p-err"></p></form>
+ ${sells()==='both'?`<label class="fl"><span>Növ</span><select class="f" id="p-type"><option value="physical" ${!on?'selected':''}>Fiziki (stok və çatdırılma)</option><option value="online" ${on?'selected':''}>Onlayn (stok yoxdur)</option></select></label>`:''}
+ <div class="fg"><label class="fl"><span>Kod (SKU)</span><input class="f" id="p-sku" value="${esc(p.sku||'Avtomatik yaradılacaq')}" readonly style="background:var(--sf);color:var(--mut)"></label><label class="fl"><span>Satış qiyməti (₼) *</span><input class="f" id="p-price" type="number" min="0" step="0.01" inputmode="decimal" value="${esc(p.price)}"></label><label class="fl"><span>Maya dəyəri (₼)</span><input class="f" id="p-cost" type="number" min="0" step="0.01" inputmode="decimal" value="${esc(p.cost)}"></label><label class="fl" id="p-stockw" ${on?'hidden':''}><span>Stok (ədəd)</span><input class="f" id="p-stock" type="number" step="1" inputmode="numeric" value="${esc(p.stock)}"></label></div>
+ <p class="mut" style="font-size:14px">${on?'Onlayn məhsulda stok izlənmir.':'Sifariş yaradılanda stok avtomatik azalır, ləğv ediləndə geri qayıdır.'} Kod unikaldır: silinmiş məhsulun kodu da yenidən istifadə olunmur.</p><p class="err" id="p-err"></p></form>
  <div class="df">${isNew?'':'<button class="btn" data-act="delProduct" style="color:var(--red)">Sil</button>'}<span class="sp"></span><button class="btn" data-act="close">İmtina</button><button class="btn p" data-act="saveProduct">Yadda saxla</button></div>`)}
 function payDebt(c){const debt=CS[c.id].debt;
  openDlg(`<div class="dh"><h2>Ödəniş: ${esc(c.name)}</h2><button class="btn g" data-act="close" aria-label="Bağla">✕</button></div><div class="db" id="payf" data-id="${esc(c.id)}"><p>Cəmi borc: <b>${esc(money(debt))}</b>. Məbləğ ən köhnə sifarişdən başlayaraq bağlanacaq.</p>
@@ -817,9 +1056,11 @@ async function copy(t,msg){try{await navigator.clipboard.writeText(t);toast(msg|
 
 /* ---------- events ---------- */
 const A={
+ plans:()=>openDlg(planDlg()),
+ bill:b=>{P.bill=b.dataset.b;for(const g of document.querySelectorAll('.bill'))for(const x of g.children)x.classList.toggle('on',x.dataset.b===P.bill);const L=$('#plansL');if(L)L.classList.toggle('yearly',P.bill==='y');if(dlg.open&&dlg.querySelector('.pcmp'))openDlg(planDlg())},
  newOrder:()=>openOrder(null),close:closeDlg,
  openOrder:b=>{const o=S.orders.find(x=>x.id===b.dataset.id);if(o)openOrder(o)},
- adv:b=>{const o=S.orders.find(x=>x.id===b.dataset.id);if(o){const i=FLOW.indexOf(o.status);if(i>=0&&i<FLOW.length-1)setStatus(o,FLOW[i+1])}},
+ adv:b=>{const o=S.orders.find(x=>x.id===b.dataset.id);if(o){const fl=flowOf(o),i=fl.indexOf(o.status);if(i>=0&&i<fl.length-1)setStatus(o,fl[i+1])}},
  addLine:()=>{D=readOrder();D.items.push({pid:S.products[0]?S.products[0].id:'_',qty:1,price:S.products[0]?S.products[0].price:'',name:''});openDlg(orderHtml(D));updSum()},
  rmLine:b=>{D=readOrder();D.items.splice(+b.dataset.i,1);if(!D.items.length)D.items.push({pid:'_',qty:1,price:'',name:''});openDlg(orderHtml(D));updSum()},
  fullPaid:()=>{D=readOrder();$('#o-paid').value=calc({items:linesOf(D),delivery:{fee:D.fee},discount:D.discount}).total;updSum()},
@@ -829,29 +1070,66 @@ const A={
  delOrder:async()=>{const o=S.orders.find(x=>x.id===D.id);if(!o||!await ask(`#${o.no} silinsin?`,'Sifariş və onun ödəniş qeydi silinəcək.','Sil'))return;
   const touched=new Set();if(o.status!=='cancel')stock(o.items,1,touched);touched.forEach(p=>persist('products',p));S.orders=S.orders.filter(x=>x!==o);persist('orders',o,true);closeDlg();
   toast(`#${o.no} silindi`,'Geri qaytar',()=>{const t2=new Set();if(o.status!=='cancel')stock(o.items,-1,t2);t2.forEach(p=>persist('products',p));S.orders.push(o);persist('orders',o);render()})},
- mode:b=>{F.mode=b.dataset.m;render()},clrq:()=>{F.q='';render()},
+ mode:b=>{F.mode=b.dataset.m;render()},
+ pickMode:()=>{F.pick=!F.pick;F.sel.clear();render()},
+ pick:b=>{const id=b.dataset.id;F.sel.has(id)?F.sel.delete(id):F.sel.add(id);render()},
+ pickAll:()=>{for(const o of filtered())if(F.cancel||o.status!=='cancel')F.sel.add(o.id);render()},
+ pickNone:()=>{F.sel.clear();render()},
+ bulkCancel:()=>{const os=S.orders.filter(o=>F.sel.has(o.id)&&o.status!=='cancel');if(!os.length){toast('Seçilənlər artıq ləğv edilib');return}
+  const prev=os.map(o=>[o,o.status,o.cancelReason]);for(const o of os){setStatus(o,'cancel',true);o.cancelReason='customer';persist('orders',o)}F.sel.clear();render();
+  toast(`${os.length} sifariş ləğv edildi (müştəri)`,'Geri al',()=>{for(const [o,st,r] of prev){setStatus(o,st,true);if(r)o.cancelReason=r;persist('orders',o)}render()})},
+ bulkDel:async()=>{const os=S.orders.filter(o=>F.sel.has(o.id));if(!os.length)return;if(!await ask(`${os.length} sifariş silinsin?`,'Seçilən sifarişlər və ödəniş qeydləri silinəcək. Stok geri qaytarılacaq.','Sil'))return;
+  const t=new Set();for(const o of os)if(o.status!=='cancel')stock(o.items,1,t);S.orders=S.orders.filter(o=>!F.sel.has(o.id));for(const o of os)persist('orders',o,true);t.forEach(p=>persist('products',p));F.sel.clear();render();
+  toast(`${os.length} sifariş silindi`,'Geri qaytar',()=>{const t2=new Set();for(const o of os){if(o.status!=='cancel')stock(o.items,-1,t2);S.orders.push(o);persist('orders',o)}t2.forEach(p=>persist('products',p));render()})},
+ custCancel:()=>{const o=S.orders.find(x=>x.id===D.id);if(!o)return;const prev=o.status;setStatus(o,'cancel',true);o.cancelReason='customer';persist('orders',o);closeDlg();toast(`#${o.no}: müştəri ləğv etdi`,'Geri al',()=>{setStatus(o,prev,true);persist('orders',o);render()})},
+ oper:b=>{F.op=b.dataset.v;render()},oseg:b=>{F.os=b.dataset.v;render()},
+ dper:b=>{F.dp=b.dataset.v;render()},dseg:b=>{F.ds=b.dataset.v;render()},
+ ptab:b=>{F.pt=b.dataset.v;render()},
+ cpickMode:()=>{F.cpick=!F.cpick;F.csel.clear();render()},
+ cpick:b=>{const id=b.dataset.id;F.csel.has(id)?F.csel.delete(id):F.csel.add(id);render()},
+ cpickAll:()=>{const s=F.cq.trim().toLowerCase();for(const c of S.customers)if((!F.seg||seg(c)[0]===F.seg)&&(!s||[c.name,c.phone,c.ig,c.address].join(' ').toLowerCase().includes(s)))F.csel.add(c.id);render()},
+ setSeg:b=>{const v=b.dataset.v;let n=0;for(const id of F.csel){const c=CM[id];if(!c)continue;if(v)c.segment=v;else delete c.segment;persist('customers',c);n++}F.csel.clear();render();toast(`${n} müştəri: ${v||'avtomatik seqment'}`)},clrq:()=>{F.q='';render()},
  seg:b=>{F.seg=b.dataset.s;render()},
  newCustomer:()=>openCustomer(null),openCustomer:b=>openCustomer(CM[b.dataset.id]),
  orderFor:b=>{const c=CM[b.dataset.id];D=draftFrom(null);D.cName=c.name;D.cPhone=c.phone;D.cIg=c.ig;D.address=c.address;openDlg(orderHtml(D));updSum()},
  saveCustomer:()=>{const id=$('#cf').dataset.id;const name=$('#c-name').value.trim();if(!name){$('#c-err').textContent='Ad lazımdır.';return}
   const pk=pkey($('#c-phone').value);if(pk.length>=7&&S.customers.some(x=>x.id!==id&&pkey(x.phone)===pk)){$('#c-err').textContent='Bu nömrə ilə müştəri artıq var.';return}
-  let c=id&&CM[id];const v={name,phone:$('#c-phone').value.trim(),ig:$('#c-ig').value.trim(),address:$('#c-addr').value.trim(),note:$('#c-note').value.trim()};
-  if(c)Object.assign(c,v);else{c={id:uid(),...v,createdAt:iso(new Date())};S.customers.push(c)}persist('customers',c);closeDlg();toast('Müştəri saxlanıldı')},
+  let c=id&&CM[id];const v={name,phone:$('#c-phone').value.trim(),ig:$('#c-ig').value.trim(),address:$('#c-addr').value.trim(),note:$('#c-note').value.trim(),segment:$('#c-seg').value};if(!v.segment)delete v.segment;
+  if(c){Object.assign(c,v);if(!v.segment)delete c.segment}else{c={id:uid(),...v,createdAt:iso(new Date())};S.customers.push(c)}persist('customers',c);closeDlg();toast('Müştəri saxlanıldı')},
  delCustomer:async()=>{const c=CM[$('#cf').dataset.id];const n=CS[c.id].orders.length;if(!await ask(c.name+' silinsin?',n?`${n} sifarişi qalacaq, amma müştəri adı görünməyəcək.`:'Bu əməliyyat geri qaytarıla bilər (toastdan).','Sil'))return;
   S.customers=S.customers.filter(x=>x!==c);persist('customers',c,true);closeDlg();toast('Müştəri silindi','Geri qaytar',()=>{S.customers.push(c);persist('customers',c);render()})},
  newProduct:()=>openProduct(null),openProduct:b=>openProduct(PM[b.dataset.id]),
  saveProduct:()=>{const id=$('#pf').dataset.id;const name=$('#p-name').value.trim(),price=$('#p-price').value;if(!name||price===''){$('#p-err').textContent='Ad və qiymət lazımdır.';return}
-  let p=id&&PM[id];const v={name,sku:$('#p-sku').value.trim(),price:Math.max(0,+price),cost:Math.max(0,+$('#p-cost').value||0),stock:Math.round(+$('#p-stock').value||0)};
-  if(p)Object.assign(p,v);else{p={id:uid(),...v};S.products.push(p)}persist('products',p);closeDlg();toast('Məhsul saxlanıldı')},
+  let p=id&&PM[id];const ty=$('#p-type')?$('#p-type').value:(sells()==='online'?'online':'physical');
+  const v={name,type:ty,price:Math.max(0,+price),cost:Math.max(0,+$('#p-cost').value||0),stock:Math.round(+$('#p-stock').value||0)};
+  if(p)Object.assign(p,v);else{p={id:uid(),sku:newSku(),...v};S.products.push(p)}if(!p.sku)p.sku=newSku();useSku(p.sku);persistSet();persist('products',p);closeDlg();toast('Məhsul saxlanıldı: '+p.sku)},
  delProduct:async()=>{const p=PM[$('#pf').dataset.id];if(!await ask(p.name+' silinsin?','Köhnə sifarişlərdə adı qalacaq.','Sil'))return;S.products=S.products.filter(x=>x!==p);persist('products',p,true);closeDlg();toast('Məhsul silindi','Geri qaytar',()=>{S.products.push(p);persist('products',p);render()})},
  payDebt:b=>payDebt(CM[b.dataset.id]),
  applyPay:()=>{const c=CM[$('#payf').dataset.id];let rem=Math.max(0,+$('#pay-am').value||0);const m=$('#pay-m').value;if(!rem)return;const got=rem;
   for(const o of CS[c.id].orders.filter(o=>calc(o).debt>0).sort((a,b)=>a.createdAt<b.createdAt?-1:1)){if(rem<=0)break;const d=calc(o).debt,x=Math.min(d,rem);o.paid=Math.round(((+o.paid||0)+x)*100)/100;o.payMethod=m;o.updatedAt=iso(new Date());rem-=x;persist('orders',o)}
   closeDlg();toast(`${money(got-Math.max(0,rem))} qəbul edildi`)},
- saveSet:()=>{const t=S.settings;t.bizName=$('#s-name').value.trim()||t.bizName;t.owner=$('#s-owner').value.trim();t.phone=$('#s-phone').value.trim();t.city=$('#s-city').value;t.sector=$('#s-sector').value;t.tplSaved=true;t.fee=Math.max(0,+$('#s-fee').value||0);t.nextNo=Math.max(1,Math.round(+$('#s-no').value||t.nextNo));t.tpl={confirm:$('#s-t1').value,ship:$('#s-t2').value,debt:$('#s-t3').value};persistSet();render();toast('Ayarlar saxlanıldı')},
+ saveSet:async()=>{const t=S.settings,v=id=>$('#'+id).value.trim();const b=readBiz('s');
+  const ch=[...document.querySelectorAll('input[name=s-ch]:checked')].map(x=>x.value);
+  const nw={bizName:v('s-name')||t.bizName,owner:v('s-owner'),phone:v('s-phone'),city:$('#s-city').value,sector:$('#s-sector').value,sells:b.sells,dmode:b.dmode,fee:b.sells==='online'||b.dmode==='self'?0:b.fee,channels:ch.length?ch:['Instagram']};
+  const L={bizName:'Biznesin adı',owner:'Sahibkar',phone:'Telefon',city:'Şəhər',sector:'Sahə',sells:'Nə satır',dmode:'Çatdırılma',fee:'Kuryer haqqı',channels:'Kanallar'};
+  const fmt=(k,x)=>k==='sells'?SELLSL[x||'physical']:k==='dmode'?DMODEL[x||'courier']:k==='fee'?money(x):k==='channels'?(x||[]).join(', '):(x||'—');
+  const diff=Object.keys(nw).filter(k=>JSON.stringify(k==='sells'?t.sells||'physical':k==='dmode'?t.dmode||'courier':k==='fee'?+t.fee:t[k]??'')!==JSON.stringify(k==='fee'?+nw.fee:nw[k]));
+  if(diff.length){const fx=[];
+   if(diff.includes('sells')){if(nw.sells==='online')fx.push('Bütün məhsullar “Onlayn” olacaq, stok izlənməyəcək; yeni sifarişlərdə ara mərhələ olmayacaq.');else if(nw.sells==='physical')fx.push('Bütün məhsullar “Fiziki” olacaq; sifarişlər tam çatdırılma axını ilə gedəcək.');else fx.push('Məhsulları Onlayn və Fiziki kimi ayırmaq mümkün olacaq.')}
+   if(diff.includes('dmode')&&nw.sells!=='online')fx.push(nw.dmode==='self'?'Kuryer haqqı sıfırlanacaq, yeni sifarişlərdə “Özüm çatdırıram” seçiləcək.':'Yeni sifarişlərə kuryer haqqı əlavə olunacaq.');
+   const ok=await ask('Ledger Aze sisteminiz dəyişəcək','Bu dəyişikliklər Ledger Aze sisteminizi dəyişdirəcək:\n'+diff.map(k=>'• '+L[k]+': '+fmt(k,k==='sells'?t.sells:k==='dmode'?t.dmode:t[k])+' → '+fmt(k,nw[k])).join('\n')+(fx.length?'\n\n'+fx.join('\n'):'')+(window.defterSb?'\n\nDəyişiklik Supabase bazasında da yenilənəcək.':'')+'\n\nƏminsiniz?','Bəli, dəyiş');
+   if(!ok)return}
+  const oldDm=t.dmode||'courier',oldSells=t.sells||'physical';Object.assign(t,nw);
+  if(oldSells!==t.sells&&t.sells!=='both')for(const p of S.products){p.type=t.sells;persist('products',p)}
+  t.tplSaved=true;t.nextNo=Math.max(1,Math.round(+$('#s-no').value||t.nextNo));
+  t.tpl={confirm:$('#s-t1').value,ship:$('#s-t2').value,debt:$('#s-t3').value};
+  if(oldDm!==t.dmode&&t.tpl.ship===SHIP_TPL[oldDm])t.tpl.ship=SHIP_TPL[t.dmode];
+  t.updatedAt=iso(new Date());persistSet();render();toast(diff.length?'Biznes modeli yeniləndi':'Ayarlar saxlanıldı')},
  csv:async()=>{const data='﻿'+csv();if(P.dl){try{await P.dl.save({filename:'sifarisler-'+dkey(new Date())+'.csv',data});return}catch(e){if(e&&e.code==='declined')return}}copy(data,'Yükləmə əlçatan deyil, CSV kopyalandı')},
  csvCopy:()=>copy(csv(),'CSV kopyalandı (Excel-ə yapışdır)'),
- go:b=>{const t=document.getElementById(b.dataset.t);if(location.hash.slice(1)!=='home'&&location.hash){location.hash='#home';setTimeout(()=>{const x=document.getElementById(b.dataset.t);x&&x.scrollIntoView({behavior:'smooth'})},60)}else if(t)t.scrollIntoView({behavior:'smooth'})},
+ menu:()=>$('.app').classList.toggle('mopen'),menuClose:()=>$('.app').classList.remove('mopen'),
+ smenu:()=>$('#site').classList.add('sopen'),smenuClose:()=>$('#site').classList.remove('sopen'),
+ go:b=>{$('#site').classList.remove('sopen');const t=document.getElementById(b.dataset.t);if(location.hash.slice(1)!=='home'&&location.hash){location.hash='#home';setTimeout(()=>{const x=document.getElementById(b.dataset.t);x&&x.scrollIntoView({behavior:'smooth'})},60)}else if(t)t.scrollIntoView({behavior:'smooth'})},
  enter:()=>{setOut(false);location.hash='#panel';if(location.hash==='#panel')route()},
  logout:()=>{setOut(true);closeDlgQuiet();location.hash='#home';toast('Hesabdan çıxdın')},
  onbHide:()=>{S.settings.onbHide=true;persistSet();render()},
@@ -861,8 +1139,9 @@ const A={
   if(P.mode==='cloud'){for(const o of old.orders)persist('orders',o,true);for(const o of old.customers)persist('customers',o,true);for(const o of old.products)persist('products',o,true);persist('meta',null,true)}else{try{localStorage.removeItem('defter.v2')}catch(e){}}
   location.hash='#home';toast('Hesab silindi')}
 };
-document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const f=A[b.dataset.act];if(!f)return;if(b.tagName==='BUTTON'||b.tagName==='A'&&!b.href)e.preventDefault();f(b,e)});
+document.addEventListener('click',e=>{if(e.target.closest('#nav a,.sdraw a'))setTimeout(()=>{$('.app').classList.remove('mopen');$('#site').classList.remove('sopen')},0);const b=e.target.closest('[data-act]');if(!b)return;const f=A[b.dataset.act];if(!f)return;if(b.tagName==='BUTTON'||b.tagName==='A'&&!b.href)e.preventDefault();f(b,e)});
 document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){$('.app').classList.remove('mopen');$('#site').classList.remove('sopen')}
  if(e.key==='Enter'&&e.target.matches&&e.target.matches('.card,[data-act=openOrder]')){e.target.click();return}
  if(!APPV.includes(view)||dlg.open||e.metaKey||e.ctrlKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;
  if(e.key==='n'||e.key==='N'){e.preventDefault();openOrder(null)}
@@ -873,11 +1152,14 @@ document.addEventListener('input',e=>{const t=e.target;
  else if(t.id==='cq'||t.id==='pq'){F[t.id]=t.value;const pos=t.selectionStart;render();const n=$('#'+t.id);n.focus();try{n.setSelectionRange(pos,pos)}catch(x){}}
  else if(t.closest&&t.closest('#of')&&t.id!=='ai-in')updSum()});
 document.addEventListener('change',e=>{const t=e.target;
+ if(t.name&&/^[rs]-(sells|dm)$/.test(t.name)){syncBiz(t.name[0]);return}
  if(t.id==='fch'){F.ch=t.value;$('#ordWrap').innerHTML=ordList()}
  else if(t.id==='fpay'){F.pay=t.value;$('#ordWrap').innerHTML=ordList()}
  else if(t.id==='fcan'){F.cancel=t.checked;$('#ordWrap').innerHTML=ordList()}
- else if(t.classList.contains('li-p')){const r=t.closest('.li');const p=PM[t.value];if(p)r.querySelector('.li-pr').value=p.price;if((t.value==='_')!==!!r.querySelector('.li-n'))reOrder();else updSum()}
+ else if(t.classList.contains('li-p')){const r=t.closest('.li');const p=PM[t.value];if(p)r.querySelector('.li-pr').value=p.price;if(sells()==='both'&&$('#o-kind')){const k=kindOf(readOrder().items);if(k!==$('#o-kind').value){$('#o-kind').value=k;$('#o-kind').dispatchEvent(new Event('change',{bubbles:true}));return}}if((t.value==='_')!==!!r.querySelector('.li-n'))reOrder();else updSum()}
  else if(t.id==='o-dtype'){const f=$('#o-fee');f.value=t.value==='ozu'?0:t.value==='poct'?Math.min(+S.settings.fee,4):S.settings.fee;updSum()}
+ else if(t.id==='p-type'){const w=$('#p-stockw');if(w)w.hidden=t.value==='online'}
+ else if(t.id==='o-kind'){D=readOrder();if(D.kind!=='online'&&D.dType==='online'){D.dType=dmode()==='self'?'self':'kuryer';D.fee=S.settings.fee}if(!flowOf(D).includes(D.status)&&D.status!=='cancel')D.status='new';openDlg(orderHtml(D));updSum()}
  else if(t.id==='o-name'){const c=S.customers.find(x=>x.name===t.value);if(c){if(!$('#o-phone').value)$('#o-phone').value=c.phone||'';if(!$('#o-ig').value)$('#o-ig').value=c.ig||'';if(!$('#o-addr').value)$('#o-addr').value=c.address||'';const d=CS[c.id].debt;if(d>0)$('#o-err').textContent=`Diqqət: bu müştərinin ${money(d)} köhnə borcu var.`}}});
 let dragId=null;
 document.addEventListener('dragstart',e=>{const c=e.target.closest&&e.target.closest('.card');if(!c)return;dragId=c.dataset.id;c.classList.add('drag');try{e.dataTransfer.setData('text/plain',dragId);e.dataTransfer.effectAllowed='move'}catch(x){}});
@@ -885,7 +1167,10 @@ document.addEventListener('dragend',e=>{const c=e.target.closest&&e.target.close
 document.addEventListener('dragover',e=>{const col=e.target.closest&&e.target.closest('.col');if(col&&dragId){e.preventDefault();document.querySelectorAll('.col.over').forEach(x=>x!==col&&x.classList.remove('over'));col.classList.add('over')}});
 document.addEventListener('drop',e=>{const col=e.target.closest&&e.target.closest('.col');if(!col||!dragId)return;e.preventDefault();const o=S.orders.find(x=>x.id===dragId);dragId=null;col.classList.remove('over');if(o)setStatus(o,col.dataset.st)});
 function route(){
- const h=location.hash.slice(1)||'home';let v=APPV.includes(h)||SITEV.includes(h)?h:'home';
+ if(dlg.open)dlg.close();$('.app').classList.remove('mopen');$('#site').classList.remove('sopen');
+ const [h,arg]=(location.hash.slice(1)||'home').split('/');let v=APPV.includes(h)||SITEV.includes(h)?h:'home';
+ if(v==='magaza'){const id=decodeURIComponent(arg||'');if(!id){location.replace('#sifaris');return}if(MK.shopId!==id){MK.shopId=id;MK.shop=null;MK.shopErr='';MK.cart={};MK.free='';MK.sent=null;loadShop(id)}}
+ if(v==='sifaris')loadShops();
  if(APPV.includes(v)&&(!P.ready||!registered()||P.out)){if(P.ready){location.replace(registered()?'#giris':'#qeydiyyat');return}v='giris'}
  view=v;const app=APPV.includes(v);$('#site').hidden=app;$('.app').hidden=!app;
  if(app){$('#view').scrollTop=0;render()}else renderSite()}
@@ -895,7 +1180,7 @@ data:function(){return{products:S.products.map(function(p){return{id:p.id,name:p
 draft:function(o){o=o||{};var d=draftFrom(null);d.cName=o.customer_name||'';d.cPhone=o.phone||'';d.cIg=o.instagram||'';
 if(o.channel&&CH.indexOf(o.channel)>=0)d.channel=o.channel;
 var its=(o.items||[]).map(function(it){var p=it.product_id&&S.products.find(function(x){return x.id===it.product_id});return{pid:p?p.id:'_',name:p?p.name:(it.name||''),qty:Math.max(1,Math.round(+it.qty||1)),price:(it.price!=null&&it.price!=='')?+it.price:(p?p.price:'')}});
-if(its.length)d.items=its;
+if(its.length){d.items=its;d.kind=kindOf(its.map(function(l){return{pid:l.pid}}));if(d.kind==='online'){d.fee=0;d.dType='online'}}
 if(['kuryer','poct','ozu'].indexOf(o.delivery_type)>=0)d.dType=o.delivery_type;if(d.dType==='ozu')d.fee=0;
 d.address=o.address||'';d.paid=Math.max(0,+o.paid||0);d.note=o.note||'';
 if(o.date&&/^\d{4}-\d{2}-\d{2}$/.test(o.date)){var t=new Date(o.date+'T12:00:00');if(!isNaN(t))d.createdAt=iso(t);}
@@ -903,6 +1188,200 @@ return d},
 open:function(o){D=window.defterBridge.draft(o);openDlg(orderHtml(D));updSum()},
 save:function(o){var n=S.orders.length;window.defterBridge.open(o);saveOrder();return S.orders.length>n}
 };
+/* ---------- ictimai sifariş: alıcı səhifələri ---------- */
+const MK={shops:null,loading:false,err:'',cat:'',q:'',shop:null,shopId:'',shopErr:'',cart:{},free:'',form:null,sent:null,busy:false};
+const BUYK='ledger.buyer';
+function buyer(){try{return JSON.parse(localStorage.getItem(BUYK)||'null')||{}}catch(e){return{}}}
+function sbReady(){return new Promise(res=>{let n=0;const t=()=>{if(window.defterSb)return res(window.defterSb);if(++n>60)return res(null);setTimeout(t,100)};t()})}
+function reSite(){if(view==='sifaris'||view==='magaza')renderSite()}
+async function loadShops(force){
+ if(MK.loading||(MK.shops&&!force))return;MK.loading=true;MK.err='';
+ const sb=await sbReady();
+ if(!sb){MK.loading=false;MK.err='Bağlantı qurulmadı. İnterneti yoxla və səhifəni yenilə.';reSite();return}
+ const r=await sb.rpc('ledger_shops');MK.loading=false;
+ if(r.error){console.warn('ledger_shops',r.error);MK.err='Satıcılar yüklənmədi. Bir az sonra yenidən yoxla.'}else MK.shops=r.data||[];
+ reSite()}
+async function loadShop(id){
+ MK.shop=null;MK.shopErr='';
+ const sb=await sbReady();
+ if(!sb){MK.shopErr='Bağlantı qurulmadı. İnterneti yoxla və səhifəni yenilə.';reSite();return}
+ const r=await sb.rpc('ledger_shop',{shop:id});
+ if(MK.shopId!==id)return;
+ if(r.error){console.warn('ledger_shop',r.error);MK.shopErr=/uuid/i.test(r.error.message||'')?'nf':'Mağaza yüklənmədi. Bir az sonra yenidən yoxla.'}
+ else if(!r.data)MK.shopErr='nf';else MK.shop=r.data;
+ reSite()}
+const ICO={
+ search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>',
+ truck:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg>',
+ box:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg>',
+ pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>'};
+function dlvText(s){if(s.sells==='online')return'Onlayn çatdırılma';if(s.dmode==='self')return'Satıcı özü çatdırır';return +s.fee>0?'Kuryer · '+money(s.fee):'Kuryer ilə çatdırılma'}
+function shopCard(s){
+ return`<a class="mk-card" href="#magaza/${esc(s.id)}"><span class="mk-av">${esc((s.name||'?').trim()[0].toUpperCase())}</span>
+ <span class="mk-ci"><b>${esc(s.name)}</b><span>${esc(s.sector)}</span></span>
+ <span class="mk-meta">${s.city?`<span>${ICO.pin}${esc(s.city)}</span>`:''}<span>${ICO.truck}${esc(dlvText(s))}</span><span>${ICO.box}${s.products?s.products+' məhsul':'Sərbəst sifariş'}</span></span>
+ <span class="mk-go">Sifariş ver <span aria-hidden="true">→</span></span></a>`}
+function mkList(){
+ const shops=MK.shops||[];const ql=MK.q.trim().toLocaleLowerCase('az');
+ const list=shops.filter(s=>(!MK.cat||s.sector===MK.cat)&&(!ql||(s.name+' '+s.city+' '+s.sector).toLocaleLowerCase('az').includes(ql)));
+ if(!list.length)return`<div class="mk-empty"><b>${shops.length?'Uyğun satıcı tapılmadı':'Hələ satıcı yoxdur'}</b><p>${shops.length?'Başqa kateqoriya seç və ya axtarışı dəyiş.':'İlk satıcılar qoşulduqca burada görünəcək.'}</p></div>`;
+ return`<div class="mk-grid">${list.map(shopCard).join('')}</div>`}
+function vMarket(){
+ const shops=MK.shops||[];const cats=SECT.filter(c=>shops.some(s=>s.sector===c));
+ let body;
+ if(!MK.shops&&!MK.err)body=`<div class="mk-grid">${'<div class="mk-card sk"><span class="mk-av"></span><span class="mk-ci"><b></b><span></span></span></div>'.repeat(6)}</div>`;
+ else if(MK.err)body=`<div class="mk-empty"><b>${esc(MK.err)}</b><p><button class="btn" data-act="mkReload">Yenidən yoxla</button></p></div>`;
+ else body=mkList();
+ return`<div class="mk"><div class="wrap">
+ <header class="mk-h"><p class="mk-eye">Alıcılar üçün</p><h1>Sifariş ver</h1><p class="mk-lead">Kateqoriyanı seç, satıcını tap və sifarişini birbaşa ona göndər. Sifariş DM-lərdə itmir: satıcı onu öz panelində görür və səninlə əlaqə saxlayır.</p></header>
+ <div class="mk-bar"><label class="mk-s">${ICO.search}<input id="mk-q" type="search" placeholder="Satıcı, şəhər və ya sahə axtar" value="${esc(MK.q)}" autocomplete="off" aria-label="Satıcı axtar"></label></div>
+ ${shops.length?`<div class="mk-cats" role="group" aria-label="Kateqoriyalar">${['',...cats].map(c=>`<button type="button" class="mk-cat${MK.cat===c?' on':''}" data-act="mkCat" data-c="${esc(c)}" aria-pressed="${MK.cat===c}">${c?esc(c):'Hamısı'}<span>${c?shops.filter(s=>s.sector===c).length:shops.length}</span></button>`).join('')}</div>`:''}
+ <div id="mk-list">${body}</div>
+ <aside class="mk-biz"><div><b>Satıcısan?</b><span>Pulsuz qeydiyyatdan keç, mağazan bu siyahıda görünsün və sifarişlər birbaşa panelinə düşsün.</span></div><a class="btn p" href="#qeydiyyat">Biznesi qeydiyyatdan keçir</a></aside>
+ </div></div>`}
+/* mağaza səhifəsi */
+const shopOnline=()=>MK.shop&&MK.shop.sells==='online';
+function cartLines(){const sh=MK.shop;if(!sh)return[];return(sh.products||[]).filter(p=>MK.cart[p.id]>0).map(p=>({pid:p.id,name:p.name,qty:MK.cart[p.id],price:+p.price||0,type:p.type}))}
+function cartOnline(){const ls=cartLines();if(shopOnline())return true;if(!ls.length)return false;return MK.shop.sells==='both'&&ls.every(l=>l.type==='online')}
+function dOpts(){const sh=MK.shop,f=+sh.fee||0;
+ if(sh.dmode==='self')return[['self','Satıcı çatdırır'+(f?' · '+money(f):'')],['poct','Poçt ilə'+(f?' · '+money(Math.min(f,4)):'')],['ozu','Özüm götürərəm']];
+ return[['kuryer','Kuryer'+(f?' · '+money(f):'')],['poct','Poçt ilə'+(f?' · '+money(Math.min(f,4)):'')],['ozu','Özüm götürərəm']]}
+function dFee(t){const f=+MK.shop.fee||0;return t==='ozu'||t==='online'?0:t==='poct'?Math.min(f,4):f}
+function mkForm(){if(!MK.form){const b=buyer();MK.form={name:b.name||'',phone:b.phone||'',ig:b.ig||'',address:b.address||'',dType:'',pay:'',note:''}}if(!MK.form.dType&&MK.shop)MK.form.dType=dOpts()[0][0];return MK.form}
+function mkSum(){
+ const ls=cartLines(),on=cartOnline(),f=mkForm();const sub=ls.reduce((a,l)=>a+l.qty*l.price,0);const fee=on?0:dFee(f.dType);const n=ls.reduce((a,l)=>a+l.qty,0);
+ if(!ls.length&&!(MK.free.trim()))return`<p class="mk-sum0">Məhsul seç və ya sifarişini yaz.</p>`;
+ return`<div class="mk-sumg"><span>Məhsullar${n?` (${n})`:''}</span><span>${ls.length?esc(money(sub)):'Satıcı dəqiqləşdirəcək'}</span><span>Çatdırılma</span><span>${on?'Yoxdur':esc(money(fee))}</span><b>Cəmi</b><b>${ls.length?esc(money(sub+fee)):'—'}</b></div>`}
+function prodRow(p){const q=MK.cart[p.id]||0;
+ return`<li class="mk-p${q?' in':''}" data-id="${esc(p.id)}"><div class="mk-pi"><b>${esc(p.name)}</b><span>${esc(money(p.price))}${MK.shop.sells==='both'&&p.type==='online'?' · onlayn':''}</span></div>
+ <div class="mk-q" role="group" aria-label="${esc(p.name)} miqdarı"><button type="button" data-act="mkQty" data-id="${esc(p.id)}" data-d="-1" aria-label="Azalt" ${q?'':'disabled'}>−</button><output>${q}</output><button type="button" data-act="mkQty" data-id="${esc(p.id)}" data-d="1" aria-label="Artır">+</button></div></li>`}
+function vShop(){
+ const back=`<a class="mk-back" href="#sifaris"><span aria-hidden="true">←</span> Bütün satıcılar</a>`;
+ if(MK.shopErr==='nf')return`<div class="mk"><div class="wrap">${back}<div class="mk-empty"><b>Mağaza tapılmadı</b><p>Link köhnə ola bilər və ya satıcı mağazasını siyahıdan çıxarıb.</p><p><a class="btn p" href="#sifaris">Satıcılara bax</a></p></div></div></div>`;
+ if(MK.shopErr)return`<div class="mk"><div class="wrap">${back}<div class="mk-empty"><b>${esc(MK.shopErr)}</b><p><button class="btn" data-act="mkShopReload">Yenidən yoxla</button></p></div></div></div>`;
+ const sh=MK.shop;
+ if(!sh)return`<div class="mk"><div class="wrap">${back}<div class="mk-empty"><span class="spin"></span> Mağaza yüklənir…</div></div></div>`;
+ if(MK.sent)return`<div class="mk"><div class="wrap"><div class="mk-ok"><div class="mk-okic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+  <h1>Sifarişin göndərildi</h1><p><b>${esc(sh.name)}</b> sifarişini aldı və tezliklə <b>${esc(MK.sent.phone)}</b> nömrəsi ilə əlaqə saxlayacaq.</p>
+  <p class="mk-code">Sifariş kodu <b>${esc(MK.sent.code)}</b></p>${MK.sent.total?`<p class="mut">Təxmini məbləğ: ${esc(money(MK.sent.total))}. Son qiyməti satıcı təsdiqləyir.</p>`:''}
+  <div class="cta"><button class="btn p" data-act="mkAgain">Yeni sifariş</button><a class="btn" href="#sifaris">Başqa satıcılar</a></div></div></div></div>`;
+ const f=mkForm(),on=cartOnline(),ps=sh.products||[];
+ const meta=[sh.sector,sh.city,dlvText(sh)].filter(Boolean).map(esc).join(' · ');
+ return`<div class="mk"><div class="wrap">${back}
+ <header class="mk-shop"><span class="mk-av lg">${esc((sh.name||'?').trim()[0].toUpperCase())}</span><div><h1>${esc(sh.name)}</h1><p>${meta}</p></div></header>
+ <div class="mk-cols">
+  <section class="mk-prod" aria-label="Məhsullar">
+   ${ps.length?`<h2>Məhsullar</h2><ul class="mk-pl">${ps.map(prodRow).join('')}</ul>
+   <label class="fl mk-free"><span>Siyahıda olmayan bir şey istəyirsən?</span><textarea class="f" id="mk-free" rows="2" placeholder="məs. Qara rəngli sviter, ölçü M">${esc(MK.free)}</textarea></label>`
+   :`<h2>Nə sifariş etmək istəyirsən?</h2><p class="mut" style="margin:0 0 12px">Bu satıcı məhsul siyahısını hələ əlavə etməyib. Sifarişini yaz, satıcı qiyməti səninlə razılaşdıracaq.</p>
+   <label class="fl"><span>Sifarişin *</span><textarea class="f" id="mk-free" rows="5" placeholder="məs. 2 ədəd şokoladlı tort, cümə günü saat 18:00-a">${esc(MK.free)}</textarea></label>`}
+  </section>
+  <form id="mkf" class="mk-form" novalidate><h2>Əlaqə və çatdırılma</h2>
+   <div class="fg"><label class="fl"><span>Adın, soyadın *</span><input class="f" id="mk-name" autocomplete="name" value="${esc(f.name)}" required></label>
+   <label class="fl"><span>Telefon *</span><input class="f" id="mk-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+994 50 123 45 67" value="${esc(f.phone)}" required></label></div>
+   <label class="fl"><span>Instagram (istəyə görə)</span><input class="f" id="mk-ig" placeholder="@istifadeci" value="${esc(f.ig)}" autocomplete="off"></label>
+   <div id="mk-dlv">${dlvHtml()}</div>
+   <div class="fg"><label class="fl"><span>Ödəniş üsulu</span><select class="f" id="mk-pay"><option value="">Satıcı ilə razılaşacağam</option>${PAY.map(x=>`<option ${f.pay===x?'selected':''}>${x}</option>`).join('')}</select></label></div>
+   <label class="fl"><span>Qeyd</span><textarea class="f" id="mk-note" rows="2" placeholder="Ölçü, rəng, çatdırılma vaxtı…">${esc(f.note)}</textarea></label>
+   <div id="mk-sum" class="mk-sum">${mkSum()}</div>
+   <p class="err" id="mk-err" role="alert"></p>
+   <button class="btn p" type="submit" style="width:100%;min-height:52px;font-size:17px" ${MK.busy?'disabled':''}>${MK.busy?'<span class="spin"></span>Göndərilir…':'Sifarişi göndər'}</button>
+   <p class="mk-fine">Göndərməklə adın, telefonun və ünvanın yalnız bu satıcıya ötürülür. Qiyməti və çatdırılmanı satıcı təsdiqləyir.</p>
+  </form>
+ </div></div></div>`}
+function dlvHtml(){const f=mkForm();if(cartOnline())return`<p class="mk-onl">Onlayn məhsul: çatdırılma lazım deyil.</p>`;
+ const o=dOpts();if(!o.some(x=>x[0]===f.dType))f.dType=o[0][0];
+ return`<div class="fl"><span>Çatdırılma</span><div class="chk">${o.map(([k,l])=>`<label><input type="radio" name="mk-dt" value="${k}" ${f.dType===k?'checked':''}>${esc(l)}</label>`).join('')}</div></div>
+ <label class="fl" ${f.dType==='ozu'?'hidden':''}><span>Ünvan *</span><input class="f" id="mk-addr" autocomplete="street-address" placeholder="Şəhər, rayon, küçə, ev" value="${esc(f.address)}"></label>`}
+function mkUpd(){const s=$('#mk-sum');if(s)s.innerHTML=mkSum()}
+function mkRead(){const f=mkForm();const g=id=>{const e=$('#'+id);return e?e.value:null};
+ for(const[k,id]of[['name','mk-name'],['phone','mk-phone'],['ig','mk-ig'],['address','mk-addr'],['pay','mk-pay'],['note','mk-note']]){const v=g(id);if(v!==null)f[k]=v}
+ const d=document.querySelector('input[name=mk-dt]:checked');if(d)f.dType=d.value;const fr=g('mk-free');if(fr!==null)MK.free=fr;return f}
+async function mkSubmit(){
+ if(MK.busy)return;const f=mkRead(),err=$('#mk-err'),sh=MK.shop;const ls=cartLines(),on=cartOnline();
+ const fail=(t,id)=>{err.textContent=t;if(id){const e=$('#'+id);e&&e.focus()}};
+ if(!ls.length&&!MK.free.trim())return fail(sh.products&&sh.products.length?'Ən azı bir məhsul seç və ya sifarişini yaz.':'Nə sifariş etmək istədiyini yaz.','mk-free');
+ if(f.name.trim().length<2)return fail('Adını yaz.','mk-name');
+ if(digits(f.phone).length<9)return fail('Telefon nömrəsini tam yaz (məs. 050 123 45 67).','mk-phone');
+ if(!on&&f.dType!=='ozu'&&f.address.trim().length<4)return fail('Çatdırılma ünvanını yaz.','mk-addr');
+ err.textContent='';
+ const items=ls.map(l=>({pid:l.pid,name:l.name,qty:l.qty,price:l.price}));
+ if(MK.free.trim())items.push({pid:'',name:MK.free.trim().slice(0,300),qty:1,price:0});
+ const payload={name:f.name.trim().slice(0,80),phone:f.phone.trim().slice(0,30),ig:f.ig.trim().slice(0,60),address:on||f.dType==='ozu'?'':f.address.trim().slice(0,200),dType:on?'online':f.dType,payMethod:f.pay,note:f.note.trim().slice(0,500),items};
+ MK.busy=true;reSite();
+ const sb=await sbReady();let r=sb?await sb.rpc('ledger_place_order',{shop:sh.id,payload}):{error:{message:'network'}};
+ MK.busy=false;
+ if(r.error){const m=r.error.message||'';reSite();const e2=$('#mk-err');
+  e2.textContent=/rate_limited/.test(m)?'Qısa müddətdə çox sifariş göndərildi. Bir neçə dəqiqə sonra yenidən yoxla.':/shop_not_found/.test(m)?'Bu satıcı hazırda sifariş qəbul etmir.':/invalid_contact/.test(m)?'Ad və telefonu yoxla.':'Sifariş göndərilmədi. İnterneti yoxla və yenidən cəhd et.';return}
+ try{localStorage.setItem(BUYK,JSON.stringify({name:payload.name,phone:payload.phone,ig:payload.ig,address:f.address.trim()}))}catch(e){}
+ const sub=ls.reduce((a,l)=>a+l.qty*l.price,0);
+ MK.sent={code:r.data||'',phone:payload.phone,total:ls.length?sub+(on?0:dFee(f.dType)):0};MK.cart={};MK.free='';
+ reSite();window.scrollTo(0,0);const st=$('#site');if(st)st.scrollTop=0}
+Object.assign(A,{
+ mkCat:b=>{MK.cat=b.dataset.c||'';renderSite()},
+ mkReload:()=>{MK.shops=null;MK.err='';renderSite();loadShops(true)},
+ mkShopReload:()=>{MK.shopErr='';renderSite();loadShop(MK.shopId)},
+ mkQty:b=>{mkRead();const id=b.dataset.id,q=Math.max(0,Math.min(99,(MK.cart[id]||0)+(+b.dataset.d)));if(q)MK.cart[id]=q;else delete MK.cart[id];
+  const li=b.closest('.mk-p');if(li){li.classList.toggle('in',q>0);li.querySelector('output').textContent=q;li.querySelector('[data-d="-1"]').disabled=!q}
+  const wasOn=$('#mk-dlv')&&!document.querySelector('input[name=mk-dt]');if(wasOn!==cartOnline()){const d=$('#mk-dlv');if(d)d.innerHTML=dlvHtml()}mkUpd()},
+ mkAgain:()=>{MK.sent=null;renderSite()}
+});
+document.addEventListener('input',e=>{const t=e.target;if(!t||!t.id)return;
+ if(t.id==='mk-q'){MK.q=t.value;const l=$('#mk-list');if(l&&MK.shops)l.innerHTML=mkList();return}
+ if(t.id==='mk-free'){MK.free=t.value;mkUpd();return}
+ if(/^mk-(name|phone|ig|addr|note)$/.test(t.id))mkRead()});
+document.addEventListener('change',e=>{const t=e.target;if(!t)return;
+ if(t.name==='mk-dt'){mkRead();const a=$('#mk-addr');if(a)a.closest('label').hidden=t.value==='ozu';mkUpd()}
+ else if(t.id==='mk-pay')mkRead();
+ else if(t.id==='s-pub'){S.settings.publicShop=t.checked;persistSet();toast(t.checked?'Mağazan satıcılar siyahısında görünür':'Mağazan siyahıdan gizlədildi')}});
+document.addEventListener('submit',e=>{if(e.target.id==='mkf'){e.preventDefault();mkSubmit()}});
+
+/* ---------- satıcı: saytdan gələn sifarişlər ---------- */
+function canImport(){return !P.demo&&P.ready&&registered()}
+function importPublic(rows){
+ if(!canImport())return 0;index();let n=0;
+ for(const r of rows){const p=r.payload||{};
+  const items=(Array.isArray(p.items)?p.items:[]).map(l=>{const pr=l&&l.pid&&PM[l.pid];return{pid:pr?pr.id:'',name:pr?pr.name:String((l&&l.name)||'').trim().slice(0,300),qty:Math.max(1,Math.min(999,Math.round(+(l&&l.qty)||1))),price:pr?(+pr.price||0):0,cost:pr?(+pr.cost||0):0}}).filter(l=>l.name);
+  if(!items.length)continue;
+  const c=upsertCustomer({cName:String(p.name||'').trim().slice(0,80)||'Saytdan müştəri',cPhone:String(p.phone||'').slice(0,30),cIg:String(p.ig||'').slice(0,60),address:String(p.address||'').slice(0,200)});
+  const online=sells()==='online'||(sells()==='both'&&items.every(l=>l.pid&&PM[l.pid]&&ptype(PM[l.pid])==='online'));
+  const dt=online?'online':(['kuryer','poct','ozu','self'].includes(p.dType)?p.dType:(dmode()==='self'?'self':'kuryer'));
+  const fee=dt==='online'||dt==='ozu'?0:dt==='poct'?Math.min(+S.settings.fee||0,4):(+S.settings.fee||0);
+  const at=p.receivedAt?new Date(p.receivedAt):new Date();
+  const o={id:uid(),no:+S.settings.nextNo,kind:online?'online':'physical',customerId:c.id,channel:'Sayt',status:'new',items,
+   delivery:online?{type:'online',address:'',fee:0}:{type:dt,address:String(p.address||'').trim().slice(0,200),fee},discount:0,paid:0,payMethod:PAY.includes(p.payMethod)?p.payMethod:'',
+   note:['Saytdan sifariş'+(r.code?' (kod '+r.code+')':''),String(p.note||'').trim()].filter(Boolean).join('. ').slice(0,600),createdAt:iso(isNaN(at)?new Date():at),updatedAt:iso(new Date())};
+  const touched=new Set();stock(items,-1,touched);touched.forEach(x=>persist('products',x));
+  S.orders.push(o);S.settings.nextNo=+S.settings.nextNo+1;persist('orders',o);n++}
+ if(n){persistSet();if(APPV.includes(view)&&!dlg.open)render();toast(n===1?'Saytdan yeni sifariş gəldi':`Saytdan ${n} yeni sifariş gəldi`,'Bax',()=>{location.hash='#sifarisler'})}
+ return n}
+window.defterApp={canImport,importPublic};
+function shopPanel(){
+ if(P.demo)return`<section class="pan"><h2 style="margin-bottom:8px">Onlayn mağaza</h2><p class="hs">Qeydiyyatdan keçəndən sonra mağaza linkin burada görünəcək.</p></section>`;
+ const id=window.defterUid,on=S.settings.publicShop!==false,link=id?location.origin+location.pathname+'#magaza/'+id:'';
+ return`<section class="pan"><h2 style="margin-bottom:8px">Onlayn mağaza</h2><p class="hs">Müştərilər "Sifariş ver" bölməsində kateqoriyana görə səni tapır və sifariş göndərir. Sifariş "Sayt" kanalı ilə lövhənin "Yeni" sütununa düşür, qiymətlər məhsul siyahından götürülür.</p>
+ ${id?`<label class="mk-sw"><input type="checkbox" id="s-pub" ${on?'checked':''}><span>Mağazam satıcılar siyahısında görünsün</span></label>
+ <div class="mk-link"><input class="f" id="s-link" readonly value="${esc(link)}" aria-label="Mağaza linki"><button class="btn" data-act="copyShop">Kopyala</button></div><p class="hint">Bu linki Instagram bio-na, WhatsApp statusuna və reklamlarına qoy. Link siyahıda gizli olsa da işləyir.</p>`
+ :`<p style="margin:0 0 12px">Mağaza linki almaq üçün hesabına Google və ya email ilə daxil ol. İndi məlumatların yalnız bu cihazdadır.</p><a class="btn" href="#giris">Daxil ol</a>`}</section>`}
+A.copyShop=()=>{const i=$('#s-link');if(i)copy(i.value,'Mağaza linki kopyalandı')};
+
+/* ---------- demo panel ---------- */
+function demoData(){const now=new Date();const ago2=(d,h)=>{const x=new Date(now);x.setDate(x.getDate()-d);x.setHours(h,(d*17)%60,0,0);return iso(x)};
+ const P0=[['p1','Yun sviter','LB-001',69,32,14],['p2','Dəri çanta','LB-002',89,41,6],['p3','Trikotaj don','LB-003',75,30,9],['p4','Kaşmir şərf','LB-004',39,15,22],['p5','Klassik palto','LB-005',149,70,3],['p6','İpək bluz','LB-006',55,22,11]].map(([id,name,sku,price,cost,stock])=>({id,name,sku,type:'physical',price,cost,stock}));
+ const C0=[['c1','Aysel Məmmədova','+994 50 214 33 87','@aysel.mmd','Yasamal, Ş. Mehdiyev 12','VIP'],['c2','Günay Əliyeva','+994 55 731 20 45','@gunay_aliyeva','Sumqayıt, 9-cu mkr','Daimi'],['c3','Fidan Həsənli','+994 70 418 92 16','@fidan.hsn','Nərimanov, Təbriz 44','VIP'],['c4','Leyla Quliyeva','+994 51 602 77 39','@leyla.q','Xətai, Babək pr. 31','Daimi'],['c5','Nərgiz Babayeva','+994 50 389 15 62','@nargiz.bb','Gəncə, Atatürk pr. 8','Yeni'],['c6','Səbinə Rzayeva','+994 77 245 68 90','@sabina.rz','Nəsimi, Füzuli 65','Daimi'],['c7','Kamran İsmayılov','+994 55 917 40 23','@kamran.ism','28 May, Bakıxanov 3','Yeni'],['c8','Ülviyyə Cəfərova','+994 70 556 81 14','@ulviyya.cf','Binəqədi, 8-ci mkr','Yeni']].map(([id,name,phone,ig,address,segment],i)=>({id,name,phone,ig,address,note:'',segment,createdAt:ago2(30-i,11)}));
+ const pm={};P0.forEach(p=>pm[p.id]=p);const it=(pid,qty=1)=>({pid,name:pm[pid].name,qty,price:pm[pid].price,cost:pm[pid].cost});
+ const O0=[['c1',[it('p1')],'new','Instagram',0,0,10],['c3',[it('p3'),it('p4')],'new','WhatsApp',0,0,12],['c6',[it('p2')],'new','Sayt',.5,0,15],['c2',[it('p4',2)],'conf','Instagram',1,1,11],['c4',[it('p6')],'conf','WhatsApp',0,1,16],['c5',[it('p5')],'pack','Instagram',.5,2,13],['c7',[it('p2')],'pack','Telefon',1,2,17],['c8',[it('p1'),it('p4')],'ship','Instagram',1,3,12],['c1',[it('p3')],'ship','WhatsApp',0,3,14],['c2',[it('p6'),it('p4')],'done','Instagram',1,4,11],['c3',[it('p1')],'done','Sayt',1,5,15],['c4',[it('p5')],'done','WhatsApp',.6,6,12],['c6',[it('p3')],'done','Instagram',1,7,18],['c5',[it('p2')],'done','TikTok',1,8,13],['c7',[it('p4',3)],'done','Instagram',1,9,10],['c8',[it('p6')],'done','WhatsApp',0,10,16],['c1',[it('p2')],'done','Instagram',1,11,12],['c3',[it('p5')],'done','Instagram',1,12,14],['c2',[it('p1')],'done','TikTok',1,13,11],['c4',[it('p3'),it('p6')],'done','Instagram',1,15,17],['c5',[it('p4')],'cancel','Instagram',0,9,13],['c6',[it('p1')],'done','WhatsApp',1,18,15],['c7',[it('p5')],'done','Instagram',1,21,12],['c8',[it('p2')],'done','Instagram',1,24,14]];
+ const orders=O0.map(([cid,items,status,channel,pf,d,h],i)=>{const total=items.reduce((s,l)=>s+l.qty*l.price,0)+5;return{id:'d'+i,no:0,kind:'physical',customerId:cid,channel,status,items,delivery:{type:'kuryer',address:C0.find(c=>c.id===cid).address,fee:5},discount:0,paid:Math.round(total*pf),payMethod:pf?'Kartdan karta':'',note:'',createdAt:ago2(d,h),updatedAt:ago2(d,h)}}).reverse();
+ orders.forEach((o,i)=>o.no=1001+i);
+ return{orders,customers:C0,products:P0,settings:{...defSet('Leyla Butik'),owner:'Leyla Quliyeva',phone:'+994 50 123 45 67',city:'Bakı',sector:'Geyim və aksesuar',channels:['Instagram','WhatsApp','TikTok','Sayt'],nextNo:1001+orders.length,usedSku:P0.map(p=>p.sku),onbHide:true,tplSaved:true,createdAt:ago2(35,10)}}}
+function demoBar(){return P.demo?`<div class="demobar" role="note"><span><b>Demo rejimi.</b> Bu, nümunə biznesdir: dəyişikliklər saxlanılmır.</span><a class="btn sm p" href="#qeydiyyat" data-act="demoReg">Öz panelini yarat</a><button class="btn sm g" data-act="demoExit">Demodan çıx</button></div>`:''}
+Object.assign(A,{
+ demo:()=>{P.demo=true;S=demoData();P.ready=true;P.out=false;P.migrated=true;$('#site').classList.remove('sopen');if(location.hash==='#panel')route();else location.hash='#panel'},
+ demoExit:()=>{P.demo=false;location.hash='#home';location.reload()},
+ demoReg:(b,e)=>{e&&e.preventDefault();P.demo=false;location.hash='#qeydiyyat';location.reload()}
+});
+{const w=A.wipe,lo=A.logout;A.wipe=b=>P.demo?toast('Demo rejimində məlumat silinmir'):w(b);A.logout=b=>P.demo?A.demoExit():lo(b)}
+
 route();boot();
 }
 </script>
@@ -913,6 +1392,13 @@ route();boot();
 .g-or{display:flex;align-items:center;gap:10px;color:#8a8f99;font-size:13px;margin:0 0 16px}
 .g-or:before,.g-or:after{content:"";flex:1;height:1px;background:#e3e5ea}
 .g-who{font-size:13px;color:#5b6170;margin:0 0 16px}
+.g-note{font-size:14px;line-height:1.45;color:#7a4b00;background:#fff4d6;border:1px solid #f1d58a;border-radius:10px;padding:10px 12px;margin:0 0 16px}
+.e-login{margin:0 0 18px}.e-login .err{margin:0 0 10px;min-height:0}
+.e-links{text-align:center;margin:10px 0 0}.e-lnk{background:none;border:0;color:var(--nar);font:inherit;font-size:14px;font-weight:600;cursor:pointer;padding:4px}
+.e-box{margin:0 0 6px;padding:0 0 10px;border-bottom:1px solid var(--line)}.e-login .e-box{border:0;padding:0}
+#e-rec{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:rgb(10 14 40/.55);padding:16px}
+#e-rec .e-card{width:min(400px,100%);background:var(--bg);color:var(--ink);border-radius:16px;padding:22px;box-shadow:0 18px 50px rgb(0 0 0/.3)}
+#e-rec h2{margin:0 0 14px;font-size:20px}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -929,39 +1415,124 @@ var fromOAuth=/[?&]code=/.test(location.search);
 function isOut(){try{return sessionStorage.getItem('defter.out')==='1'}catch(e){return false}}
 function guard(){if(location.hash!=='#giris'||!user)return;if(isOut()){sb.auth.signOut();}else{location.replace('#panel');}}
 window.addEventListener('hashchange',guard);
+var INAPP=/musical_ly|BytedanceWebview|TikTok|trill_|Instagram|FBAN|FBAV|FB_IAB|Line\//i.test(navigator.userAgent);
+var EM='<div class="e-box"><label class="fl"><span>Email</span><input class="f" id="e-mail" type="email" inputmode="email" autocomplete="email" placeholder="ad@mail.com"></label><label class="fl"><span>Parol</span><input class="f" id="e-pass" type="password" autocomplete="%AC%" placeholder="%PH%"></label></div>';
+function azErr(m){m=String(m||'');
+if(/invalid login credentials/i.test(m))return'Email və ya parol yanlışdır.';
+if(/already registered|already been registered|already exists/i.test(m))return'Bu email ilə hesab artıq var. Yuxarıdan "Daxil ol" səhifəsinə keç.';
+if(/not confirmed/i.test(m))return'Email hələ təsdiqlənməyib. Poçtundakı təsdiq linkinə bas.';
+if(/rate limit|too many|security purposes/i.test(m))return'Çox cəhd oldu. Bir neçə dəqiqə sonra yenidən yoxla.';
+if(/password/i.test(m)&&/(at least|short|weak|characters)/i.test(m))return'Parol ən azı 6 simvol olmalıdır.';
+if(/valid email|invalid email|email address/i.test(m))return'Email ünvanını düzgün yaz.';
+if(/fetch|network/i.test(m))return'İnternet bağlantısını yoxla.';
+return'Xəta: '+m;}
+function okEmail(e){return/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);}
 function inject(){
 var h=[].slice.call(document.querySelectorAll('h1')).find(function(x){return x.offsetParent&&/daxil ol|qeydiyyatdan/i.test(x.textContent);});
-if(!h||h.parentNode.querySelector('.g-btn,.g-who'))return;
-var a=(h.nextElementSibling&&h.nextElementSibling.tagName==='P')?h.nextElementSibling:h;
-if(user){var w=document.createElement('p');w.className='g-who';w.textContent='Google ilə daxil oldun: '+user.email;a.after(w);}
-else{var b=document.createElement('button');b.type='button';b.className='g-btn';b.innerHTML=G+'<span>Google ilə davam et</span>';b.onclick=login;var o=document.createElement('div');o.className='g-or';o.textContent='və ya';a.after(b);b.after(o);}
-var f=document.getElementById('r-owner');var n=user&&user.user_metadata&&(user.user_metadata.full_name||user.user_metadata.name);if(n&&f&&!f.value)f.value=n;
+if(!h||h.parentNode.querySelector('.g-btn,.g-who,.g-note'))return;
+var signup=/qeydiyyatdan/i.test(h.textContent);
+var a=(signup&&h.nextElementSibling&&h.nextElementSibling.tagName==='P')?h.nextElementSibling:h;
+if(user){var w=document.createElement('p');w.className='g-who';w.textContent='Hesab: '+user.email;a.after(w);}
+else{
+var top;
+if(INAPP){top=document.createElement('p');top.className='g-note';top.textContent='Google ilə giriş TikTok/Instagram brauzerində işləmir. Aşağıda email və parolla davam et, ya da saytı Chrome/Safari-də aç.';}
+else{top=document.createElement('button');top.type='button';top.className='g-btn';top.innerHTML=G+'<span>Google ilə davam et</span>';top.onclick=login;}
+var o=document.createElement('div');o.className='g-or';o.textContent=INAPP?'email ilə':'və ya email ilə';a.after(top);top.after(o);
+if(signup){var reg=document.getElementById('reg');if(reg&&!reg.querySelector('.e-box')){reg.insertAdjacentHTML('afterbegin',EM.replace('%AC%','new-password').replace('%PH%','ən azı 6 simvol'));}}
+else{var f=document.createElement('form');f.className='e-login';f.noValidate=true;
+f.innerHTML=EM.replace('%AC%','current-password').replace('%PH%','Parolun')+'<p class="err" id="e-err"></p><button class="btn p" type="submit" style="width:100%;min-height:48px">Daxil ol</button><p class="e-links"><button type="button" class="e-lnk" id="e-forgot">Parolu unutmusan?</button></p>';
+o.after(f);var o2=document.createElement('div');o2.className='g-or';f.after(o2);}
+}
+var fo=document.getElementById('r-owner');var n=user&&user.user_metadata&&(user.user_metadata.full_name||user.user_metadata.name);if(n&&fo&&!fo.value)fo.value=n;
+}
+function val(id){var x=document.getElementById(id);return x?x.value.trim():'';}
+function setErr(id,t){var x=document.getElementById(id);if(x)x.textContent=t||'';}
+function busyBtn(b,on,t){if(!b)return;if(on){b.dataset.t=b.innerHTML;b.disabled=true;b.innerHTML='<span class="spin"></span>'+t;}else{b.disabled=false;if(b.dataset.t)b.innerHTML=b.dataset.t;}}
+var allowReg=false;
+document.addEventListener('submit',function(e){
+var t=e.target;
+if(t.classList&&t.classList.contains('e-login')){e.preventDefault();
+var em=val('e-mail'),pw=document.getElementById('e-pass').value;
+if(!okEmail(em)){setErr('e-err','Email ünvanını düzgün yaz.');return;}
+if(!pw){setErr('e-err','Parolu yaz.');return;}
+setErr('e-err','');var b=t.querySelector('button[type=submit]');busyBtn(b,true,'Yoxlanılır…');
+try{sessionStorage.removeItem('defter.out')}catch(x){}
+sb.auth.signInWithPassword({email:em,password:pw}).then(function(r){busyBtn(b,false);if(r.error){setErr('e-err',azErr(r.error.message));return;}if(window.toast)toast('Xoş gəldin!');}).catch(function(x){busyBtn(b,false);setErr('e-err',azErr(x.message));});
+return;}
+if(t.id==='reg'&&!user&&!allowReg){
+var em2=val('e-mail'),pw2=(document.getElementById('e-pass')||{}).value||'';
+if(!val('r-biz')||!val('r-owner')||val('r-phone').replace(/\D/g,'').length<9)return;
+e.preventDefault();e.stopImmediatePropagation();
+if(!okEmail(em2)){setErr('r-err','Email ünvanını düzgün yaz.');document.getElementById('e-mail').focus();return;}
+if(pw2.length<6){setErr('r-err','Parol ən azı 6 simvol olmalıdır.');document.getElementById('e-pass').focus();return;}
+setErr('r-err','');var b2=t.querySelector('button[type=submit]');busyBtn(b2,true,'Hesab yaradılır…');
+try{sessionStorage.removeItem('defter.out')}catch(x){}
+sb.auth.signUp({email:em2,password:pw2,options:{emailRedirectTo:location.origin+location.pathname,data:{full_name:val('r-owner')}}}).then(function(r){
+busyBtn(b2,false);
+if(r.error){setErr('r-err',azErr(r.error.message));return;}
+var u=r.data&&r.data.user;
+if(u&&u.identities&&u.identities.length===0){setErr('r-err',azErr('already registered'));return;}
+if(r.data.session){user=r.data.session.user;}
+allowReg=true;try{t.dispatchEvent(new Event('submit',{cancelable:true,bubbles:true}));}finally{allowReg=false;}
+if(!r.data.session&&window.toast)setTimeout(function(){toast('Hesabı təsdiqləmək üçün '+em2+' poçtuna link göndərdik.');},400);
+}).catch(function(x){busyBtn(b2,false);setErr('r-err',azErr(x.message));});
+}
+},true);
+document.addEventListener('click',function(e){
+if(!e.target.closest||!e.target.closest('#e-forgot'))return;
+var em=val('e-mail');if(!okEmail(em)){setErr('e-err','Əvvəlcə email ünvanını yaz, sonra "Parolu unutmusan?" düyməsinə bas.');return;}
+sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname}).then(function(r){setErr('e-err',r.error?azErr(r.error.message):'');if(!r.error){var x=document.getElementById('e-err');x.style.color='var(--ok)';x.textContent='Parolu yeniləmək üçün '+em+' poçtuna link göndərdik.';}});
+});
+function recoverDlg(){
+if(document.getElementById('e-rec'))return;
+var d=document.createElement('div');d.id='e-rec';
+d.innerHTML='<form class="e-card" novalidate><h2>Yeni parol təyin et</h2><label class="fl"><span>Yeni parol</span><input class="f" id="e-new" type="password" autocomplete="new-password" placeholder="ən azı 6 simvol"></label><p class="err" id="e-rerr"></p><button class="btn p" type="submit" style="width:100%;min-height:48px">Parolu saxla</button></form>';
+document.body.appendChild(d);
+d.querySelector('form').onsubmit=function(ev){ev.preventDefault();var pw=document.getElementById('e-new').value;
+if(pw.length<6){setErr('e-rerr','Parol ən azı 6 simvol olmalıdır.');return;}
+var b=ev.target.querySelector('button');busyBtn(b,true,'Saxlanılır…');
+sb.auth.updateUser({password:pw}).then(function(r){busyBtn(b,false);if(r.error){setErr('e-rerr',azErr(r.error.message));return;}d.remove();if(window.toast)toast('Parol yeniləndi');});};
 }
 new MutationObserver(inject).observe(document.body,{childList:true,subtree:true});
 var LSK='defter.v2',TSK='defter.v2.ts',UIDK='defter.v2.uid';
 var _set=Storage.prototype.setItem,_rem=Storage.prototype.removeItem,pushT=0;
-function push(){if(!user)return;var u=user.id;clearTimeout(pushT);pushT=setTimeout(function(){var raw=localStorage.getItem(LSK);if(!raw)return;var ts=localStorage.getItem(TSK)||new Date().toISOString();sb.from('defter_state').upsert({user_id:u,data:JSON.parse(raw),updated_at:ts}).then(function(r){if(r.error)console.warn('Dəftər sync:',r.error.message);else _set.call(localStorage,UIDK,u);});},800);}
+function push(){if(!user)return;var u=user.id;clearTimeout(pushT);pushT=setTimeout(function(){var raw=localStorage.getItem(LSK);if(!raw)return;var ts=localStorage.getItem(TSK)||new Date().toISOString();sb.from('defter_state').upsert({user_id:u,data:JSON.parse(raw),updated_at:ts}).then(function(r){if(r.error)console.warn('Ledger Aze sync:',r.error.message);else _set.call(localStorage,UIDK,u);});},800);}
 Storage.prototype.setItem=function(k,v){_set.call(this,k,v);if(this===localStorage&&k===LSK){_set.call(this,TSK,new Date().toISOString());push();}};
 Storage.prototype.removeItem=function(k){_rem.call(this,k);if(this===localStorage&&k===LSK&&user){_rem.call(this,TSK);sb.from('defter_state').delete().eq('user_id',user.id).then(function(){});}};
 function pull(u){return sb.from('defter_state').select('data,updated_at').eq('user_id',u.id).maybeSingle().then(function(r){
-if(r.error){console.warn('Dəftər sync:',r.error.message);return false;}
+if(r.error){console.warn('Ledger Aze sync:',r.error.message);return false;}
 var row=r.data,local=localStorage.getItem(LSK),lts=localStorage.getItem(TSK),luid=localStorage.getItem(UIDK);
 var foreign=!!(local&&luid&&luid!==u.id);
 if(row&&(!local||foreign||!lts||new Date(row.updated_at)>new Date(lts))){var str=JSON.stringify(row.data);_set.call(localStorage,TSK,row.updated_at);_set.call(localStorage,UIDK,u.id);if(str!==local){_set.call(localStorage,LSK,str);return true;}return false;}
 if(!row&&foreign){_rem.call(localStorage,LSK);_rem.call(localStorage,TSK);_rem.call(localStorage,UIDK);return true;}
 if(local)push();return false;});}
-function sync(u){sb.auth.getUser().then(function(r){if(r.error||!r.data||!r.data.user){user=null;return sb.auth.signOut().then(function(){return false;});}return pull(u);}).then(function(changed){if(fromOAuth){fromOAuth=false;history.replaceState(null,'',location.pathname+'#panel');}if(changed){location.reload();return;}if(location.hash==='#panel')window.dispatchEvent(new HashChangeEvent('hashchange'));else guard();inject();});}
+var inboxT=0,inboxBusy=false;
+function inbox(){
+if(!user||inboxBusy||!window.defterApp||!window.defterApp.canImport())return;inboxBusy=true;var uid=user.id;
+sb.from('public_orders').select('id').eq('shop_id',uid).eq('status','pending').order('created_at').limit(50).then(function(r){
+if(r.error||!r.data||!r.data.length){inboxBusy=false;if(r.error)console.warn('Ledger Aze inbox:',r.error.message);return;}
+var ids=r.data.map(function(x){return x.id;});
+return sb.from('public_orders').update({status:'imported'}).in('id',ids).eq('status','pending').select('id,payload,created_at').then(function(u){
+inboxBusy=false;if(u.error){console.warn('Ledger Aze inbox:',u.error.message);return;}
+var rows=(u.data||[]).sort(function(a,b){return a.created_at<b.created_at?-1:1;}).map(function(x){return{payload:x.payload,code:x.id.replace(/-/g,'').slice(0,6).toUpperCase()};});
+if(rows.length)window.defterApp.importPublic(rows);});
+}).catch(function(e){inboxBusy=false;console.warn('Ledger Aze inbox:',e);});}
+function startInbox(){clearInterval(inboxT);inbox();inboxT=setInterval(inbox,30000);}
+document.addEventListener('visibilitychange',function(){if(!document.hidden)inbox();});
+function sync(u){sb.auth.getUser().then(function(r){if(r.error||!r.data||!r.data.user){user=null;return sb.auth.signOut().then(function(){return false;});}return pull(u);}).then(function(changed){if(fromOAuth){fromOAuth=false;history.replaceState(null,'',location.pathname+'#panel');}if(changed){location.reload();return;}startInbox();if(location.hash==='#panel')window.dispatchEvent(new HashChangeEvent('hashchange'));else guard();inject();});}
 sb.auth.onAuthStateChange(function(ev,s){
-var prev=user&&user.id;user=s?s.user:null;
-document.querySelectorAll('.g-btn,.g-or,.g-who').forEach(function(e){e.remove();});
+if(ev==='PASSWORD_RECOVERY')setTimeout(recoverDlg,300);
+var prev=user&&user.id;user=s?s.user:null;window.defterUid=user?user.id:null;if(!user)clearInterval(inboxT);
+document.querySelectorAll('.g-btn,.g-or,.g-who,.g-note,.e-login,.e-box').forEach(function(e){e.remove();});
 if(user&&user.id!==prev){var u=user;setTimeout(function(){sync(u);},0);return;}
 inject();if(user)guard();
 });
 inject();
 })();
 </script>
-<!-- Dəftər: sifariş botu -->
+<!-- Ledger Aze: sifariş botu -->
 <style>
+@media(max-width:760px){#dbot-fab{right:14px!important;bottom:calc(14px + env(safe-area-inset-bottom,0px))!important;padding:12px 16px!important;font-size:15px}#dbot{right:8px!important;left:8px;width:auto!important;bottom:calc(74px + env(safe-area-inset-bottom,0px))!important;height:min(70vh,560px)!important}}
 #dbot-fab{position:fixed;right:22px;bottom:22px;z-index:50;display:flex;align-items:center;gap:8px;padding:12px 18px;border:0;border-radius:999px;background:#2536a8;color:#fff;font:inherit;font-weight:700;box-shadow:0 8px 24px rgb(20 30 90/.3);cursor:pointer}
 #dbot{position:fixed;right:22px;bottom:84px;z-index:50;width:min(380px,calc(100vw - 28px));height:min(560px,calc(100vh - 120px));display:flex;flex-direction:column;background:#fff;border:1px solid #dfe2ea;border-radius:16px;box-shadow:0 18px 50px rgb(20 30 90/.25);overflow:hidden}
 #dbot[hidden],#dbot-fab[hidden]{display:none}
